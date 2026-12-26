@@ -1,0 +1,239 @@
+{
+  "Metadata": {
+    "title": "Rimal Tech | Ready-made designs for your site",
+    "description": "An open-source organization building design tools and interfaces for developers and designers."
+  },
+  "Navigation": {
+    "label": "Main navigation",
+    "home": "Home",
+    "gallery": "Gallery",
+    "components": "Components",
+    "upcoming": "In development",
+    "about": "About",
+    "allSections": "All gallery sections",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "toggleTheme": "Switch between dark and light mode",
+    "switchLanguage": "التبديل إلى العربية",
+    "search": "Search",
+    "skipToContent": "Skip to content"
+  },
+  "SideNav": {
+    "label": "Page sections",
+    "top": "Start",
+    "about": "About",
+    "offerings": "What we offer",
+    "gallery": "Gallery",
+    "upcoming": "In development",
+    "contribute": "Contribute"
+  },
+  "Search": {
+    "title": "Search the site",
+    "placeholder": "Search for a section or action",
+    "empty": "No results. Try a word like buttons, forms or about.",
+    "close": "Close search",
+    "groups": {
+      "page": "Page",
+      "gallery": "Gallery sections",
+      "actions": "Actions"
+    },
+    "toggleTheme": "Switch dark and light mode",
+    "github": "Open GitHub",
+    "move": "Move",
+    "select": "Select"
+  },
+  "Hero": {
+    "titleFirst": "Ready-made designs.",
+    "titleSecond": "Try them. Take them.",
+    "description": "An open-source organization building design tools and interfaces for developers and designers.",
+    "explore": "Explore the gallery",
+    "github": "View us on GitHub",
+    "scroll": "Scroll down"
+  },
+  "About": {
+    "title": "About us",
+    "statement": "We believe every developer deserves a beautiful interface. So we design website sections, write their code, and publish them for everyone. Pick what fits, try it with your own hands, then take it to your site, in any language you write.",
+    "stats": {
+      "components": "live components to try on this page",
+      "sections": "sections in the gallery",
+      "languages": "site languages, with more on the way",
+      "open": "of the code is open source"
+    },
+    "values": {
+      "vision": {
+        "title": "Our vision",
+        "description": "Building a professional interface should be easy for any developer, in any language."
+      },
+      "open": {
+        "title": "Open source",
+        "description": "The code is under the MIT license. Use it and change it freely in your projects."
+      },
+      "live": {
+        "title": "Try before you use",
+        "description": "See a design working in your hands before you copy a single line."
+      },
+      "languages": {
+        "title": "Many languages",
+        "description": "Designs that work right to left and left to right without changes."
+      }
+    }
+  },
+  "Offerings": {
+    "title": "What we offer",
+    "gallery": {
+      "title": "Inspiration gallery",
+      "description": "Several takes on every section of your site. Browse them and try them live until one looks like your idea.",
+      "action": "Browse the gallery"
+    },
+    "components": {
+      "title": "Component library",
+      "description": "Change the color, corners and direction, and watch the code change with you. Then copy it into your project.",
+      "action": "Discover components"
+    }
+  },
+  "Playground": {
+    "color": "Color",
+    "colors": {
+      "sand": "Sand",
+      "sky": "Sky",
+      "mint": "Mint",
+      "coral": "Coral"
+    },
+    "corners": "Corner radius",
+    "direction": "Direction",
+    "rtl": "Right",
+    "ltr": "Left",
+    "preview": "Preview",
+    "cardTitle": "Your next project",
+    "cardText": "Start from a ready design and make it yours.",
+    "button": "Get started",
+    "copy": "Copy code",
+    "copied": "Copied"
+  },
+  "Marquee": {
+    "label": "Technologies and gallery sections"
+  },
+  "Gallery": {
+    "title": "A look at the gallery",
+    "description": "Eight sections that cover your site from top to bottom. Every preview here is live, so try it.",
+    "browse": "Browse section",
+    "sections": {
+      "hero": {
+        "title": "Heroes",
+        "description": "The first thing visitors see"
+      },
+      "navbar": {
+        "title": "Navbars",
+        "description": "Clear menus on every screen"
+      },
+      "buttons": {
+        "title": "Buttons",
+        "description": "States and effects, ready to use"
+      },
+      "links": {
+        "title": "Links",
+        "description": "Elegant hover effects"
+      },
+      "cards": {
+        "title": "Cards",
+        "description": "For products and articles"
+      },
+      "animations": {
+        "title": "Animations",
+        "description": "Motion that means something"
+      },
+      "forms": {
+        "title": "Forms",
+        "description": "Fields that are easy to fill"
+      },
+      "footer": {
+        "title": "Footers",
+        "description": "A tidy end to every page"
+      }
+    }
+  },
+  "Previews": {
+    "hero": {
+      "layout": "Hero layout",
+      "centered": "Centered",
+      "split": "Split",
+      "bold": "Bold",
+      "title": "Launch your idea today",
+      "text": "Everything you need to start, in one place.",
+      "button": "Start"
+    },
+    "navbar": {
+      "home": "Home",
+      "work": "Work",
+      "pricing": "Pricing",
+      "contact": "Contact"
+    },
+    "buttons": {
+      "shine": "Shine",
+      "fill": "Fill",
+      "save": "Save",
+      "saving": "Saving",
+      "saved": "Saved"
+    },
+    "links": {
+      "underline": "Read the article",
+      "highlight": "See the work",
+      "arrow": "Get in touch"
+    },
+    "cards": {
+      "title": "A trip to the dunes",
+      "text": "Move your mouse over the card"
+    },
+    "animations": {
+      "label": "Move your mouse over the bars"
+    },
+    "forms": {
+      "name": "Your name",
+      "updates": "Send me news",
+      "submit": "Send",
+      "greeting": "Hello {name}"
+    },
+    "footer": {
+      "product": "Product",
+      "company": "Company",
+      "features": "Features",
+      "pricing": "Pricing",
+      "about": "About",
+      "jobs": "Jobs"
+    }
+  },
+  "Upcoming": {
+    "title": "In development",
+    "description": "Upcoming projects that complete the gallery and the library.",
+    "badge": "Coming soon",
+    "projects": {
+      "templates": {
+        "title": "Full page templates",
+        "description": "Pages assembled from gallery sections, ready to start your project with."
+      },
+      "themes": {
+        "title": "Color generator",
+        "description": "Pick two brand colors and get a matching palette for both modes."
+      },
+      "icons": {
+        "title": "Rimal icons",
+        "description": "Open-source icons that respect the direction of Arabic interfaces."
+      }
+    }
+  },
+  "Contribute": {
+    "title": "Every dune starts with a grain",
+    "description": "Contribute a design, a component or a translation. Every addition reaches developers who need it.",
+    "action": "Join on GitHub"
+  },
+  "Footer": {
+    "about": "An open-source organization building design tools and interfaces for developers and designers.",
+    "site": "Site",
+    "gallery": "Gallery sections",
+    "community": "Community",
+    "github": "Organization on GitHub",
+    "repository": "Site source code",
+    "license": "MIT license",
+    "copyright": "© 2026 Rimal Tech"
+  }
+}

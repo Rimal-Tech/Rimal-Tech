@@ -1,0 +1,363 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+/* Room and permission to pin a section. Same as `queries.pinned`. */
+@custom-variant pinned (@media (min-width: 64rem) and (min-height: 40rem) and (prefers-reduced-motion: no-preference));
+
+:root {
+  color-scheme: dark;
+  --background: #050916;
+  --raised: #0a1124;
+  --foreground: #f4f6fc;
+  --muted: #9ba7c6;
+  --line: rgb(190 206 255 / 0.13);
+  --glass: rgb(96 132 236 / 0.085);
+  --glass-top: rgb(255 255 255 / 0.12);
+  --gold-text: #e6c36a;
+  --title-from: #fff6da;
+  --title-mid: #e9c873;
+  --title-to: #b98d2a;
+  --title-shine: #ffffff;
+  --stem: #f4f6fc;
+  --glow: rgb(201 160 58 / 0.22);
+  --shadow: 0 30px 80px -30px rgb(0 0 0 / 0.8);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --background: #f6f7fb;
+  --raised: #ffffff;
+  --foreground: #0e1a3c;
+  --muted: #55617f;
+  --line: rgb(20 40 90 / 0.14);
+  --glass: rgb(255 255 255 / 0.62);
+  --glass-top: rgb(255 255 255 / 0.95);
+  --gold-text: #80600f;
+  --title-from: #b58a24;
+  --title-mid: #8f6b14;
+  --title-to: #5f4508;
+  --title-shine: #e9c873;
+  --stem: #14285a;
+  --glow: rgb(201 160 58 / 0.26);
+  --shadow: 0 30px 70px -35px rgb(20 40 90 / 0.4);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-raised: var(--raised);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-glass: var(--glass);
+  --color-gold-text: var(--gold-text);
+  --color-navy: #14285a;
+  --color-ink: #0a1433;
+  --color-sand: #c9a03a;
+  /* Geist has no Arabic letters, so Arabic text falls through to Plex. */
+  --font-sans: var(--font-geist), var(--font-plex), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), var(--font-plex), monospace;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@utility page-width {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 3rem;
+  }
+}
+
+@utility section-space {
+  padding-block: 6rem;
+
+  @media (width >= 64rem) {
+    padding-block: 8.5rem;
+  }
+}
+
+@utility glass {
+  border: 1px solid var(--line);
+  background: var(--glass);
+  box-shadow: inset 0 1px 0 var(--glass-top);
+  backdrop-filter: blur(20px) saturate(1.4);
+}
+
+@utility text-gold {
+  background:
+    linear-gradient(
+        100deg,
+        transparent 42%,
+        var(--title-shine) 50%,
+        transparent 58%
+      )
+      120% 0 / 260% 100% no-repeat,
+    linear-gradient(
+      180deg,
+      var(--title-from) 12%,
+      var(--title-mid) 52%,
+      var(--title-to) 96%
+    );
+  background-clip: text;
+  color: transparent;
+}
+
+@layer base {
+  html {
+    background: var(--background);
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    overflow-x: clip;
+    transition: background-color 500ms;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-sand);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-sand);
+    color: var(--color-ink);
+  }
+}
+
+@layer components {
+  .h-section {
+    font-size: clamp(2.25rem, 5vw, 4rem);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+  }
+
+  /* Tracking breaks the joins between Arabic letters. */
+  :lang(ar) .h-section {
+    line-height: 1.35;
+    letter-spacing: 0;
+  }
+
+  /* A border and a wash of light that follow the pointer. `GlowGroup` sets
+     --x and --y on every card, so neighbours light up too. */
+  .glow-card {
+    position: relative;
+    transition:
+      translate 500ms var(--ease-out-expo),
+      box-shadow 500ms;
+  }
+
+  .glow-card::before,
+  .glow-card::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 500ms;
+  }
+
+  .glow-card::before {
+    z-index: 2;
+    padding: 1.5px;
+    background: radial-gradient(
+      20rem circle at var(--x, 50%) var(--y, 50%),
+      #f7dc94,
+      var(--color-sand) 35%,
+      transparent 72%
+    );
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+  }
+
+  .glow-card::after {
+    background: radial-gradient(
+      26rem circle at var(--x, 50%) var(--y, 50%),
+      rgb(201 160 58 / 0.13),
+      transparent 70%
+    );
+  }
+
+  @media (hover: hover) {
+    .glow-group:hover .glow-card::before,
+    .glow-card:hover::after {
+      opacity: 1;
+    }
+
+    .glow-card:hover {
+      translate: 0 -0.5rem;
+      box-shadow: 0 30px 70px -30px var(--glow);
+    }
+  }
+
+  .shine {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .shine::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      transparent 40%,
+      rgb(255 255 255 / 0.55) 50%,
+      transparent 60%
+    );
+    translate: -110% 0;
+  }
+
+  .shine:hover::after {
+    translate: 110% 0;
+    transition: translate 800ms var(--ease-out-expo);
+  }
+
+  .marquee {
+    display: flex;
+    width: max-content;
+    animation: marquee var(--duration, 40s) linear infinite;
+  }
+
+  :dir(rtl) > .marquee {
+    --marquee-end: 50%;
+  }
+
+  .range {
+    height: 1.75rem;
+    appearance: none;
+    cursor: pointer;
+    background: linear-gradient(var(--line), var(--line)) center / 100% 4px
+      no-repeat;
+  }
+
+  /* An engine drops a whole rule that names the other's selector. */
+  .range::-webkit-slider-thumb {
+    width: 1.125rem;
+    height: 1.125rem;
+    appearance: none;
+    border: 4px solid var(--accent, var(--color-sand));
+    border-radius: 50%;
+    background: var(--background);
+  }
+
+  .range::-moz-range-thumb {
+    width: 0.625rem;
+    height: 0.625rem;
+    border: 4px solid var(--accent, var(--color-sand));
+    border-radius: 50%;
+    background: var(--background);
+  }
+
+  /* The drawn cursor replaces the system one, except where people type. */
+  .custom-cursor,
+  .custom-cursor *:not(input:not([type="range"], [type="checkbox"]), textarea) {
+    cursor: none;
+  }
+
+  /* If scripts fail, the loading screen still leaves. */
+  .preloader {
+    animation: preloader-failsafe 0.6s 8s forwards;
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(var(--marquee-end, -50%));
+  }
+}
+
+@keyframes preloader-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes float {
+  50% {
+    translate: 0 -10px;
+  }
+}
+
+@keyframes grain-fall {
+  from {
+    translate: 0 -100%;
+  }
+  to {
+    translate: 0 350%;
+  }
+}
+
+@keyframes breathe {
+  50% {
+    box-shadow:
+      0 0 0 1px rgb(233 200 115 / 0.7),
+      0 0 34px rgb(201 160 58 / 0.65);
+  }
+}
+
+@keyframes wall-up {
+  to {
+    translate: 0 -50%;
+  }
+}
+
+@keyframes ripple-out {
+  from {
+    opacity: 0.8;
+    scale: 0.35;
+  }
+  to {
+    opacity: 0;
+    scale: 1.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .marquee {
+    animation: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes load-bar {
+  from {
+    transform: scaleX(0);
+  }
+}
