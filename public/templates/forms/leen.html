@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عيادة لين</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;700&display=swap">
+<style>
+  :root { --bg: #e3f3f4; --text: #12363a; --primary: #0e7480; --on-primary: #ffffff; --secondary: #46686c; --accent: #ffdf8e; --card: #ffffff; }
+  * { box-sizing: border-box; margin: 0; }
+  button, input, select, textarea { border: 0; background: none; color: inherit; font: inherit; }
+  button, label { cursor: pointer; }
+  a { color: inherit; }
+  body { display: grid; min-height: 100svh; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 16px; background: var(--bg); color: var(--text); font: 400 16px/1.5 "Noto Sans Arabic", sans-serif; }
+  form { width: min(400px, 100%); padding: 24px 22px; border-radius: 30px; background: var(--card); }
+  h1 { font-size: 23px; font-weight: 700; }
+  fieldset { min-width: 0; padding: 0; border: 0; margin-top: 16px; }
+  legend { padding: 0; margin-bottom: 8px; font-weight: 500; }
+  .days { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+  .times { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  fieldset label { position: relative; }
+  fieldset input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  fieldset span { display: grid; place-items: center; align-content: center; border-radius: 17px; background: var(--bg); transition: background .2s, color .2s, transform .25s cubic-bezier(.3, 1.6, .5, 1); }
+  .days span { height: 74px; }
+  .days b { font-size: 22px; font-weight: 700; line-height: 1.2; }
+  .days small { font-size: 14px; }
+  .times span { height: 46px; }
+  fieldset label:hover span { background: #cfe9eb; }
+  fieldset :checked + span { background: var(--primary); color: var(--on-primary); transform: scale(1.03); }
+  fieldset :focus-visible + span { outline: 3px solid var(--accent); outline-offset: 1px; box-shadow: 0 0 0 5px var(--text); }
+  fieldset :disabled + span { background: none; color: var(--secondary); text-decoration: line-through; cursor: not-allowed; }
+  .send { width: 100%; height: 54px; margin-top: 20px; border-radius: 27px; background: var(--primary); color: var(--on-primary); font-weight: 700; transition: background .25s; }
+  .send:hover { background: #0a5b65; }
+  .send:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+  p { margin-top: 12px; min-height: 24px; color: var(--secondary); text-align: center; }
+  .done p { padding: 8px; border-radius: 14px; background: var(--accent); color: var(--text); font-weight: 500; }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<form>
+  <h1>احجز موعداً مع د. لين</h1>
+  <fieldset><legend>اليوم</legend><div class="days"></div></fieldset>
+  <fieldset><legend>الوقت</legend><div class="times"></div></fieldset>
+  <button class="send">أكّد الموعد</button>
+  <p role="status">الزيارة ٣٠ دقيقة، والإلغاء مجاني قبل يوم.</p>
+</form>
+<script>
+  const form = document.querySelector("form");
+  const names = new Intl.DateTimeFormat("ar-EG", { weekday: "long" });
+  const digits = (n) => n.toLocaleString("ar-EG");
+  const days = Array.from({ length: 5 }, (_, i) => new Date(Date.now() + (i + 1) * 864e5));
+  // Taken times for each day, by position. Load yours from the server.
+  const taken = [[0, 1, 4], [2], [0, 3, 5], [1, 2], [4]];
+  const times = ["٩:٠٠ ص", "١٠:٣٠ ص", "١٢:٠٠ م", "٤:٠٠ م", "٥:٣٠ م", "٧:٠٠ م"];
+  document.querySelector(".days").innerHTML = days.map((day, i) => `<label><input type="radio" name="day" value="${i}" ${i ? "" : "checked"}><span><small>${names.format(day).replace("ال", "")}</small><b>${digits(day.getDate())}</b></span></label>`).join("");
+  function draw() {
+    const full = taken[form.day.value];
+    const before = form.time?.value;
+    const first = before && !full.includes(+before) ? +before : times.findIndex((_, i) => !full.includes(i));
+    document.querySelector(".times").innerHTML = times.map((time, i) => `<label><input type="radio" name="time" value="${i}" ${full.includes(i) ? "disabled" : ""} ${i === first ? "checked" : ""}><span>${time}</span></label>`).join("");
+  }
+  form.addEventListener("change", (event) => {
+    if (event.target.name === "day") draw();
+    form.classList.remove("done");
+    form.querySelector(".send").textContent = "أكّد الموعد";
+  });
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    form.classList.add("done");
+    form.querySelector(".send").textContent = "تم الحجز";
+    form.querySelector("p").textContent = `نراك ${names.format(days[form.day.value])} الساعة ${times[form.time.value]}`;
+  });
+  draw();
+</script>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

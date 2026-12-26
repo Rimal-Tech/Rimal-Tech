@@ -6,7 +6,8 @@ import { queries, useMedia } from "@/lib/media";
 
 type Mode = "idle" | "active" | "hidden";
 
-const typing = "input:not([type=range], [type=checkbox]), textarea";
+// Text fields and framed pages show the cursor of the system.
+const system = "input:not([type=range], [type=checkbox]), textarea, iframe";
 const interactive = "a, button, label, summary, [type=range], [role=option]";
 
 export function Cursor() {
@@ -27,15 +28,18 @@ export function Cursor() {
       x.set(event.clientX);
       y.set(event.clientY);
       const target = event.target as Element;
-      if (!target.closest || target.closest(typing)) setMode("hidden");
+      if (!target.closest || target.closest(system)) setMode("hidden");
       else setMode(target.closest(interactive) ? "active" : "idle");
     }
     const onLeave = () => setMode("hidden");
 
     addEventListener("pointermove", onMove, { passive: true });
+    // Moves stop at the edge of a frame, but entering it still counts.
+    addEventListener("pointerover", onMove, { passive: true });
     document.documentElement.addEventListener("pointerleave", onLeave);
     return () => {
       removeEventListener("pointermove", onMove);
+      removeEventListener("pointerover", onMove);
       document.documentElement.removeEventListener("pointerleave", onLeave);
       document.documentElement.classList.remove("custom-cursor");
     };

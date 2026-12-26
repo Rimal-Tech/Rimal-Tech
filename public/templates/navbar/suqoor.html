@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نادي الصقور</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Changa:wght@400;600;800&display=swap">
+<style>
+  :root {
+    --bg: #101011;
+    --text: #ffffff;
+    --primary: #ff4326;
+    --on-primary: #101011;
+    --secondary: #b4b4b8;
+    --accent: #ffd400;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--bg); color: var(--text); font: 400 17px/1.5 "Changa", sans-serif; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  header { position: sticky; top: 0; z-index: 4; }
+  .main { position: relative; display: flex; align-items: stretch; height: 84px; background: #1c1c1f; }
+  .crest { position: relative; z-index: 1; display: flex; align-items: center; gap: 14px; margin-inline-end: 26px; padding-inline: 40px 46px; background: var(--primary); color: var(--on-primary); font-size: 27px; font-weight: 800; line-height: 1; clip-path: polygon(0 0, 100% 0, 100% 100%, 34px 100%); }
+  .crest svg { width: 46px; }
+  nav { display: flex; }
+  nav a { position: relative; display: grid; place-items: center; padding: 0 24px; font-size: 19px; font-weight: 600; overflow: hidden; transform: skewX(20deg); }
+  nav a > span { transform: skewX(-20deg); }
+  nav a::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--text); transform: translateY(101%); transition: transform .28s cubic-bezier(.2, .8, .2, 1); }
+  nav a:hover, nav a:focus-visible { color: var(--on-primary); }
+  nav a:hover::before, nav a:focus-visible::before { transform: none; }
+  nav a[aria-current]::after { content: ""; position: absolute; inset: auto 0 0; height: 6px; background: var(--primary); }
+  .tickets { display: grid; place-items: center; align-self: center; margin-inline: auto 34px; padding: 11px 32px; background: var(--accent); color: var(--on-primary); font-weight: 800; font-size: 19px; line-height: 1.4; transform: skewX(20deg); transition: background .2s; }
+  .tickets:hover { background: #fff; }
+  .tickets span { transform: skewX(-20deg); }
+  .live { display: flex; align-items: center; gap: 26px; height: 52px; padding: 0 40px; background: #29292d; }
+  .live strong { display: flex; align-items: center; gap: 10px; color: var(--accent); font-weight: 600; }
+  .live strong::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--primary); animation: pulse 1.4s infinite; }
+  @keyframes pulse { 50% { opacity: .25; } }
+  .score { display: flex; align-items: center; gap: 12px; font-weight: 600; }
+  .score b { padding: 0 14px; background: var(--bg); font-size: 22px; font-weight: 800; }
+  .score b.goal { animation: goal 1s; }
+  @keyframes goal { 0%, 60% { background: var(--accent); color: var(--on-primary); } }
+  .live p { color: var(--secondary); }
+  .live a { margin-inline-start: auto; text-decoration: underline; text-underline-offset: 6px; }
+  .toggle { display: none; }
+  main { position: relative; padding: 46px 40px 70px; }
+  h1 { font-size: clamp(44px, 7vw, 92px); font-weight: 800; line-height: 1.15; }
+  main p { color: var(--secondary); font-size: 21px; }
+  .number { position: absolute; top: -30px; left: 4%; z-index: -1; color: #1f1f22; font-size: 420px; font-weight: 800; line-height: 1; }
+  @media (max-width: 1020px) {
+    .main { height: 68px; }
+    .crest { padding-inline: 18px 42px; margin: 0; font-size: 22px; }
+    .crest svg { width: 36px; }
+    .tickets { margin-inline: auto 4px; padding: 10px 18px; font-size: 17px; }
+    .toggle { display: grid; width: 56px; place-content: center; gap: 6px; }
+    .toggle i { width: 24px; height: 3px; background: currentColor; transform: skewX(20deg); transition: transform .25s; }
+    .toggle[aria-expanded="true"] i:first-child { transform: translateY(4.5px) rotate(45deg); }
+    .toggle[aria-expanded="true"] i:last-child { transform: translateY(-4.5px) rotate(-45deg); }
+    nav { position: absolute; inset: 100% 0 auto; z-index: 3; flex-direction: column; background: var(--bg); visibility: hidden; clip-path: inset(0 0 100%); transition: clip-path .35s cubic-bezier(.2, .8, .2, 1), visibility .35s; }
+    nav.open { visibility: visible; clip-path: inset(0); }
+    nav a { place-items: center start; padding: 9px 22px; border-bottom: 1px solid #29292d; font-size: 28px; font-weight: 800; transform: none; }
+    nav a > span { transform: none; }
+    nav a[aria-current]::after { inset: 0 0 0 auto; width: 8px; height: auto; }
+    .live { gap: 14px; padding: 0 18px; }
+    .live p, .live a { display: none; }
+    .score { margin-inline-start: auto; font-size: 16px; }
+    main { padding: 34px 18px; }
+    .number { font-size: 260px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="main">
+    <a class="crest" href="#"><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M23 1 43 8v16c0 11-10 18-20 21C13 42 3 35 3 24V8Z" fill="#101011"/><path d="M9 14q14 0 17 9l11-4q-3 12-13 13l-3 7-3-8q-8-4-9-17Z" fill="#fff"/><path d="m26 23 4 1-3 2Z" fill="#ff4326"/></svg>الصقور</a>
+    <nav id="nav" aria-label="التنقل الرئيسي"><a href="#" aria-current="page"><span>المباريات</span></a><a href="#"><span>الفريق</span></a><a href="#"><span>الأكاديمية</span></a><a href="#"><span>المتجر</span></a><a href="#"><span>الأعضاء</span></a></nav>
+    <a class="tickets" href="#"><span>التذاكر</span></a>
+    <button class="toggle" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+  </div>
+  <div class="live"><strong>مباشر، د <span class="minute">٧٤</span></strong><div class="score">الصقور <b>٢ : ١</b> المرفأ</div><p>هدف التقدم لسامي الغامدي في الدقيقة ٦٨</p><a href="#">شاهد البث</a></div>
+</header>
+<main><h1>تسعون دقيقة<br>ولا خطوة للخلف</h1><p>الجمعة القادمة أمام النوارس، الثامنة مساءً على ملعب الوادي.</p><span class="number" aria-hidden="true">٩</span></main>
+<script>
+  const nav = document.querySelector("nav");
+  const toggle = document.querySelector(".toggle");
+  const minute = document.querySelector(".minute");
+  const score = document.querySelector(".score b");
+  const arabic = (number) => number.toLocaleString("ar-EG");
+  let time = 74;
+
+  function show(open) {
+    nav.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", open);
+  }
+  toggle.addEventListener("click", () => show(!nav.classList.contains("open")));
+  nav.addEventListener("click", (event) => {
+    const link = event.target.closest("a");
+    if (!link) return;
+    event.preventDefault();
+    nav.querySelector("[aria-current]").removeAttribute("aria-current");
+    link.setAttribute("aria-current", "page");
+    show(false);
+  });
+  document.addEventListener("keydown", (event) => event.key === "Escape" && show(false));
+
+  // A minute of the match passes every few seconds.
+  const match = setInterval(() => {
+    minute.textContent = arabic(++time);
+    if (time === 81) {
+      score.textContent = "٣ : ١";
+      score.classList.add("goal");
+      document.querySelector(".live p").textContent = "هدف ثالث لبدر الشهري في الدقيقة ٨١";
+    }
+    if (time === 90) clearInterval(match);
+  }, 3000);
+</script>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

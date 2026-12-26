@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overtone</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Epilogue:wght@400;600&display=swap">
+<style>
+  :root {
+    --bg: #3a12e0;
+    --text: #ffffff;
+    --primary: #d8ff3e;
+    --on-primary: #14053f;
+    --secondary: #c9bcff;
+    --accent: #ff6ad5;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--bg); color: var(--text); font: 400 18px/1.5 Epilogue, sans-serif; }
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible { outline: 3px solid var(--primary); outline-offset: 4px; }
+  .hero { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: 100svh; overflow: hidden; }
+  header, footer { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 26px 36px; }
+  .brand { font-weight: 600; font-size: 21px; }
+  nav { display: flex; gap: 30px; }
+  nav a { padding: 10px 0; }
+  nav a:hover { color: var(--primary); }
+  h1 { font: 400 min(25.5vw, 33svh)/1.06 Anton, sans-serif; text-transform: uppercase; }
+  .row { display: flex; width: max-content; will-change: transform; animation: slide 26s linear infinite; }
+  .row + .row { animation-direction: reverse; animation-duration: 34s; color: transparent; -webkit-text-stroke: 3px var(--text); }
+  .row span { padding-inline-end: .24em; }
+  .row em { color: var(--primary); font-style: normal; -webkit-text-stroke: 0; }
+  .badge { position: absolute; z-index: 1; inset: 50% auto auto 50%; width: 250px; height: 250px; margin: -125px; }
+  .badge svg { width: 100%; overflow: visible; animation: turn 18s linear infinite; }
+  .badge a { position: absolute; inset: 0; display: grid; place-items: center; font: 400 40px/1.02 Anton, sans-serif; color: var(--on-primary); text-align: center; text-transform: uppercase; }
+  .badge:hover svg { animation-duration: 5s; }
+  footer p { max-width: 520px; font-size: 20px; }
+  .works { display: flex; gap: 14px; }
+  .works a { min-width: 150px; padding: 14px 0 0; border-top: 2px solid var(--secondary); }
+  .works a:hover { border-color: var(--primary); color: var(--primary); }
+  .works small { display: block; color: var(--secondary); font-size: 15px; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+  @keyframes turn { to { transform: rotate(1turn); } }
+  @media (max-width: 860px) {
+    header, footer { padding: 20px; }
+    nav a:not(:last-child) { display: none; }
+    h1 { font-size: 25svh; }
+    .badge { scale: .74; }
+    footer { flex-direction: column; align-items: stretch; }
+    footer p { font-size: 18px; }
+    .works a { flex: 1; min-width: 0; font-size: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+</head>
+<body>
+<section class="hero">
+  <header><a class="brand" href="#">Overtone</a><nav aria-label="Main"><a href="#">Work</a><a href="#">Studio</a><a href="#">Reel</a><a href="#">Contact</a></nav></header>
+  <h1 aria-label="We make brands move">
+    <span class="row" aria-hidden="true"><span>We make <em>brands</em> move</span><span>We make <em>brands</em> move</span><span>We make <em>brands</em> move</span><span>We make <em>brands</em> move</span></span>
+    <span class="row" aria-hidden="true"><span>Then we turn it <em>up</em></span><span>Then we turn it <em>up</em></span><span>Then we turn it <em>up</em></span><span>Then we turn it <em>up</em></span></span>
+  </h1>
+  <div class="badge"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="m100 2 14 24 22-17 5 27 26-9-3 28 28 2-13 25 25 14-23 16 18 21-27 6 9 26-28-2-1 28-25-12-13 25-17-22-20 19-7-27-26 10 1-28-28-1 11-25-26-13 22-17-19-21 27-7-10-26 28 1 0-28 25 11Z" fill="var(--accent)"/></svg><a href="#">Play<br>the reel</a></div>
+  <footer><p>Motion identities for people who are tired of logos that just sit there. Lisbon and Beirut, since 2017.</p><div class="works"><a href="#">Radio Cairo<small>Identity</small></a><a href="#">Fizz Cola<small>Launch film</small></a><a href="#">Metro 9<small>Wayfinding</small></a></div></footer>
+</section>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

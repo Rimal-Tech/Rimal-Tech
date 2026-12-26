@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap">
+<style>
+  :root { --bg: #15201b; --text: #f3efe2; --primary: #f3efe2; --on-primary: #15201b; --secondary: #c4cbbd; --accent: #d7b56d; }
+  * { box-sizing: border-box; margin: 0; }
+  button, input, select, textarea { border: 0; background: none; color: inherit; font: inherit; }
+  button, label { cursor: pointer; }
+  a { color: inherit; }
+  body { min-height: 100svh; background: var(--bg); color: var(--text); font: 500 19px/1.35 "Cormorant Garamond", serif; }
+  main { display: flex; height: 100svh; min-height: 380px; gap: 8px; padding: 14px; }
+  button { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; text-align: left; transition: flex-grow .9s cubic-bezier(.3, .9, .2, 1); }
+  button[aria-expanded="true"] { flex-grow: 6; }
+  button svg { position: absolute; top: 0; left: 50%; height: 100%; min-width: 460px; translate: -50%; filter: brightness(.62) saturate(.8); transition: filter .7s; }
+  button:hover svg, button[aria-expanded="true"] svg { filter: none; }
+  button::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgb(10 16 13 / .85)); }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .side { position: absolute; z-index: 1; bottom: 18px; left: 50%; writing-mode: vertical-rl; rotate: 180deg; translate: 50%; font-size: 21px; white-space: nowrap; transition: opacity .3s; }
+  .full { position: absolute; z-index: 1; bottom: 18px; left: 20px; width: min(250px, 42vw); opacity: 0; transform: translateY(14px); transition: opacity .3s, transform .3s; }
+  .full b { display: block; font-size: clamp(26px, 7vw, 34px); font-weight: 500; line-height: 1.05; }
+  [aria-expanded="true"] .side { opacity: 0; }
+  [aria-expanded="true"] .full { opacity: 1; transform: none; transition: opacity .6s .35s, transform .7s .35s; }
+  .side { transform: translateX(50%); translate: none; }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <button type="button" aria-expanded="false"><svg viewBox="0 0 460 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#31506b" d="M0 0h460v400H0z"/><circle cx="230" cy="120" r="46" fill="#f3e3b8"/><path d="M0 260 120 160l80 70 90-110 170 160v120H0Z" fill="#1d3246"/><path d="M0 320q120-40 230 0t230-10v90H0Z" fill="#f3efe2" opacity=".85"/></svg><span class="side">Nocturnes</span><span class="full"><b>Nocturnes</b>Piano by one lamp, 6 November</span></button>
+  <button type="button" aria-expanded="true"><svg viewBox="0 0 460 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#a63d2f" d="M0 0h460v400H0z"/><path d="M230 20c60 40 40 90 26 118 40 28 58 74 40 122-16 42-116 42-132 0-18-48 0-94 40-122-14-28-34-78 26-118Z" fill="#d7893f"/><path d="M222 60h16v230h-16z" fill="#3b1510"/><circle cx="230" cy="204" r="22" fill="#3b1510"/><path d="M60 0v400M400 0v400" stroke="#8a2f24" stroke-width="40"/><path d="M0 340h460v60H0z" fill="#3b1510"/></svg><span class="side">Strings</span><span class="full"><b>Strings</b>The Marlow Quartet plays Ravel, 13 November</span></button>
+  <button type="button" aria-expanded="false"><svg viewBox="0 0 460 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#d7b56d" d="M0 0h460v400H0z"/><path d="M0 400V210a230 230 0 0 1 460 0v190Z" fill="#8c6a2c"/><path d="M60 400V230a170 170 0 0 1 340 0v170Z" fill="#5b4319"/><path d="M130 400V250a100 100 0 0 1 200 0v150Z" fill="#2c200c"/><circle cx="230" cy="70" r="14" fill="#fff6dc"/></svg><span class="side">Choir</span><span class="full"><b>Choir</b>Sixty voices, no microphones, 20 November</span></button>
+  <button type="button" aria-expanded="false"><svg viewBox="0 0 460 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#3f6b57" d="M0 0h460v400H0z"/><g fill="none" stroke="#f3efe2" stroke-width="7"><circle cx="230" cy="190" r="120"/><circle cx="230" cy="190" r="84"/><circle cx="230" cy="190" r="48"/></g><circle cx="230" cy="190" r="17" fill="#d7b56d"/><path d="M330 60 256 178" stroke="#15201b" stroke-width="12" stroke-linecap="round"/></svg><span class="side">Late set</span><span class="full"><b>Late set</b>Records and red wine until one, 27 November</span></button>
+</main>
+<script>
+  const panels = [...document.querySelectorAll("button")];
+  const open = (panel) => panels.forEach((other) => other.setAttribute("aria-expanded", other === panel));
+  panels.forEach((panel) => {
+    panel.addEventListener("click", () => open(panel));
+    panel.addEventListener("focus", () => open(panel));
+    panel.addEventListener("pointerenter", (event) => event.pointerType === "mouse" && open(panel));
+  });
+</script>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دار سهيل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Markazi+Text:wght@400;500&display=swap">
+<style>
+  :root {
+    --bg: #0d2b27;
+    --text: #f2ece0;
+    --primary: #e9b99a;
+    --on-primary: #1d1512;
+    --secondary: #b9c8c0;
+    --accent: #e9b99a;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--bg); color: var(--text); font: 400 22px/1.4 "Markazi Text", serif; }
+  a { color: inherit; text-decoration: none; }
+  button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+  ul { padding: 0; list-style: none; }
+  :focus-visible { outline: 1px solid var(--accent); outline-offset: 6px; }
+  .page { position: relative; min-height: 100svh; overflow: hidden; }
+  .scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+  header { position: relative; z-index: 3; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 26px 52px; }
+  header::after { content: ""; position: absolute; inset: auto 52px 0; height: 1px; background: rgb(242 236 224 / .3); }
+  nav.side { display: flex; gap: 38px; }
+  nav.side a { position: relative; padding: 8px 0; }
+  nav.side a::after { content: ""; position: absolute; inset: auto 0 2px; height: 1px; background: var(--accent); transform: scaleX(0); transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+  nav.side a:hover::after, nav.side a[aria-current]::after { transform: none; }
+  .brand { text-align: center; font: 700 38px/1.2 "Aref Ruqaa", serif; }
+  .end { display: flex; align-items: center; justify-content: flex-end; gap: 30px; }
+  .book { padding: 8px 26px 9px; border: 1px solid var(--accent); color: var(--accent); transition: background .4s, color .4s; }
+  .book:hover { background: var(--primary); color: var(--on-primary); }
+  .open { display: flex; align-items: center; gap: 12px; min-height: 44px; }
+  .open i { display: grid; gap: 7px; }
+  .open i::before, .open i::after { content: ""; width: 30px; height: 1px; background: currentColor; transition: transform .5s; }
+  .open i::after { transform: scaleX(.6); transform-origin: right; }
+  .open:hover i::after { transform: none; }
+  .intro { position: relative; z-index: 1; max-width: 640px; margin-top: 9svh; padding: 0 52px; }
+  h1 { white-space: nowrap; font: 400 58px/1.35 "Aref Ruqaa", serif; }
+  .intro p { margin-top: 8px; text-wrap: balance; color: #dbe4de; font-size: 25px; }
+  dialog { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: #f2ece0; color: #12312c; clip-path: inset(0 0 100% 0); transition: clip-path .8s cubic-bezier(.76, 0, .24, 1), display .8s allow-discrete, overlay .8s allow-discrete; }
+  dialog[open] { clip-path: inset(0); }
+  @starting-style { dialog[open] { clip-path: inset(0 0 100% 0); } }
+  .menu { display: grid; grid-template-columns: 1fr 42%; height: 100%; }
+  .menu nav { display: flex; flex-direction: column; justify-content: center; overflow: auto; padding: 24px 52px; }
+  .close { position: absolute; top: 24px; right: 52px; z-index: 1; min-height: 44px; border-bottom: 1px solid; }
+  .menu li a { display: flex; align-items: baseline; gap: 22px; padding: 4px 0; font: 400 clamp(30px, 8.5svh, 58px)/1.45 "Aref Ruqaa", serif; transition: padding .5s cubic-bezier(.2, .8, .2, 1), color .3s; }
+  .menu li a:hover, .menu li a:focus-visible { padding-inline-start: 26px; color: #9a4a22; }
+  .menu li small { color: #4d6660; font: 400 21px "Markazi Text", serif; }
+  .view { position: relative; overflow: hidden; }
+  .view svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transform: scale(1.06); transition: opacity .7s, transform 1.2s; }
+  .view svg.on { opacity: 1; transform: none; }
+  @media (max-width: 960px) {
+    header { grid-template-columns: 1fr auto; padding: 16px 22px; }
+    header::after { inset-inline: 22px; }
+    nav.side, .book { display: none; }
+    .brand { font-size: 32px; }
+    .intro { padding: 0 22px; }
+    h1 { font-size: 42px; }
+    .menu { grid-template: 1fr 24% / 1fr; }
+    .menu nav { padding: 70px 22px 10px; }
+    .close { right: 22px; top: 14px; }
+    .menu li small { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <svg class="scene" viewBox="0 0 1280 700" preserveAspectRatio="xMinYMax slice" aria-hidden="true"><rect width="1280" height="700" fill="#0d2b27"/><circle cx="425" cy="294" r="46" fill="#e9b99a"/><path d="M0 420 190 300l150 90 170-150 220 180 190-110 360 150v240H0Z" fill="#174640"/><path d="M0 520q240-90 520-40t760-60v280H0Z" fill="#123a34"/><g fill="#0a211e"><path d="M150 560V430h60v-50h110v50h70v130Z"/><path d="M212 380a53 40 0 0 1 106 0Z"/></g><g fill="#f0c9a0"><path d="M250 460a14 14 0 0 1 28 0v36h-28ZM174 470a9 9 0 0 1 18 0v24h-18ZM346 470a9 9 0 0 1 18 0v24h-18Z"/></g><path d="M0 590q300-60 640-20t640-30v160H0Z" fill="#0a211e"/></svg>
+  <header>
+    <nav class="side" aria-label="التنقل الرئيسي"><a href="#" aria-current="page">الدار</a><a href="#">الأجنحة</a><a href="#">المائدة</a></nav>
+    <a class="brand" href="#">دار سُهيل</a>
+    <div class="end"><a class="book" href="#">احجز إقامتك</a><button class="open" type="button">القائمة <i></i></button></div>
+  </header>
+  <div class="intro"><h1>نام حيث تنام النجوم</h1><p>اثنا عشر جناحاً من الحجر في جبال عسير، والليلة من ١٬٩٠٠&nbsp;ر.س مع العشاء.</p></div>
+</div>
+<dialog aria-label="القائمة">
+  <div class="menu">
+    <nav aria-label="كل الصفحات"><ul>
+      <li><a href="#" data-view="0">الأجنحة <small>اثنا عشر، لكل واحد شرفته</small></a></li>
+      <li><a href="#" data-view="1">المائدة <small>ما ينبت في المدرجات</small></a></li>
+      <li><a href="#" data-view="2">الحمّام <small>ماء دافئ وحجر</small></a></li>
+      <li><a href="#" data-view="3">ليالي الرصد <small>مع فلكي الدار</small></a></li>
+    </ul></nav>
+    <div class="view" aria-hidden="true">
+      <svg class="on" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice"><path fill="#c98a62" d="M0 0h400v600H0Z"/><path d="M90 600V250a110 110 0 0 1 220 0v350Z" fill="#0d2b27"/><circle cx="235" cy="250" r="34" fill="#f2ece0"/><path d="M90 470q110-60 220-10v140H90Z" fill="#1d564d"/><path d="M0 540h400v60H0Z" fill="#8f5433"/></svg>
+      <svg viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice"><path fill="#23594f" d="M0 0h400v600H0Z"/><ellipse cx="200" cy="330" rx="170" ry="170" fill="#f2ece0"/><ellipse cx="200" cy="330" rx="120" ry="120" fill="#e4d6bf"/><path d="M200 230q70 60 0 170-70-110 0-170Z" fill="#7d9a4c"/><circle cx="150" cy="370" r="26" fill="#b5482f"/><circle cx="250" cy="370" r="26" fill="#b5482f"/></svg>
+      <svg viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice"><path fill="#d9c6ae" d="M0 0h400v600H0Z"/><path d="M0 330h400v270H0Z" fill="#2f7a72"/><path d="M0 380q50-22 100 0t100 0 100 0 100 0M0 450q50-22 100 0t100 0 100 0 100 0" stroke="#8fc4ba" stroke-width="5" fill="none"/><path d="M140 330V150a60 60 0 0 1 120 0v180Z" fill="#f2ece0"/></svg>
+      <svg viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice"><path fill="#0b1f2b" d="M0 0h400v600H0Z"/><g fill="#f2ece0"><circle cx="80" cy="110" r="4"/><circle cx="170" cy="190" r="6"/><circle cx="280" cy="140" r="4"/><circle cx="330" cy="260" r="7"/><circle cx="220" cy="310" r="4"/><circle cx="110" cy="290" r="3"/></g><path d="m80 110 90 80 110-50 50 120-110 50Z" stroke="#e9b99a" stroke-width="1.5" fill="none"/><path d="M0 480q200-80 400 0v120H0Z" fill="#143a35"/></svg>
+    </div>
+  </div>
+  <button class="close" type="button">إغلاق</button>
+</dialog>
+<script>
+  const dialog = document.querySelector("dialog");
+  const views = document.querySelectorAll(".view svg");
+  document.querySelector(".open").addEventListener("click", () => dialog.showModal());
+  dialog.addEventListener("click", (event) => {
+    if (event.target.closest("a, .close")) dialog.close();
+  });
+  for (const type of ["pointerover", "focusin"])
+    dialog.addEventListener(type, (event) => {
+      const link = event.target.closest("[data-view]");
+      if (link) views.forEach((view, i) => view.classList.toggle("on", i == link.dataset.view));
+    });
+</script>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

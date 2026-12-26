@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سيولة</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600&display=swap">
+<style>
+  :root {
+    --bg: #07262e;
+    --text: #f2fbfa;
+    --primary: #ff9068;
+    --on-primary: #2c0f04;
+    --secondary: #1fb5a3;
+    --accent: #ffd166;
+    --pane: rgb(255 255 255 / .11);
+    --edge: rgb(255 255 255 / .26);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--bg); color: var(--text); font: 400 16px/1.7 Alexandria, sans-serif; }
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .hero { position: relative; display: flex; flex-direction: column; min-height: 100svh; overflow: hidden; isolation: isolate; }
+  .light { position: absolute; z-index: -1; border-radius: 50%; filter: blur(70px); animation: drift 16s ease-in-out infinite alternate; }
+  .light:nth-child(1) { inset: -8% auto auto 24%; width: 480px; height: 480px; background: var(--primary); }
+  .light:nth-child(2) { inset: auto auto -22% -6%; width: 620px; height: 560px; background: var(--secondary); animation-delay: -6s; }
+  .light:nth-child(3) { inset: 46% auto auto 40%; width: 260px; height: 260px; background: var(--accent); opacity: .75; animation-delay: -11s; }
+  .glass {
+    border: 1px solid var(--edge);
+    background: linear-gradient(135deg, rgb(255 255 255 / .2), transparent 55%), rgb(7 38 46 / .58);
+    box-shadow: 0 30px 60px -20px rgb(0 20 26 / .55), inset 0 1px 0 rgb(255 255 255 / .3);
+    backdrop-filter: blur(26px) saturate(1.5);
+    -webkit-backdrop-filter: blur(26px) saturate(1.5);
+  }
+  header { display: flex; align-items: center; gap: 32px; width: min(1160px, 100% - 40px); margin: 24px auto 0; padding: 10px 24px 10px 10px; border-radius: 22px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 600; }
+  nav { display: flex; gap: 8px; margin-inline-end: auto; }
+  nav a { padding: 9px 14px; border-radius: 12px; font-size: 15px; }
+  nav a:hover { background: var(--pane); }
+  .button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 22px; border-radius: 14px; font-weight: 600; white-space: nowrap; transition: filter .2s; }
+  .solid { background: var(--primary); color: var(--on-primary); }
+  .button:hover { filter: brightness(1.1); }
+  .body { display: grid; flex: 1; grid-template-columns: 1fr 1.05fr; align-items: center; gap: 56px; width: min(1160px, 100% - 40px); margin: auto; padding: 40px 0; }
+  h1 { font-size: clamp(2.5rem, 4.9vw, 4rem); font-weight: 600; line-height: 1.32; text-wrap: balance; }
+  .body p.lead { max-width: 430px; margin: 20px 0 32px; color: rgb(242 251 250 / .86); font-size: 18px; font-weight: 300; line-height: 1.9; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .actions .button { min-height: 54px; padding: 0 28px; }
+  .stage { position: relative; height: 510px; }
+  .card { position: absolute; border-radius: 26px; }
+  .bank { inset: 0 0 auto auto; display: flex; flex-direction: column; justify-content: space-between; width: 380px; height: 232px; padding: 26px; rotate: -5deg; }
+  .bank strong { display: block; font-size: 34px; font-weight: 500; line-height: 1.3; }
+  .bank small, .row small { color: rgb(242 251 250 / .8); font-size: 14px; }
+  .bank .head { display: flex; justify-content: space-between; }
+  .bank bdi { letter-spacing: .1em; }
+  .list { inset: 176px auto auto 0; width: 410px; padding: 22px 24px; }
+  .list h2 { margin-bottom: 8px; font-size: 16px; font-weight: 500; }
+  .row { display: flex; align-items: center; gap: 14px; padding: 11px 0; border-top: 1px solid rgb(255 255 255 / .16); }
+  .row span:nth-child(2) { flex: 1; line-height: 1.45; }
+  .row small { display: block; }
+  .icon { display: grid; flex: none; width: 42px; height: 42px; place-items: center; border-radius: 13px; background: rgb(255 255 255 / .15); }
+  .icon svg { width: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .in { color: #9df5d0; }
+  @keyframes drift { to { transform: translate(70px, 50px) scale(1.15); } }
+  @media (max-width: 960px) {
+    nav { display: none; }
+    header .button { margin-inline-start: auto; }
+    .light:nth-child(1) { inset: 42% auto auto 30%; width: 340px; height: 340px; }
+    .body { grid-template-columns: 1fr; gap: 36px; }
+    .stage { height: 440px; }
+    .bank { width: min(330px, 88%); height: 200px; }
+    .bank strong { font-size: 28px; }
+    .list { inset: 146px 0 auto 0; width: min(410px, 100%); }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="light"></div><div class="light"></div><div class="light"></div>
+
+  <header class="glass">
+    <a class="brand" href="#">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2c6 7 10 11.5 10 16.500A10 10 0 0 1 5 18.500C5 13.5 9 9 15 2Z" fill="var(--primary)"/><path d="M5.4 16c5-3.5 9 3 19.2 0A10 10 0 1 1 5.4 16Z" fill="var(--text)"/></svg>
+      سيولة
+    </a>
+    <nav aria-label="الرئيسية">
+      <a href="#">الحسابات</a><a href="#">البطاقات</a><a href="#">الادخار</a><a href="#">الرسوم</a>
+    </nav>
+    <a class="button solid" href="#">افتح حساباً</a>
+  </header>
+
+  <div class="body">
+    <div>
+      <h1>راتبك واضح من أول يوم لآخر يوم</h1>
+      <p class="lead">سيولة تفصل الإيجار والفواتير عن مصروفك لحظة نزول الراتب، فتعرف كم بقي لك فعلاً.</p>
+      <div class="actions">
+        <a class="button solid" href="#">ابدأ مجاناً</a>
+        <a class="button glass" href="#">شاهد كيف تعمل</a>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="card bank glass">
+        <div class="head"><div><small>المتاح للصرف</small><strong>٣٬٢٤٠٫٥٠ ر.س</strong></div>
+          <svg width="46" height="28" viewBox="0 0 46 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="var(--primary)"/><circle cx="32" cy="14" r="14" fill="var(--accent)" opacity=".85"/></svg>
+        </div>
+        <bdi dir="ltr">•••• 4417</bdi>
+      </div>
+      <div class="card list glass">
+        <h2>هذا الأسبوع</h2>
+        <div class="row"><span class="icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span><span>راتب مارس<small>أُودع صباح اليوم</small></span><b class="in">+١١٬٢٠٠</b></div>
+        <div class="row"><span class="icon"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4Z"/></svg></span><span>حصالة الإيجار<small>تحويل تلقائي</small></span><b>−٢٬٥٠٠</b></div>
+        <div class="row"><span class="icon"><svg viewBox="0 0 24 24"><path d="M5 9h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5ZM17 10h2a2 2 0 0 1 0 5h-2M9 3v3M13 3v3"/></svg></span><span>مقهى غيمة<small>أمس، ٨:١٠ مساءً</small></span><b>−٢٣</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

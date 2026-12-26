@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دار العود</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;700&display=swap">
+<style>
+  :root { --bg: #1f120d; --text: #f7e9d7; --primary: #d9a15b; --on-primary: #1f120d; --secondary: #cbb29c; --accent: #d9a15b; --card: #2d1b13; }
+  * { box-sizing: border-box; margin: 0; }
+  button, input, select, textarea { border: 0; background: none; color: inherit; font: inherit; }
+  button, label { cursor: pointer; }
+  a { color: inherit; }
+  body { display: grid; min-height: 100svh; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 20px; background: radial-gradient(70% 60% at 50% 20%, #4a2a1a, transparent), var(--bg); color: var(--text); font: 400 18px/1.6 "El Messiri", serif; }
+  article { width: min(340px, 100%); padding: 10px 26px 26px; border: 1px solid rgb(217 161 91 / .4); border-radius: 170px 170px 6px 6px; background: linear-gradient(#3a2318, var(--card)); text-align: center; }
+  .bottle { display: block; height: 214px; margin: 14px auto 0; overflow: visible; }
+  .smoke { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; opacity: .3; stroke-dasharray: 40 90; animation: rise 6s linear infinite; }
+  .smoke + .smoke { animation-delay: -3s; }
+  @keyframes rise { to { stroke-dashoffset: -130; } }
+  .juice { transition: fill .6s; }
+  h2 { font-size: 30px; font-weight: 700; line-height: 1.4; }
+  .tabs { display: flex; justify-content: center; margin-top: 6px; border-block: 1px solid rgb(217 161 91 / .3); }
+  .tabs button { position: relative; flex: 1; height: 48px; color: var(--secondary); transition: color .3s; }
+  .tabs button::after { content: ""; position: absolute; inset: auto 20% -1px; height: 2px; background: var(--primary); transform: scaleX(0); transition: transform .4s; }
+  .tabs [aria-selected="true"] { color: var(--primary); }
+  .tabs [aria-selected="true"]::after { transform: none; }
+  .note { min-height: 62px; padding-top: 12px; }
+  .note.in { animation: in .5s; }
+  @keyframes in { from { opacity: 0; transform: translateY(8px); } }
+  .ask { width: 100%; height: 50px; margin-top: 12px; border: 1px solid var(--primary); color: var(--primary); transition: background .3s, color .3s; }
+  .ask:hover { background: var(--primary); color: var(--on-primary); }
+  :focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<article>
+  <svg class="bottle" viewBox="0 0 140 214" aria-hidden="true"><path class="smoke" d="M66 48c-14-14 12-20 0-34S74-4 66-20"/><path class="smoke" d="M76 48c12-16-10-22 2-36s-8-18 0-32"/><path d="M56 52h28v18H56z" fill="#d9a15b"/><path d="M50 40h40v14H50z" fill="#b87f3c"/><path d="M62 70h16v12H62z" fill="#8a5a28"/><path d="M34 96a14 14 0 0 1 14-14h44a14 14 0 0 1 14 14v94a16 16 0 0 1-16 16H50a16 16 0 0 1-16-16Z" fill="#f7e9d7" opacity=".16" stroke="#f7e9d7" stroke-opacity=".7" stroke-width="2"/><path class="juice" d="M40 120q15-8 30 0t30 0v68a12 12 0 0 1-12 12H52a12 12 0 0 1-12-12Z" fill="#c4702a"/><path d="m70 134 15 15-15 15-15-15Z" fill="none" stroke="#f7e9d7" stroke-width="2"/><path d="m70 141 8 8-8 8-8-8Z" fill="#f7e9d7"/><path d="M44 98v80" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".5"/></svg>
+  <h2>سَمَر</h2>
+  <div class="tabs" role="tablist" aria-label="طبقات العطر"></div>
+  <p class="note" role="tabpanel"></p>
+  <button class="ask" type="button">اطلب عيّنة، ٤٥ ر.س</button>
+</article>
+<script>
+  const layers = [["الافتتاحية", "برتقال مُر وزعفران، لأول ربع ساعة", "#e08a33"], ["القلب", "ورد طائفي وهيل، حتى المساء", "#b8433f"], ["القاعدة", "عود كمبودي وعنبر، يبقى على البشت", "#6e3a1c"]];
+  const tabs = document.querySelector(".tabs");
+  const note = document.querySelector(".note");
+  tabs.innerHTML = layers.map(([name]) => `<button type="button" role="tab">${name}</button>`).join("");
+  const all = [...tabs.children];
+  function show(index) {
+    all.forEach((tab, i) => { tab.setAttribute("aria-selected", i === index); tab.tabIndex = i === index ? 0 : -1; });
+    note.textContent = layers[index][1];
+    document.querySelector(".juice").style.fill = layers[index][2];
+    note.classList.remove("in");
+    void note.offsetWidth;
+    note.classList.add("in");
+  }
+  all.forEach((tab, i) => tab.addEventListener("click", () => show(i)));
+  tabs.addEventListener("keydown", (event) => {
+    const step = { ArrowLeft: 1, ArrowRight: -1 }[event.key];
+    if (!step) return;
+    const next = (all.indexOf(document.activeElement) + step + all.length) % all.length;
+    all[next].focus();
+    show(next);
+  });
+  show(0);
+</script>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

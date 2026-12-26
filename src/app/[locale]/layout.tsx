@@ -79,7 +79,7 @@ export default async function RootLayout({
             <Cursor />
             <ScrollProgress />
             <Navbar />
-            {children}
+            <div id="main">{children}</div>
             <Footer />
           </MotionConfig>
         </NextIntlClientProvider>

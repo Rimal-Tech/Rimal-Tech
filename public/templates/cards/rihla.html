@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رحلة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap">
+<style>
+  :root { --bg: #f7f3ee; --text: #26211c; --primary: #26211c; --on-primary: #ffffff; --secondary: #6d6358; --accent: #c9562c; --card: #ffffff; --item: #c9562c; }
+  * { box-sizing: border-box; margin: 0; }
+  button, input, select, textarea { border: 0; background: none; color: inherit; font: inherit; }
+  button, label { cursor: pointer; }
+  a { color: inherit; }
+  body { display: grid; min-height: 100svh; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 20px; background: var(--bg); color: var(--text); font: 400 17px/1.5 "Tajawal", sans-serif; }
+  article { position: relative; width: min(340px, 100%); border-radius: 18px; background: var(--card); overflow: hidden; }
+  .stage { position: relative; display: grid; height: 260px; place-items: center; background: color-mix(in srgb, var(--item) 17%, var(--card)); transition: background .5s; overflow: hidden; }
+  .stage svg { width: 190px; color: var(--item); transition: color .5s, transform .6s cubic-bezier(.3, 1.4, .5, 1); }
+  article:hover .stage svg { transform: rotate(-5deg) scale(1.06); }
+  .stage.swap svg { animation: swap .5s cubic-bezier(.3, 1.3, .5, 1); }
+  @keyframes swap { from { transform: translateX(-60px) rotate(-14deg); opacity: 0; } }
+  .fav { position: absolute; top: 12px; left: 12px; display: grid; width: 46px; height: 46px; place-items: center; border-radius: 50%; background: var(--card); }
+  .fav svg { width: 23px; fill: none; stroke: var(--text); stroke-width: 2; transition: fill .2s, stroke .2s, scale .3s cubic-bezier(.3, 2, .5, 1); }
+  .fav[aria-pressed="true"] svg { fill: var(--accent); stroke: var(--accent); scale: 1.12; }
+  .info { padding: 18px 20px 20px; }
+  .line { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  h2 { font-size: 21px; font-weight: 700; }
+  .line b { white-space: nowrap; font-size: 20px; }
+  p { color: var(--secondary); }
+  .colours { display: flex; gap: 4px; margin: 10px -9px 12px 0; }
+  .colours label { position: relative; display: grid; width: 44px; height: 44px; place-items: center; }
+  .colours input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .colours i { width: 26px; height: 26px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 3px var(--card), 0 0 0 3px var(--c); transition: box-shadow .25s; }
+  .colours :checked + i { box-shadow: 0 0 0 3px var(--card), 0 0 0 5px var(--text); }
+  .colours :focus-visible + i { box-shadow: 0 0 0 3px var(--card), 0 0 0 7px var(--accent); }
+  .buy { width: 100%; height: 50px; border-radius: 12px; background: var(--primary); color: var(--on-primary); font-weight: 700; transition: background .3s; }
+  .buy:hover { background: color-mix(in srgb, var(--primary) 85%, #fff); }
+  button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<article>
+  <div class="stage"><svg viewBox="0 -8 190 208" aria-hidden="true"><path d="M68 40V24a27 27 0 0 1 54 0v16" fill="none" stroke="currentColor" stroke-width="9"/><path d="M40 60a26 26 0 0 1 26-26h58a26 26 0 0 1 26 26v108a22 22 0 0 1-22 22H62a22 22 0 0 1-22-22Z" fill="currentColor"/><path d="M150 84c16 4 20 14 20 28v34c0 12-8 18-20 18ZM40 84c-16 4-20 14-20 28v34c0 12 8 18 20 18Z" fill="currentColor"/><path d="M150 84c16 4 20 14 20 28v34c0 12-8 18-20 18ZM40 84c-16 4-20 14-20 28v34c0 12 8 18 20 18Z" fill="#000" opacity=".2"/><path d="M58 112h74v50a12 12 0 0 1-12 12H70a12 12 0 0 1-12-12Z" fill="#000" opacity=".16"/><path d="M58 112h74M52 70h86" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".75"/><rect x="88" y="112" width="13" height="22" rx="4" fill="#fff" opacity=".85"/></svg>
+    <button class="fav" type="button" aria-label="أضف إلى المفضلة" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20s-8-4.8-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.2 12 20 12 20Z"/></svg></button></div>
+  <div class="info">
+    <div class="line"><h2>حقيبة رحلة ٢٢ لتر</h2><b>٢٨٩ ر.س</b></div>
+    <p>تتسع لحاسب ومقاس ملابس ليومين، <span class="name">لون طيني</span></p>
+    <div class="colours" role="radiogroup" aria-label="اللون"></div>
+    <button class="buy" type="button">أضف إلى السلة</button>
+  </div>
+</article>
+<script>
+  const colours = [["لون طيني", "#c9562c"], ["لون زيتوني", "#66702f"], ["لون كحلي", "#2f4a78"], ["لون رملي", "#c39a5d"]];
+  const card = document.querySelector("article");
+  const stage = document.querySelector(".stage");
+  const group = document.querySelector(".colours");
+  group.innerHTML = colours.map(([name, colour], i) => `<label style="--c:${colour}"><input type="radio" name="colour" value="${i}" aria-label="${name}" ${i ? "" : "checked"}><i></i></label>`).join("");
+  group.addEventListener("change", (event) => {
+    const [name, colour] = colours[event.target.value];
+    card.style.setProperty("--item", colour);
+    document.querySelector(".name").textContent = name;
+    stage.classList.remove("swap");
+    void stage.offsetWidth;
+    stage.classList.add("swap");
+  });
+  const fav = document.querySelector(".fav");
+  fav.addEventListener("click", () => fav.setAttribute("aria-pressed", fav.getAttribute("aria-pressed") !== "true"));
+  const buy = document.querySelector(".buy");
+  buy.addEventListener("click", () => {
+    buy.textContent = "في السلة، شكراً";
+    setTimeout(() => (buy.textContent = "أضف إلى السلة"), 1600);
+  });
+</script>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

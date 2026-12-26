@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>غيم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zain:wght@400;700;800&display=swap">
+<style>
+  :root { --bg: #181433; --text: #f3efff; --primary: #b79bff; --on-primary: #181433; --secondary: #b8b0dc; --accent: #7fe3ff; }
+  * { box-sizing: border-box; margin: 0; }
+  button, input, select, textarea { border: 0; background: none; color: inherit; font: inherit; }
+  button, label { cursor: pointer; }
+  a { color: inherit; }
+  body { position: relative; display: grid; min-height: 100svh; place-content: center; justify-items: center; gap: 12px; padding: 24px; background: var(--bg); color: var(--secondary); font: 400 21px/1.6 "Zain", sans-serif; text-align: center; overflow: hidden; isolation: isolate; }
+  .glow { position: absolute; z-index: -1; left: 0; top: 0; width: 420px; height: 260px; border-radius: 50%; background: radial-gradient(closest-side, rgb(132 92 255 / .55), rgb(70 180 255 / .16) 60%, transparent); transform: translate(calc(var(--x, 50vw) - 50%), calc(var(--y, 50svh) - 50%)); transition: transform 1s cubic-bezier(.2, .8, .2, 1); }
+  a { position: relative; font-weight: 800; font-size: 40px; line-height: 1.35; text-decoration: none; color: transparent; background: linear-gradient(90deg, #ffc2ea, #b79bff 30%, #7fe3ff 60%, #ffc2ea) 0 0 / 300% 100%; background-clip: text; -webkit-background-clip: text; transition: background-position 1.2s cubic-bezier(.2, .8, .2, 1); }
+  a::after { content: ""; position: absolute; inset: auto 0 -4px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, #ffc2ea, #b79bff, #7fe3ff); box-shadow: 0 0 18px 1px #a58bff; opacity: .45; transform: scaleX(.18); transition: transform .6s cubic-bezier(.2, .8, .2, 1), opacity .4s; }
+  a:hover, a:focus-visible { background-position: 100% 0; }
+  a:hover::after, a:focus-visible::after { opacity: 1; transform: none; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 10px; border-radius: 6px; }
+  p a { font-size: inherit; font-weight: 700; }
+  p { margin-top: 12px; }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<a href="#">اكتب حلمك الليلة</a>
+<p>أو <a href="#">اقرأ أحلام الآخرين</a> بلا أسماء</p>
+<script>
+  addEventListener("pointermove", (event) => {
+    document.body.style.setProperty("--x", event.clientX + "px");
+    document.body.style.setProperty("--y", event.clientY + "px");
+  });
+</script>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halden</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --bg: #f1f1ef;
+    --text: #151515;
+    --primary: #151515;
+    --on-primary: #ffffff;
+    --secondary: #5f5f5a;
+    --accent: #d90429;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--bg); color: var(--text); font: 400 16px/1.5 Archivo, sans-serif; }
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .hero {
+    display: grid;
+    grid-template: auto 1fr auto / repeat(12, 1fr);
+    gap: 0 24px;
+    min-height: 100svh;
+    padding: 28px 40px 36px;
+  }
+  header { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; }
+  .brand { grid-column: span 3; font-size: 20px; font-weight: 600; letter-spacing: -.02em; }
+  nav { display: flex; grid-column: 7 / span 4; gap: 28px; }
+  nav a { padding: 10px 0; }
+  nav a:hover { color: var(--accent); }
+  .bag { grid-column: 11 / -1; justify-self: end; padding: 10px 0; }
+  h1 {
+    grid-area: 2 / 1 / 3 / 7;
+    align-self: center;
+    font-size: clamp(3rem, 8.2vw, 7.4rem);
+    font-weight: 500;
+    line-height: .95;
+    letter-spacing: -.055em;
+  }
+  figure { grid-area: 2 / 6 / 4 / -1; align-self: end; margin-inline: 40px 24px; }
+  figure svg { display: block; width: 100%; max-height: 80svh; overflow: visible; }
+  .measure { stroke-dasharray: 1; animation: measure 1.4s .3s cubic-bezier(.6, 0, .2, 1) both; }
+  .label { fill: var(--accent); font: 500 13px Archivo, sans-serif; animation: show .6s 1.3s both; }
+  .facts { display: flex; grid-area: 3 / 1 / 4 / 7; align-items: end; gap: 48px; }
+  .facts p { max-width: 300px; color: var(--secondary); }
+  .buy {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    min-height: 52px;
+    padding: 0 24px;
+    background: var(--primary);
+    color: var(--on-primary);
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background .2s;
+  }
+  .buy:hover { background: var(--accent); color: #fff; }
+  @keyframes measure { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes show { from { opacity: 0; } }
+  @media (max-width: 760px) {
+    .hero { grid-template: auto auto 1fr auto / 1fr; padding: 20px; }
+    header { display: flex; justify-content: space-between; }
+    nav { display: none; }
+    h1 { grid-area: 2 / 1; margin-top: 48px; font-size: 3.7rem; }
+    figure { grid-area: 3 / 1; margin: 24px 12px; }
+    figure svg { max-height: 44svh; }
+    .facts { grid-area: 4 / 1; flex-direction: column; align-items: stretch; gap: 20px; }
+    .buy { justify-content: space-between; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<section class="hero">
+  <header>
+    <a class="brand" href="#">Halden</a>
+    <nav aria-label="Main">
+      <a href="#">Seating</a><a href="#">Tables</a><a href="#">Lighting</a><a href="#">Workshop</a>
+    </nav>
+    <a class="bag" href="#">Bag (1)</a>
+  </header>
+
+  <h1>A chair you stop noticing</h1>
+
+  <figure>
+    <svg viewBox="70 50 570 550" role="img" aria-label="Side view of the Lund lounge chair in ash and grey wool">
+      <ellipse cx="326" cy="556" rx="226" ry="9" fill="#000" opacity=".07"/>
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M176 552 226 318" stroke="#b98d5c" stroke-width="15"/>
+        <path d="M478 552 446 300" stroke="#b98d5c" stroke-width="15"/>
+        <path d="M206 414H461" stroke="#a67b4b" stroke-width="11"/>
+        <path d="M160 262q8-22 34-22h196q38 0 58 32l20 34" stroke="#c89c6b" stroke-width="17"/>
+      </g>
+      <path d="M168 342q2-30 34-32l232-10q32 0 36 28t-24 34l-240 22q-38 2-38-42Z" fill="#4c4f52"/>
+      <path d="M168 342q2-30 34-32l232-10q22 0 31 13l-255 14q-32 2-37 38-5-9-5-23Z" fill="#62666a"/>
+      <path d="M430 318 496 90q8-26 34-20t20 34l-62 224q-8 26-34 22t-24-32Z" fill="#4c4f52"/>
+      <path d="M430 318 496 90q6-18 22-21l-66 236q-5 20 2 45-32-2-24-32Z" fill="#62666a"/>
+      <g stroke="var(--accent)" stroke-width="1.5" fill="none">
+        <path class="measure" pathLength="1" d="M594 68V552"/>
+        <path class="measure" pathLength="1" d="M586 68h16M586 552h16"/>
+        <path class="measure" pathLength="1" d="M160 584H552"/>
+        <path class="measure" pathLength="1" d="M160 576v16M552 576v16"/>
+      </g>
+      <text class="label" x="606" y="316">78 cm</text>
+      <text class="label" x="338" y="576">64 cm</text>
+    </svg>
+  </figure>
+
+  <div class="facts">
+    <a class="buy" href="#"><span>Buy the Lund chair</span><span>€640</span></a>
+    <p>Solid ash, Danish wool, eleven parts. Every one of them can be replaced.</p>
+  </div>
+</section>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

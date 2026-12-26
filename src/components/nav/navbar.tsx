@@ -10,8 +10,10 @@ import {
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/ui/logo";
+import { SiteLink } from "@/components/ui/site-link";
+import { usePathname } from "@/i18n/navigation";
 import { useActiveSection } from "@/lib/scroll";
-import { navLinks, pageSections } from "@/lib/site";
+import { galleryHref, navLinks, pageSections } from "@/lib/site";
 import { LanguageSwitcher, ThemeToggle } from "./controls";
 import { MegaMenu } from "./mega-menu";
 import { MobileMenu } from "./mobile-menu";
@@ -22,7 +24,14 @@ const slide = { type: "spring", stiffness: 380, damping: 32 } as const;
 export function Navbar() {
   const t = useTranslations("Navigation");
   const { scrollY } = useScroll();
-  const activeSection = useActiveSection(pageSections);
+  const pathname = usePathname();
+  const sectionInView = useActiveSection(pageSections);
+  const activeSection =
+    pathname === "/"
+      ? sectionInView
+      : pathname === galleryHref("palettes")
+        ? "palettes"
+        : "gallery";
   const [scrolled, setScrolled] = useState(false);
   const [layer, setLayer] = useState<"mega" | "search" | "menu" | null>(null);
   const closing = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -83,40 +92,40 @@ export function Navbar() {
                 : "h-17 border-line/60 bg-glass"
             }`}
           >
-            <a
-              href="#top"
+            <SiteLink
+              href="/#top"
               aria-label="Rimal Tech"
               className="flex rounded-full"
             >
               <Logo />
-            </a>
+            </SiteLink>
 
             <nav aria-label={t("label")} className="mx-auto hidden lg:block">
               <ul className="flex">
-                {navLinks.map(({ key, target, section }) => {
+                {navLinks.map(({ key, href, section }) => {
                   const active = activeSection === section;
                   const item =
-                    "relative flex h-11 items-center gap-1 px-4 text-[0.95rem] transition-colors duration-300 hover:text-foreground " +
+                    "relative flex h-11 items-center gap-1 px-3 xl:px-4 text-[0.95rem] transition-colors duration-300 hover:text-foreground " +
                     (active ? "text-foreground" : "text-muted");
                   const indicator = active && (
                     <motion.span
                       layoutId="nav-indicator"
                       transition={slide}
-                      className="absolute inset-x-4 bottom-1 h-0.5 rounded-full bg-sand shadow-[0_0_12px_1px_var(--color-sand)]"
+                      className="absolute inset-x-3 bottom-1 xl:inset-x-4 h-0.5 rounded-full bg-sand shadow-[0_0_12px_1px_var(--color-sand)]"
                     />
                   );
 
                   if (key !== "gallery") {
                     return (
                       <li key={key}>
-                        <a
-                          href={`#${target}`}
+                        <SiteLink
+                          href={href}
                           aria-current={active ? "true" : undefined}
                           className={item}
                         >
                           {t(key)}
                           {indicator}
-                        </a>
+                        </SiteLink>
                       </li>
                     );
                   }
@@ -164,7 +173,7 @@ export function Navbar() {
                 onClick={() => setLayer("search")}
                 aria-label={t("search")}
                 aria-keyshortcuts="Control+K"
-                className="flex h-10 items-center gap-2.5 rounded-full px-3 text-sm text-muted transition-colors duration-300 hover:bg-foreground/10 hover:text-foreground lg:me-1 lg:border lg:border-line"
+                className="flex h-11 min-w-11 items-center justify-center gap-2.5 rounded-full px-3 text-sm text-muted transition-colors duration-300 hover:bg-foreground/10 hover:text-foreground lg:me-1 lg:border lg:border-line"
               >
                 <Search className="size-[1.15rem]" />
                 <kbd dir="ltr" className="hidden font-sans text-xs lg:block">
@@ -181,16 +190,18 @@ export function Navbar() {
                 aria-controls="mobile-menu"
                 aria-label={t(layer === "menu" ? "closeMenu" : "openMenu")}
                 onClick={() => setLayer(layer === "menu" ? null : "menu")}
-                className="relative size-10 rounded-full lg:hidden *:absolute *:inset-x-2.5 *:h-0.5 *:rounded-full *:bg-foreground *:transition-[top,rotate] *:duration-500 *:ease-out-expo"
+                className="relative size-11 rounded-full lg:hidden *:absolute *:inset-x-3 *:h-0.5 *:rounded-full *:bg-foreground *:transition-[top,rotate] *:duration-500 *:ease-out-expo"
               >
                 <span
                   className={
-                    layer === "menu" ? "top-[1.2rem] rotate-45" : "top-4"
+                    layer === "menu" ? "top-[1.3rem] rotate-45" : "top-[1.1rem]"
                   }
                 />
                 <span
                   className={
-                    layer === "menu" ? "top-[1.2rem] -rotate-45" : "top-6"
+                    layer === "menu"
+                      ? "top-[1.3rem] -rotate-45"
+                      : "top-[1.6rem]"
                   }
                 />
               </button>

@@ -13,7 +13,7 @@ export function LogoMark({ className = "" }: { className?: string }) {
 
 export function Logo() {
   return (
-    <span dir="ltr" className="inline-flex items-center gap-2.5">
+    <span dir="ltr" className="inline-flex h-11 items-center gap-2.5">
       <LogoMark className="h-7 w-auto" />
       <span className="text-[1.05rem] font-semibold tracking-tight whitespace-nowrap">
         Rimal Tech

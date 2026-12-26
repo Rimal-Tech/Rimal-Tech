@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أركيد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Handjet:wght@500;700&display=swap">
+<style>
+  :root { --bg: #14102b; --text: #f4f0ff; --primary: #ff2f5b; --on-primary: #ffffff; --secondary: #b3a8e0; --accent: #3df0ff; }
+  * { box-sizing: border-box; margin: 0; }
+  button, input, select, textarea { border: 0; background: none; color: inherit; font: inherit; }
+  button, label { cursor: pointer; }
+  a { color: inherit; }
+  body { display: grid; min-height: 100svh; place-content: center; justify-items: center; gap: 20px; padding: 18px; background: linear-gradient(rgb(61 240 255 / .13) 2px, transparent 2px) 0 0 / 32px 32px, linear-gradient(90deg, rgb(61 240 255 / .13) 2px, transparent 2px) 0 0 / 32px 32px, var(--bg); color: var(--text); font: 500 26px/1.2 "Handjet", sans-serif; text-align: center; }
+  .panel { display: flex; align-items: flex-end; gap: 30px; }
+  .push { position: relative; width: 118px; height: 122px; }
+  .push::before { content: ""; position: absolute; inset: auto 0 0; height: 84px; border-radius: 50%; background: #3a3168; box-shadow: 0 10px 0 #221b45; }
+  .push span { position: absolute; inset: 0 12px auto; height: 100px; border-radius: 47px / 34px; background: radial-gradient(60% 34% at 45% 18%, rgb(255 255 255 / .7), transparent 70%), linear-gradient(var(--c) 62%, color-mix(in srgb, var(--c) 58%, #000) 62%); transition: transform .07s, height .07s, box-shadow .2s; }
+  .push:hover span { box-shadow: 0 0 36px -4px var(--c); }
+  .push:active span, .push.down span { transform: translateY(24px); height: 76px; }
+  .push:focus-visible { outline: 3px dashed var(--accent); outline-offset: 6px; }
+  .coin { height: 58px; margin-bottom: 14px; padding: 0 24px; border: 4px solid var(--accent); color: var(--accent); font-weight: 700; }
+  .coin:hover { background: var(--accent); color: var(--bg); }
+  .coin:focus-visible { outline: 3px dashed var(--text); outline-offset: 5px; }
+  p { min-height: 32px; font-size: 30px; font-weight: 700; }
+  .blink { animation: blink 1s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: .35; } }
+  small { color: var(--secondary); font-size: 24px; }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<p role="status" class="blink">أدخل عملة</p>
+<div class="panel"><button class="push" type="button" aria-label="اضرب" style="--c: var(--primary)"><span></span></button><button class="coin" type="button">عملة</button></div>
+<small>النقاط ٠٠٠، العملات ٠</small>
+<script>
+  const push = document.querySelector(".push");
+  const screen = document.querySelector("p");
+  const score = document.querySelector("small");
+  const digits = (value, width = 1) => value.toLocaleString("ar-EG", { minimumIntegerDigits: width, useGrouping: false });
+  let coins = 0, points = 0, hits = 0;
+  function draw(text, blink) {
+    screen.textContent = text;
+    screen.classList.toggle("blink", blink);
+    score.textContent = `النقاط ${digits(points, 3)}، العملات ${digits(coins)}`;
+  }
+  document.querySelector(".coin").addEventListener("click", () => {
+    coins = Math.min(coins + 1, 9);
+    draw("جاهز؟ اضرب", true);
+  });
+  // A coin buys ten hits.
+  push.addEventListener("click", () => {
+    if (!hits && !coins) return draw("أدخل عملة", true);
+    if (!hits) [coins, hits, points] = [coins - 1, 10, 0];
+    hits--;
+    points += 5 + Math.floor(Math.random() * 20);
+    draw(hits ? `باقي ${digits(hits)}` : points > 140 ? "رقم قياسي" : "انتهت اللعبة", !hits);
+  });
+</script>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

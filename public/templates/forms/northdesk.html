@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northdesk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600&display=swap">
+<style>
+  :root { --bg: #f3f5f7; --text: #17202e; --primary: #175cd3; --on-primary: #ffffff; --secondary: #566275; --accent: #b42318; --card: #ffffff; --line: #c3cad5; }
+  * { box-sizing: border-box; margin: 0; }
+  button, input, select, textarea { border: 0; background: none; color: inherit; font: inherit; }
+  button, label { cursor: pointer; }
+  a { color: inherit; }
+  body { display: grid; min-height: 100svh; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 20px; background: var(--bg); color: var(--text); font: 400 16px/1.5 "Geologica", sans-serif; }
+  form { width: min(400px, 100%); padding: 30px; border-radius: 18px; background: var(--card); box-shadow: 0 24px 50px -34px rgb(23 32 46 / .5); }
+  h1 { font-size: 25px; font-weight: 600; letter-spacing: -.02em; }
+  h1 + p { margin-bottom: 20px; color: var(--secondary); }
+  .field { margin-bottom: 14px; }
+  .field > label { display: block; margin-bottom: 6px; font-weight: 500; }
+  .box { display: flex; border: 1px solid var(--line); border-radius: 11px; background: var(--card); transition: border-color .2s, box-shadow .2s; }
+  .box:focus-within { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 20%, transparent); }
+  .box input { flex: 1; min-width: 0; height: 48px; padding: 0 14px; outline: 0; }
+  .box button { min-width: 64px; padding: 0 14px; color: var(--primary); font-weight: 500; }
+  .error { display: none; margin-top: 6px; color: var(--accent); font-size: 15px; }
+  .bad .box { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .bad .error { display: block; }
+  .row { display: flex; align-items: center; justify-content: space-between; min-height: 44px; margin-bottom: 10px; }
+  .row label { display: flex; align-items: center; gap: 10px; }
+  .row input { width: 20px; height: 20px; accent-color: var(--primary); }
+  .row a { color: var(--primary); }
+  .send { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 50px; border-radius: 11px; background: var(--primary); color: var(--on-primary); font-weight: 600; transition: filter .2s; }
+  .send:hover { filter: brightness(1.12); }
+  .send:disabled { opacity: .75; cursor: default; }
+  .send:disabled::before { content: ""; width: 18px; height: 18px; border: 2.5px solid currentColor; border-top-color: transparent; border-radius: 50%; animation: spin .7s linear infinite; }
+  @keyframes spin { to { rotate: 1turn; } }
+  :is(.send, a, .box button):focus-visible { outline: 3px solid color-mix(in srgb, var(--primary) 45%, transparent); outline-offset: 2px; }
+  form > p:last-child { margin-top: 14px; min-height: 24px; color: var(--secondary); text-align: center; }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<form novalidate>
+  <h1>Sign in to Northdesk</h1><p>Your team’s inbox is waiting.</p>
+  <div class="field"><label for="email">Work email</label><div class="box"><input id="email" type="email" autocomplete="username" aria-describedby="email-error"></div><p class="error" id="email-error">Enter an address like sam@company.com.</p></div>
+  <div class="field"><label for="password">Password</label><div class="box"><input id="password" type="password" autocomplete="current-password" aria-describedby="password-error"><button type="button" aria-pressed="false">Show</button></div><p class="error" id="password-error">Passwords have 8 characters or more.</p></div>
+  <div class="row"><label><input type="checkbox" checked>Keep me signed in</label><a href="#">Forgot it?</a></div>
+  <button class="send">Sign in</button>
+  <p role="status">New here? <a href="#" style="color:var(--primary)">Start a free trial</a></p>
+</form>
+<script>
+  const form = document.querySelector("form");
+  const [email, password] = [form.email, form.password];
+  const valid = (input) => (input === email ? /^\S+@\S+\.\S+$/.test(input.value) : input.value.length >= 8);
+  function check(input) {
+    const ok = valid(input);
+    input.closest(".field").classList.toggle("bad", !ok);
+    input.setAttribute("aria-invalid", !ok);
+    return ok;
+  }
+  // Complain after someone leaves a field, and forgive as soon as it’s right.
+  [email, password].forEach((input) => {
+    input.addEventListener("blur", () => input.value && check(input));
+    input.addEventListener("input", () => input.closest(".bad") && check(input));
+  });
+  const show = form.querySelector(".box button");
+  show.addEventListener("click", () => {
+    const on = password.type === "password";
+    password.type = on ? "text" : "password";
+    show.textContent = on ? "Hide" : "Show";
+    show.setAttribute("aria-pressed", on);
+  });
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const wrong = [email, password].filter((input) => !check(input));
+    if (wrong.length) return wrong[0].focus();
+    const send = form.querySelector(".send");
+    send.disabled = true;
+    send.textContent = "Signing in";
+    // Your own request goes here.
+    setTimeout(() => {
+      send.disabled = false;
+      send.textContent = "Sign in";
+      form.lastElementChild.textContent = "Signed in. Opening your inbox.";
+    }, 1500);
+  });
+</script>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

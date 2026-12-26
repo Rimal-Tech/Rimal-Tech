@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Big Scoop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Grandstander:wght@500;700&display=swap">
+<style>
+  :root {
+    --bg: #ff9fbf;
+    --text: #4a1a2c;
+    --primary: #4a1a2c;
+    --on-primary: #ffffff;
+    --secondary: #7a4657;
+    --accent: #8fdcc0;
+    --cream: #fff4dc;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { display: flex; flex-direction: column; min-height: 100svh; background: var(--cream); color: var(--text); font: 500 18px/1.5 "Grandstander", sans-serif; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+  ul { padding: 0; list-style: none; }
+  :focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+  main { flex: 1; padding: 22px 44px 4px; background: var(--bg); font-size: 24px; font-weight: 700; }
+  .drip { display: block; width: 100%; height: 92px; fill: var(--bg); }
+  footer { background: var(--cream); }
+  .grid { display: grid; grid-template-columns: 1.3fr 1fr 300px; gap: 40px; max-width: 1180px; margin: auto; padding: 0 44px; }
+  h2 { font: 400 54px/1 "Bagel Fat One", sans-serif; }
+  .grid p { max-width: 400px; margin-top: 10px; color: var(--secondary); }
+  .tubs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .tubs button { min-height: 46px; padding: 4px 20px 0; border-radius: 24px; background: var(--flavour); font-weight: 700; box-shadow: 0 5px 0 rgb(74 26 44 / .22); transition: transform .12s, box-shadow .12s; }
+  .tubs button:hover { transform: translateY(-2px); box-shadow: 0 7px 0 rgb(74 26 44 / .22); }
+  .tubs button:active { transform: translateY(5px); box-shadow: none; }
+  .links { padding-top: 6px; }
+  .links a { display: inline-block; padding: 6px 0; font: 400 25px/1.3 "Bagel Fat One", sans-serif; }
+  .links a:hover { text-decoration: underline wavy #e5486f 3px; text-underline-offset: 6px; }
+  .cone { position: relative; height: 366px; margin-top: -70px; }
+  .cone > svg { position: absolute; bottom: 0; left: 50%; width: 130px; margin-left: -65px; }
+  .scoop { position: absolute; left: 50%; width: 148px; margin-left: -74px; transition: transform .6s, opacity .5s; animation: plop .55s cubic-bezier(.3, 1.5, .5, 1); }
+  .scoop svg { display: block; width: 100%; }
+  .scoop.fall { transform: translate(var(--x), 260px) rotate(var(--turn)); opacity: 0; transition-timing-function: cubic-bezier(.5, 0, .9, .5); }
+  @keyframes plop { from { translate: 0 -120px; opacity: 0; } 70% { scale: 1.08 .9; } }
+  .end { display: flex; flex-wrap: wrap; gap: 4px 28px; max-width: 1180px; margin: auto; padding: 14px 44px 18px; color: var(--secondary); font-size: 17px; }
+  @media (max-width: 860px) {
+    main { padding: 18px 20px 0; font-size: 20px; }
+    .drip { height: 56px; }
+    .grid { grid-template-columns: 1fr 1fr; gap: 14px; padding: 0 20px; }
+    .grid > :first-child { grid-column: 1 / -1; }
+    h2 { font-size: 38px; }
+    .links a { font-size: 21px; padding: 7px 0; }
+    .cone { height: 270px; margin: 0; }
+    .cone > svg { width: 96px; margin-left: -48px; }
+    .scoop { width: 110px; margin-left: -55px; }
+    .end { align-items: center; gap: 0 28px; padding: 6px 20px 8px; }
+    .end a { padding: 7px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<main><p>Open late, melting early.</p></main>
+<footer>
+  <svg class="drip" viewBox="0 0 1280 92" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h1280v30c-30 0-34 22-38 34s-32 12-36-4-14-26-40-24-28 44-34 50-30 6-34-12-6-40-44-40-30 28-40 32-32 4-36-14-24-26-56-22-26 52-36 58-34 4-38-16-10-38-50-40-40 22-48 26-26 2-32-10-30-16-54-12-24 34-34 40-34 4-38-14-20-32-54-30-30 46-40 50-32 4-36-14-12-40-50-38-34 18-44 22-24-2-32-10-34-14-54-8-26 40-36 42-32 0-34-16-24-26-32-26S26 50 0 46V0Z"/></svg>
+  <div class="grid">
+    <div>
+      <h2>Stack your own goodbye</h2>
+      <p class="tell" role="status">Pick a flavour. Four is the record.</p>
+      <div class="tubs"></div>
+    </div>
+    <nav class="links" aria-label="Big Scoop"><ul><li><a href="#">Flavours</a></li><li><a href="#">Find a shop</a></li><li><a href="#">Birthday vans</a></li><li><a href="#">Allergens</a></li><li><a href="#">Work with us</a></li></ul></nav>
+    <div class="cone" aria-hidden="true"><svg viewBox="0 0 130 160"><path d="M8 14h114L73 152q-8 14-16 0Z" fill="#e9a55b"/><path d="M22 14l58 116M52 14l38 76M84 14l22 44M108 14 50 130M78 14 40 90M46 14 24 58" stroke="#c47d36" stroke-width="4"/><rect x="2" y="4" width="126" height="20" rx="10" fill="#f4bd78"/></svg></div>
+  </div>
+  <div class="end"><span>Big Scoop Creamery, 2026</span><a href="#">Privacy</a><a href="#">Cookies, the other kind</a></div>
+</footer>
+<script>
+  const flavours = [["Strawberry", "#ff8fb1"], ["Pistachio", "#b7dd8d"], ["Blueberry", "#a9b4f5"], ["Mango", "#ffc14d"], ["Mint", "#8fdcc0"]];
+  const cone = document.querySelector(".cone");
+  const tell = document.querySelector(".tell");
+  let stack = [];
+
+  function add([name, colour]) {
+    const scoop = document.createElement("div");
+    const small = cone.offsetHeight < 300;
+    scoop.className = "scoop";
+    scoop.style.bottom = (small ? 96 : 134) + stack.length * (small ? 38 : 52) + "px";
+    scoop.innerHTML = `<svg viewBox="0 0 148 100"><path d="M10 74C2 30 34 2 74 2s72 28 64 72c12 4 8 18-4 18-8 0-10-5-18-5s-10 11-22 11-12-9-22-9-12 9-22 9-12-10-22-10-10 5-18 4C-2 90-2 78 10 74Z" fill="${colour}"/><path d="M34 42q8-22 30-25" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".6"/><g stroke-width="5" stroke-linecap="round"><path d="m92 30 7 6" stroke="#4a1a2c"/><path d="m64 50 8-4" stroke="#fff"/><path d="m108 58 2 8" stroke="#fff"/><path d="m44 64 7 4" stroke="#4a1a2c"/></g></svg>`;
+    cone.append(scoop);
+    stack.push(scoop);
+    return name;
+  }
+  function topple() {
+    stack.forEach((scoop, i) => {
+      scoop.style.setProperty("--x", (i % 2 ? 1 : -1) * (60 + i * 22) + "px");
+      scoop.style.setProperty("--turn", (i % 2 ? 1 : -1) * 70 + "deg");
+      scoop.classList.add("fall");
+      setTimeout(() => scoop.remove(), 650);
+    });
+    stack = [];
+  }
+  for (const flavour of flavours) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = flavour[0];
+    button.style.setProperty("--flavour", flavour[1]);
+    button.addEventListener("click", () => {
+      if (stack.length === 4) {
+        topple();
+        tell.textContent = "Splat. Nobody saw that. Start again.";
+        return;
+      }
+      add(flavour);
+      tell.textContent = stack.length === 4 ? `${flavour[0]} on top. Don’t breathe.` : `${flavour[0]} it is. Another?`;
+    });
+    document.querySelector(".tubs").append(button);
+  }
+  add(flavours[1]);
+  add(flavours[0]);
+</script>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

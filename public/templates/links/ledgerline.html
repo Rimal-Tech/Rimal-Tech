@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledgerline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500&display=swap">
+<style>
+  :root { --bg: #ffffff; --text: #1c2430; --primary: #0a55c4; --on-primary: #ffffff; --secondary: #566173; --accent: #0a55c4; }
+  * { box-sizing: border-box; margin: 0; }
+  button, input, select, textarea { border: 0; background: none; color: inherit; font: inherit; }
+  button, label { cursor: pointer; }
+  a { color: inherit; }
+  body { display: grid; min-height: 100svh; place-content: center; padding: 28px; background: var(--bg); color: var(--text); font: 400 19px/1.75 "Libre Franklin", sans-serif; }
+  p { max-width: 44ch; }
+  p + p { margin-top: 14px; color: var(--secondary); font-size: 16px; }
+  /* Two lines on top of each other: a faint one that stays and one that draws itself. */
+  a { color: var(--primary); font-weight: 500; text-decoration: none; background: linear-gradient(currentColor, currentColor) 100% 100% / 0 2px no-repeat, linear-gradient(color-mix(in srgb, currentColor 32%, transparent), color-mix(in srgb, currentColor 32%, transparent)) 0 100% / 100% 2px no-repeat; padding-bottom: 2px; transition: background-size .4s cubic-bezier(.2, .7, .2, 1); }
+  a:hover, a:focus-visible { background-size: 100% 2px, 100% 2px; background-position: 0 100%, 0 100%; }
+  :focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; border-radius: 2px; }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div>
+  <p>Close the month in an afternoon. <a href="#">See how matching works</a>, or read what changed for <a href="#">partnerships and sole traders</a> this year.</p>
+  <p>Questions about an invoice? <a href="#">Ask an accountant</a></p>
+</div>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

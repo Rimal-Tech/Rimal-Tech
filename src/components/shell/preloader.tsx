@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect } from "react";
+import { usePathname } from "@/i18n/navigation";
 import { goldPath, logoViewBox, stemPath } from "@/components/ui/logo-paths";
 import { introDone, sceneReady, useIntroDone } from "@/lib/signal";
 
@@ -21,21 +22,24 @@ const sceneIsReady = () =>
   });
 
 export function Preloader() {
+  const isHome = usePathname() === "/";
   const done = useIntroDone();
 
   useEffect(() => {
     if (introDone.get()) return;
+    // The other pages have no scene worth waiting for.
+    if (!isHome) return introDone.fire();
     const ready = Promise.all([
       wait(minimumTime),
       document.fonts.ready,
       sceneIsReady(),
     ]);
     Promise.race([ready, wait(maximumTime)]).then(introDone.fire);
-  }, []);
+  }, [isHome]);
 
   return (
     <AnimatePresence>
-      {!done && (
+      {isHome && !done && (
         <motion.div
           key="preloader"
           aria-hidden="true"

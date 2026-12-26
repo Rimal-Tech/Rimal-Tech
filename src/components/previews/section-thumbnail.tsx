@@ -89,6 +89,23 @@ const thumbnails: Record<GallerySection, ReactNode> = {
       </div>
     </div>
   ),
+  palettes: (
+    <div className="flex h-28 w-full max-w-52 items-end gap-1.5">
+      {[
+        ["#2f63d8", "70%"],
+        ["#2f8f5b", "85%"],
+        ["#c9a03a", "100%"],
+        ["#e0702c", "85%"],
+        ["#d6458f", "70%"],
+      ].map(([background, height]) => (
+        <span
+          key={background}
+          style={{ background, height }}
+          className="flex-1 rounded-xl"
+        />
+      ))}
+    </div>
+  ),
 };
 
 export function SectionThumbnail({

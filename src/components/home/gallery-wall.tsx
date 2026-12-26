@@ -1,19 +1,22 @@
-import { SectionThumbnail } from "@/components/previews/section-thumbnail";
-import { gallerySections, type GallerySection } from "@/lib/site";
+import Image from "next/image";
+import { type Design, designs, thumbnail } from "@/lib/designs";
 
-const columns: {
-  sections: GallerySection[];
-  duration: string;
-  reverse?: boolean;
-}[] = [
-  { sections: ["hero", "buttons", "forms", "links"], duration: "34s" },
-  {
-    sections: ["cards", "navbar", "animations", "footer"],
-    duration: "42s",
-    reverse: true,
-  },
-  { sections: ["forms", "hero", "links", "cards"], duration: "38s" },
-];
+// Whole pages, with a small piece after every two.
+const pictures = (designs.hero as Design[]).flatMap(({ id }, index) => {
+  const page = thumbnail("hero", id);
+  if (index % 2 === 0) return [page];
+  const section = index % 4 === 1 ? "cards" : "forms";
+  return [page, thumbnail(section, designs[section][index >> 1].id)];
+});
+
+const columns = [
+  { duration: "44s" },
+  { duration: "52s", reverse: true },
+  { duration: "48s" },
+].map((column, index, all) => ({
+  ...column,
+  shown: pictures.filter((_, place) => place % all.length === index),
+}));
 
 // A leaning wall of designs that never stops moving.
 export function GalleryWall() {
@@ -26,7 +29,7 @@ export function GalleryWall() {
         dir="ltr"
         className="-mx-10 grid h-full grid-cols-3 gap-4 [transform:rotateX(24deg)_rotateY(-14deg)_rotateZ(7deg)_scale(1.18)]"
       >
-        {columns.map(({ sections, duration, reverse }, index) => (
+        {columns.map(({ shown, duration, reverse }, index) => (
           <div
             key={index}
             style={{
@@ -35,20 +38,15 @@ export function GalleryWall() {
             }}
             className="h-max animate-[wall-up_linear_infinite]"
           >
-            {[...sections, ...sections].map((section, position) => {
-              const tint = gallerySections.indexOf(section) % 3 === 0;
-              return (
-                <SectionThumbnail
-                  key={position}
-                  section={section}
-                  className={`mb-4 h-52 rounded-2xl border border-line px-5 ${
-                    tint
-                      ? "bg-[radial-gradient(circle_at_30%_0%,var(--glow),transparent_75%),var(--raised)]"
-                      : "bg-raised"
-                  }`}
-                />
-              );
-            })}
+            {[...shown, ...shown].map((picture, position) => (
+              <Image
+                key={position}
+                {...picture}
+                alt=""
+                unoptimized
+                className="mb-4 h-auto w-full rounded-xl border border-line"
+              />
+            ))}
           </div>
         ))}
       </div>

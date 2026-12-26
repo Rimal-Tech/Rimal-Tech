@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kickflip</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;900&display=swap">
+<style>
+  :root { --bg: #6fd3ff; --text: #111111; --primary: #ff5050; --on-primary: #111111; --secondary: #333333; --accent: #fff04d; --card: #ffffff; }
+  * { box-sizing: border-box; margin: 0; }
+  button, input, select, textarea { border: 0; background: none; color: inherit; font: inherit; }
+  button, label { cursor: pointer; }
+  a { color: inherit; }
+  body { display: grid; min-height: 100svh; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 20px 24px; background: var(--bg); color: var(--text); font: 500 17px/1.35 "Rubik", sans-serif; overflow: hidden; }
+  article { width: min(350px, 100%); filter: drop-shadow(9px 9px 0 var(--text)); }
+  .main, .stub { border: 4px solid var(--text); background: var(--card); }
+  .art { height: 176px; border-bottom: 4px solid var(--text); background: var(--primary); overflow: hidden; }
+  .art svg { display: block; width: 100%; height: 100%; }
+  .deck { transform-box: fill-box; transform-origin: center; transition: transform .7s cubic-bezier(.4, .1, .3, 1); }
+  article:hover .deck { transform: translateY(-20px) rotate(360deg); }
+  .text { padding: 16px 20px 18px; }
+  h2 { font-size: 34px; font-weight: 900; line-height: 1; letter-spacing: -.03em; }
+  .text p { margin-top: 8px; color: var(--secondary); }
+  .stub { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: -4px; padding: 14px 20px; border-top: 4px dashed var(--text); background: var(--accent); transform-origin: 0 0; transition: transform .5s cubic-bezier(.4, 1.6, .5, 1); }
+  .stub b { font-size: 26px; font-weight: 900; }
+  .torn .stub { transform: translate(10px, 16px) rotate(4deg); }
+  button { height: 48px; padding: 0 18px; border: 4px solid var(--text); background: var(--card); font-weight: 900; }
+  button:hover { background: var(--text); color: var(--card); }
+  button:focus-visible { outline: 4px solid var(--primary); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<article>
+  <div class="main">
+    <div class="art"><svg viewBox="0 0 342 172" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="268" cy="54" r="58" fill="#fff04d"/><path d="M0 172c70 0 78-88 160-88h34c82 0 90 88 160 88Z" fill="#111"/><g class="deck"><path d="M92 40c14 0 16 14 30 14h92c14 0 16-14 30-14" fill="none" stroke="#6fd3ff" stroke-width="13" stroke-linecap="round"/><circle cx="130" cy="72" r="11" fill="#fff" stroke="#111" stroke-width="5"/><circle cx="206" cy="72" r="11" fill="#fff" stroke="#111" stroke-width="5"/></g></svg></div>
+    <div class="text"><h2>Kickflip Jam</h2><p>Sat 14 March, doors at noon. Bring a helmet and one brave friend.</p></div>
+  </div>
+  <div class="stub"><b>£8</b><button type="button">Tear one off</button></div>
+</article>
+<script>
+  const card = document.querySelector("article");
+  const button = document.querySelector("button");
+  button.addEventListener("click", () => {
+    const torn = card.classList.toggle("torn");
+    button.textContent = torn ? "You’re in. Undo" : "Tear one off";
+  });
+</script>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

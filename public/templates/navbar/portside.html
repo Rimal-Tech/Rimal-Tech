@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portside</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+  :root {
+    --bg: #f3f6fb;
+    --text: #0f1f3d;
+    --primary: #1b4fd8;
+    --on-primary: #ffffff;
+    --secondary: #51607c;
+    --accent: #e4570f;
+    --line: #dbe2ee;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--bg); color: var(--text); font: 400 16px/1.5 "Instrument Sans", sans-serif; }
+  a { color: inherit; text-decoration: none; }
+  button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+  ul { padding: 0; list-style: none; }
+  :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  .wrap { max-width: 1200px; margin: auto; padding: 0 24px; }
+  header { position: sticky; top: -38px; z-index: 5; }
+  .utility { background: var(--text); color: #d5def0; font-size: 14px; }
+  .utility .wrap { display: flex; align-items: center; justify-content: space-between; height: 38px; }
+  .utility ul { display: flex; gap: 24px; }
+  .utility a:hover { color: #fff; }
+  .utility span::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-inline-end: 9px; border-radius: 50%; background: #5fd49a; }
+  .bar { position: relative; border-bottom: 1px solid var(--line); background: #fff; }
+  .bar > .wrap { display: flex; align-items: center; height: 72px; }
+  .brand { display: flex; align-items: center; gap: 10px; margin-inline-end: 34px; font-size: 21px; font-weight: 700; letter-spacing: -.02em; }
+  .brand svg { width: 30px; }
+  .links { display: flex; }
+  .links > li > a, .links > li > button { display: flex; align-items: center; gap: 6px; height: 72px; padding: 0 15px; font-weight: 500; }
+  .links svg { width: 12px; transition: rotate .2s; }
+  .links [aria-expanded="true"] { color: var(--primary); box-shadow: inset 0 -3px var(--primary); }
+  .links [aria-expanded="true"] svg { rotate: 180deg; }
+  .actions { display: flex; align-items: center; gap: 8px; margin-inline-start: auto; }
+  .actions a { display: flex; align-items: center; height: 44px; padding: 0 18px; border-radius: 8px; font-weight: 600; }
+  .quote { background: var(--primary); color: var(--on-primary); }
+  .quote:hover { background: #153fb0; }
+  .toggle { display: none; }
+  .panel { position: absolute; inset: 100% 0 auto; border-bottom: 1px solid var(--line); background: #fff; box-shadow: 0 30px 40px -30px rgb(15 31 61 / .35); }
+  .panel[hidden] { display: none; }
+  .panel .wrap { display: grid; grid-template-columns: 1fr 1fr 1fr 290px; gap: 8px 26px; padding-block: 24px 28px; }
+  .panel h3 { margin-bottom: 6px; padding-inline: 12px; color: var(--secondary); font-size: 14px; font-weight: 500; }
+  .panel li a { display: grid; grid-template-columns: 38px 1fr; gap: 0 14px; padding: 10px 12px; border-radius: 10px; }
+  .panel li a:hover { background: var(--bg); }
+  .panel li svg { grid-row: span 2; width: 38px; height: 38px; padding: 8px; border-radius: 8px; background: #e6edfd; fill: none; stroke: var(--primary); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .panel strong { font-weight: 600; line-height: 1.3; }
+  .panel small { color: var(--secondary); font-size: 14px; }
+  .track { padding: 20px; border-radius: 12px; background: var(--text); color: #fff; }
+  .track label { display: block; font-size: 18px; font-weight: 600; }
+  .track p { margin: 4px 0 14px; color: #c2cde2; font-size: 14px; }
+  .track input { width: 100%; height: 44px; padding: 0 14px; border: 0; border-radius: 8px; font: inherit; }
+  .track button { width: 100%; height: 44px; margin-top: 8px; border-radius: 8px; background: #ff8a4c; color: var(--text); font-weight: 600; }
+  main.wrap { padding-block: 70px; }
+  h1 { max-width: 680px; font-size: 50px; font-weight: 600; line-height: 1.08; letter-spacing: -.035em; }
+  main p { max-width: 520px; margin-top: 18px; color: var(--secondary); font-size: 18px; }
+  @media (max-width: 960px) {
+    header { top: 0; }
+    .utility, .log { display: none !important; }
+    .bar > .wrap { height: 64px; }
+    .toggle { display: grid; width: 44px; height: 44px; place-content: center; gap: 6px; }
+    .toggle i { width: 22px; height: 2px; background: currentColor; transition: transform .25s; }
+    .toggle[aria-expanded="true"] i:first-child { transform: translateY(4px) rotate(45deg); }
+    .toggle[aria-expanded="true"] i:last-child { transform: translateY(-4px) rotate(-45deg); }
+    .links { position: absolute; inset: 100% 0 auto; display: none; max-height: calc(100svh - 64px); overflow: auto; padding: 8px 24px 24px; border-bottom: 1px solid var(--line); background: #fff; }
+    .links.open { display: block; }
+    .links > li { border-bottom: 1px solid var(--line); }
+    .links > li > a, .links > li > button { width: 100%; height: 56px; justify-content: space-between; padding: 0; font-size: 18px; box-shadow: none !important; }
+    .panel { position: static; border: 0; box-shadow: none; }
+    .panel .wrap { grid-template-columns: 1fr; padding: 0 0 18px; }
+    .panel h3 { padding: 10px 0 0; }
+    .panel li a { padding-inline: 0; }
+    main.wrap { padding-block: 44px; }
+    h1 { font-size: 36px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="utility"><div class="wrap">
+    <span>Rotterdam terminal is on schedule</span>
+    <ul><li><a href="#">Support</a></li><li><a href="#">+31 10 555 0142</a></li><li><a href="#">English</a></li></ul>
+  </div></div>
+  <div class="bar">
+    <div class="wrap">
+      <a class="brand" href="#"><svg viewBox="0 0 30 30"><path d="M2 17h26l-4 9H6Z" fill="#1b4fd8"/><path d="M7 9h7v6H7Z" fill="#e4570f"/><path d="M16 4h7v11h-7Z" fill="#0f1f3d"/></svg>Portside</a>
+      <nav aria-label="Main">
+        <ul class="links" id="links">
+          <li>
+            <button type="button" aria-expanded="false" aria-controls="services">Services <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m2 4 4 4 4-4"/></svg></button>
+            <div class="panel" id="services" hidden><div class="wrap">
+              <div><h3>Move it</h3><ul>
+                <li><a href="#"><svg viewBox="0 0 24 24"><path d="M3 14h18l-3 6H6ZM7 14V8h10v6M12 8V4"/></svg><strong>Ocean freight</strong><small>Full and shared containers</small></a></li>
+                <li><a href="#"><svg viewBox="0 0 24 24"><path d="m3 14 18-7-5 13-4-6ZM12 14l9-7"/></svg><strong>Air freight</strong><small>Two to five days, door to door</small></a></li>
+                <li><a href="#"><svg viewBox="0 0 24 24"><path d="M2 6h12v11H2ZM14 10h5l3 4v3h-8Z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><strong>Road</strong><small>Daily runs across 31 countries</small></a></li>
+              </ul></div>
+              <div><h3>Store it</h3><ul>
+                <li><a href="#"><svg viewBox="0 0 24 24"><path d="M3 21V9l9-6 9 6v12M7 21v-8h10v8M7 17h10"/></svg><strong>Warehousing</strong><small>Nine sites, open all night</small></a></li>
+                <li><a href="#"><svg viewBox="0 0 24 24"><path d="M12 3v18M4 7.5l16 9M20 7.5l-16 9"/></svg><strong>Cold storage</strong><small>From minus 25 to 8 degrees</small></a></li>
+                <li><a href="#"><svg viewBox="0 0 24 24"><path d="M12 3 3 8v8l9 5 9-5V8ZM3 8l9 5 9-5M12 13v8"/></svg><strong>Pick and pack</strong><small>Orders out the same day</small></a></li>
+              </ul></div>
+              <div><h3>Clear it</h3><ul>
+                <li><a href="#"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6ZM9 12h7M9 16h5"/></svg><strong>Customs</strong><small>Paperwork filed for you</small></a></li>
+                <li><a href="#"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 4 8 8 9 4-1 8-4 8-9V6ZM9 12l2 2 4-4"/></svg><strong>Cargo insurance</strong><small>From 0.3% of the value</small></a></li>
+              </ul></div>
+              <form class="track"><label for="track">Track a shipment</label><p>Use your booking or container number.</p><input id="track" placeholder="PSDU 401882 3"><button type="button">Find it</button></form>
+            </div></div>
+          </li>
+          <li><a href="#">Industries</a></li>
+          <li><a href="#">Rates</a></li>
+          <li><a href="#">Network</a></li>
+          <li><a href="#">Company</a></li>
+        </ul>
+      </nav>
+      <div class="actions"><a class="log" href="#">Log in</a><a class="quote" href="#">Get a quote</a>
+        <button class="toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="links"><i></i><i></i></button></div>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <h1>One booking from the factory gate to the shop floor</h1>
+  <p>Portside books the ship, the truck and the customs slot together, so nothing waits on the quay.</p>
+</main>
+<script>
+  const services = document.querySelector("[aria-controls=services]");
+  const panel = document.querySelector("#services");
+  const item = services.parentElement;
+  const toggle = document.querySelector(".toggle");
+  const links = document.querySelector("#links");
+  const wide = matchMedia("(min-width: 961px) and (hover: hover)");
+  let leaving;
+
+  function show(open) {
+    clearTimeout(leaving);
+    services.setAttribute("aria-expanded", open);
+    panel.hidden = !open;
+  }
+  // The mouse has already opened the panel by the time it clicks.
+  services.addEventListener("click", (event) =>
+    show(event.detail && wide.matches ? true : panel.hidden),
+  );
+  item.addEventListener("pointerenter", () => wide.matches && show(true));
+  item.addEventListener("pointerleave", () => {
+    if (wide.matches) leaving = setTimeout(show, 200, false);
+  });
+  document.addEventListener("click", (event) => {
+    if (!item.contains(event.target)) show(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || panel.hidden) return;
+    show(false);
+    services.focus();
+  });
+  toggle.addEventListener("click", () =>
+    toggle.setAttribute("aria-expanded", links.classList.toggle("open")),
+  );
+</script>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

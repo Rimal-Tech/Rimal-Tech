@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حصّالة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap">
+<style>
+  :root { --bg: #e8ecfb; --text: #171a3d; --primary: #3a3df0; --on-primary: #ffffff; --secondary: #565b84; --accent: #ff7ac0; --card: #ffffff; }
+  * { box-sizing: border-box; margin: 0; }
+  button, input, select, textarea { border: 0; background: none; color: inherit; font: inherit; }
+  button, label { cursor: pointer; }
+  a { color: inherit; }
+  body { display: grid; min-height: 100svh; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 20px; background: var(--bg); color: var(--text); font: 400 16px/1.6 "Vazirmatn", sans-serif; }
+  article { width: min(370px, 100%); padding: 18px; border-radius: 28px; background: var(--card); }
+  .bank { position: relative; display: flex; flex-direction: column; justify-content: space-between; aspect-ratio: 1.6; padding: 20px 22px; border-radius: 20px; background: radial-gradient(120% 120% at 0 100%, var(--accent), transparent 55%), radial-gradient(100% 100% at 100% 0, #6f8bff, transparent 60%), var(--primary); color: var(--on-primary); overflow: hidden; transition: filter .5s; }
+  .frozen .bank { filter: grayscale(.85) brightness(.9); }
+  .bank div { display: flex; align-items: center; justify-content: space-between; }
+  .bank b { font-size: 21px; font-weight: 800; }
+  .number { direction: ltr; font-size: clamp(19px, 5.6vw, 23px); font-weight: 600; letter-spacing: .06em; text-align: left; }
+  .rows { display: grid; gap: 4px; margin-top: 14px; }
+  .row { display: flex; align-items: center; justify-content: space-between; min-height: 54px; padding: 0 6px; border-bottom: 1px solid var(--bg); }
+  .row:last-child { border: 0; }
+  .row small { color: var(--secondary); font-size: 14px; display: block; }
+  .switch { position: relative; width: 60px; height: 34px; border-radius: 17px; background: #aeb4d6; transition: background .25s; }
+  .switch::after { content: ""; position: absolute; top: 4px; right: 4px; width: 26px; height: 26px; border-radius: 50%; background: #fff; transition: translate .3s cubic-bezier(.3, 1.4, .5, 1); }
+  .switch[aria-checked="true"] { background: var(--primary); }
+  .switch[aria-checked="true"]::after { translate: -26px 0; }
+  .copy { min-width: 84px; height: 42px; padding: 0 16px; border-radius: 12px; background: var(--bg); color: var(--primary); font-weight: 600; }
+  .copy:hover { background: #dbe1fa; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<article>
+  <div class="bank"><div><b>حصّالة</b><span>بطاقة رقمية</span></div><p class="number">•••• •••• •••• 4417</p><div><span>لمى السالم</span><span class="date">تنتهي ••/••</span></div></div>
+  <div class="rows">
+    <div class="row"><span id="show">إظهار الأرقام<small>تختفي بعد ١٠ ثوانٍ</small></span><button class="switch eye" type="button" role="switch" aria-checked="false" aria-labelledby="show"></button></div>
+    <div class="row"><span id="freeze">تجميد البطاقة<small>توقف كل عملية جديدة</small></span><button class="switch ice" type="button" role="switch" aria-checked="false" aria-labelledby="freeze"></button></div>
+    <div class="row"><span>رمز الأمان<small class="cvv">•••</small></span><button class="copy" type="button">نسخ</button></div>
+  </div>
+</article>
+<script>
+  const article = document.querySelector("article");
+  const eye = document.querySelector(".eye");
+  const ice = document.querySelector(".ice");
+  let timer;
+  // A made-up number. Real ones should come from your server only when asked for.
+  function reveal(on) {
+    clearTimeout(timer);
+    eye.setAttribute("aria-checked", on);
+    document.querySelector(".number").textContent = on ? "0000 1234 5678 4417" : "•••• •••• •••• 4417";
+    document.querySelector(".date").textContent = on ? "تنتهي ٠٨/٢٩" : "تنتهي ••/••";
+    document.querySelector(".cvv").textContent = on ? "٠١٢" : "•••";
+    if (on) timer = setTimeout(reveal, 10000, false);
+  }
+  eye.addEventListener("click", () => reveal(eye.getAttribute("aria-checked") !== "true"));
+  ice.addEventListener("click", () => {
+    const on = ice.getAttribute("aria-checked") !== "true";
+    ice.setAttribute("aria-checked", on);
+    article.classList.toggle("frozen", on);
+  });
+  const copy = document.querySelector(".copy");
+  copy.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText("012"); copy.textContent = "نُسخ"; } catch { reveal(true); copy.textContent = "انسخه يدوياً"; }
+    setTimeout(() => (copy.textContent = "نسخ"), 1600);
+  });
+</script>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

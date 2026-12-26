@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Murmur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap">
+<style>
+  :root { --bg: #2b2350; --text: #ffffff; --primary: #ffd9c4; --on-primary: #2b2350; --secondary: #e3d7f2; --accent: #ffd9c4; }
+  * { box-sizing: border-box; margin: 0; }
+  button, input, select, textarea { border: 0; background: none; color: inherit; font: inherit; }
+  button, label { cursor: pointer; }
+  a { color: inherit; }
+  body { position: relative; display: grid; min-height: 100svh; place-items: end start; padding: 26px 28px; background: linear-gradient(#2b2350, #7a4f86 55%, #f0a08c); color: var(--text); font: 400 18px/1.5 "Gowun Dodum", sans-serif; overflow: hidden; isolation: isolate; }
+  canvas { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; }
+  body::after { content: ""; position: absolute; z-index: -1; inset: auto 0 0; height: 45%; background: linear-gradient(transparent, rgb(43 35 80 / .75)); }
+  main { display: flex; width: 100%; align-items: flex-end; justify-content: space-between; gap: 16px; }
+  h1 { font-size: clamp(30px, 8vw, 44px); font-weight: 400; line-height: 1.15; }
+  p { color: var(--secondary); }
+  button { display: grid; width: 48px; height: 48px; flex: none; place-items: center; border-radius: 50%; background: rgb(255 255 255 / .2); }
+  button:hover { background: rgb(255 255 255 / .34); }
+  button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  svg { width: 20px; fill: currentColor; }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<canvas aria-hidden="true"></canvas>
+<main><div><h1>Look up at dusk</h1><p>Move slowly and they’ll follow you.</p></div><button type="button" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button></main>
+<script>
+  const canvas = document.querySelector("canvas");
+  const pen = canvas.getContext("2d");
+  const button = document.querySelector("button");
+  let width, height, pointer = null;
+  const birds = Array.from({ length: 170 }, () => ({ x: Math.random(), y: Math.random() * .7, vx: Math.random() - .5, vy: Math.random() - .5 }));
+  function size() {
+    const scale = Math.min(2, devicePixelRatio);
+    const [w, h] = [innerWidth, innerHeight];
+    birds.forEach((bird) => { bird.x *= w / (width ?? 1); bird.y *= h / (height ?? 1); });
+    [width, height] = [w, h];
+    canvas.width = w * scale;
+    canvas.height = h * scale;
+    pen.scale(scale, scale);
+  }
+  function step(time) {
+    // The flock chases a point that wanders, or your pointer.
+    const lead = pointer ?? [width * (.5 + Math.cos(time / 2600) * .3), height * (.36 + Math.sin(time / 1700) * .2)];
+    for (const bird of birds) {
+      let ax = 0, ay = 0, cx = 0, cy = 0, vx = 0, vy = 0, near = 0;
+      for (const other of birds) {
+        const dx = other.x - bird.x, dy = other.y - bird.y, gap = dx * dx + dy * dy;
+        if (other === bird || gap > 1600) continue;
+        near++;
+        cx += dx; cy += dy; vx += other.vx; vy += other.vy;
+        if (gap < 130) { ax -= dx * .05; ay -= dy * .05; }
+      }
+      if (near) { ax += (cx / near) * .004 + (vx / near - bird.vx) * .06; ay += (cy / near) * .004 + (vy / near - bird.vy) * .06; }
+      bird.vx += ax + (lead[0] - bird.x) * .0009;
+      bird.vy += ay + (lead[1] - bird.y) * .0012;
+      if (bird.y > height * .66) bird.vy -= .22;
+      if (bird.x > width - 40) bird.vx -= .2;
+      if (bird.x < 40) bird.vx += .2;
+      const speed = Math.hypot(bird.vx, bird.vy) || 1, wanted = Math.min(3.4, Math.max(1.5, speed));
+      bird.vx *= wanted / speed; bird.vy *= wanted / speed;
+      bird.x += bird.vx; bird.y += bird.vy;
+    }
+  }
+  function draw() {
+    pen.clearRect(0, 0, width, height);
+    pen.strokeStyle = "#1d1638";
+    pen.lineWidth = 1.8;
+    pen.lineCap = "round";
+    pen.beginPath();
+    for (const { x, y, vx, vy } of birds) {
+      pen.moveTo(x - vx - vy * .8, y - vy + vx * .8);
+      pen.lineTo(x + vx, y + vy);
+      pen.lineTo(x - vx + vy * .8, y - vy - vx * .8);
+    }
+    pen.stroke();
+  }
+  let on = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function loop(time) { if (!on) return; step(time); draw(); requestAnimationFrame(loop); }
+  function set(next) {
+    on = next;
+    button.setAttribute("aria-label", on ? "Pause" : "Play");
+    button.querySelector("path").setAttribute("d", on ? "M6 5h4v14H6zM14 5h4v14h-4z" : "M7 4v16l13-8Z");
+    if (on) requestAnimationFrame(loop);
+  }
+  button.addEventListener("click", () => set(!on));
+  addEventListener("pointermove", (event) => (pointer = [event.clientX, event.clientY]));
+  document.documentElement.addEventListener("pointerleave", () => (pointer = null));
+  addEventListener("resize", () => { size(); draw(); });
+  size();
+  for (let i = 0; i < 420; i++) step(i * 16);
+  draw();
+  set(on);
+</script>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maison Orme</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&display=swap">
+<style>
+  :root { --bg: #15302a; --text: #f3eee1; --primary: #e9d9b4; --on-primary: #15302a; --secondary: #b9c9bd; --accent: #e9d9b4; }
+  * { box-sizing: border-box; margin: 0; }
+  button, input, select, textarea { border: 0; background: none; color: inherit; font: inherit; }
+  button, label { cursor: pointer; }
+  a { color: inherit; }
+  body { display: grid; min-height: 100svh; place-content: center; justify-items: center; gap: 26px; padding: 24px; background: var(--bg); color: var(--text); font: 400 21px/1.3 "Bodoni Moda", serif; }
+  .reserve { position: relative; padding: 21px 46px; color: var(--primary); overflow: hidden; isolation: isolate; transition: color .7s cubic-bezier(.2, .7, .2, 1); }
+  .reserve::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--primary); transform: translateY(101%) skewY(8deg); transform-origin: left; transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
+  .reserve:hover { color: var(--on-primary); }
+  .reserve:hover::before { transform: none; }
+  .reserve i { position: absolute; background: var(--primary); transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
+  .reserve i:nth-of-type(odd) { inset-inline: 0; height: 1px; top: 0; transform-origin: left; }
+  .reserve i:nth-of-type(even) { inset-block: 0; width: 1px; right: 0; transform-origin: top; }
+  .reserve i:nth-of-type(3) { top: auto; bottom: 0; transform-origin: right; }
+  .reserve i:nth-of-type(4) { right: auto; left: 0; transform-origin: bottom; }
+  .reserve:active i:nth-of-type(odd) { transform: scaleX(.86); }
+  .reserve:active i:nth-of-type(even) { transform: scaleY(.6); }
+  .quiet { padding: 10px 4px; font-style: italic; background: linear-gradient(var(--accent), var(--accent)) no-repeat 100% 88% / 100% 1px; transition: background-size .6s; }
+  .quiet:hover { background-position: 0 88%; animation: redraw .9s; }
+  @keyframes redraw { 45% { background-size: 0 1px; background-position: 100% 88%; } 46% { background-size: 0 1px; background-position: 0 88%; } }
+  :focus-visible { outline: 1px solid var(--text); outline-offset: 7px; }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<button class="reserve" type="button"><i></i><i></i><i></i><i></i>Reserve a fitting</button>
+<button class="quiet" type="button">Send me the lookbook</button>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

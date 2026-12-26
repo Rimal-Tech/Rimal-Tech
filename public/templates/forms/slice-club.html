@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slice Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titan+One&family=Mali:wght@500;700&display=swap">
+<style>
+  :root { --bg: #ffe08c; --text: #3b1c10; --primary: #d93a2b; --on-primary: #ffffff; --secondary: #6b4632; --accent: #2f8f5b; --card: #fffaf0; }
+  * { box-sizing: border-box; margin: 0; }
+  button, input, select, textarea { border: 0; background: none; color: inherit; font: inherit; }
+  button, label { cursor: pointer; }
+  a { color: inherit; }
+  body { display: grid; min-height: 100svh; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 14px; background: var(--bg) conic-gradient(rgb(255 255 255 / .5) 25%, transparent 0 50%, rgb(255 255 255 / .5) 0 75%, transparent 0) 0 0 / 56px 56px; color: var(--text); font: 500 17px/1.4 "Mali", sans-serif; }
+  form { width: min(410px, 100%); padding: 18px clamp(14px, 5vw, 22px) 20px; border: 4px solid var(--text); border-radius: 30px; background: var(--card); }
+  h1 { font: 400 28px/1.1 "Titan One", sans-serif; text-align: center; }
+  svg.pizza { display: block; width: 216px; margin: 8px auto; }
+  .pizza > g > g { transform-box: fill-box; transform-origin: center; transition: transform .4s cubic-bezier(.3, 1.8, .5, 1), opacity .15s; }
+  .pizza > g:not(.on) > g { transform: scale(2.2); opacity: 0; }
+  fieldset { padding: 0; border: 0; }
+  legend { padding: 0; margin-bottom: 8px; font-weight: 700; }
+  .tops { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .tops label { position: relative; }
+  .tops input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .tops span { display: flex; align-items: center; justify-content: space-between; height: 46px; padding: 0 clamp(9px, 3.4vw, 15px); font-size: clamp(15px, 4.6vw, 17px); border: 3px solid var(--text); border-radius: 23px; font-weight: 700; transition: background .2s, color .2s; }
+  .tops :checked + span { background: var(--accent); color: #fff; }
+  .tops label:nth-child(n) :checked + span { background: #1f7446; }
+  .tops :focus-visible + span { outline: 3px solid var(--primary); outline-offset: 2px; }
+  .send { width: 100%; height: 56px; margin-top: 14px; border: 4px solid var(--text); border-radius: 28px; background: var(--primary); color: var(--on-primary); font: 400 21px/1 "Titan One", sans-serif; box-shadow: 0 5px 0 var(--text); transition: transform .1s, box-shadow .1s; }
+  .send:active { transform: translateY(5px); box-shadow: none; }
+  .send:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<form>
+  <h1>Build tonight’s pizza</h1>
+  <svg class="pizza" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="104" fill="#d98a3d" stroke="#3b1c10" stroke-width="5"/><circle cx="110" cy="110" r="86" fill="#d93a2b"/><path d="M110 28c30-4 60 14 72 40s14 58-6 82-48 34-78 30-58-22-66-52 0-58 22-78 34-20 56-22Z" fill="#ffd95e"/></svg>
+  <fieldset><legend>Toppings, $2 each</legend><div class="tops"></div></fieldset>
+  <button class="send" aria-live="polite"></button>
+</form>
+<script>
+  const toppings = {
+    Pepperoni: ['<circle r="13" fill="#b3261e" stroke="#3b1c10" stroke-width="3"/><circle cx="-3" cy="-3" r="2.5" fill="#e8746b"/>', [[80, 70], [142, 72], [66, 122], [116, 108], [158, 126], [104, 160]]],
+    Mushrooms: ['<path d="M-13 2C-13-16 13-16 13 2ZM-4 2h8v11h-8Z" fill="#f3e6d3" stroke="#3b1c10" stroke-width="3" stroke-linejoin="round"/>', [[110, 58], [148, 100], [86, 96], [132, 146], [74, 150]]],
+    Basil: ['<path d="M0-13C14-6 12 8 0 14-12 8-14-6 0-13Z" fill="#2f8f5b" stroke="#3b1c10" stroke-width="3"/><path d="M0-8V9" stroke="#3b1c10" stroke-width="2"/>', [[98, 80], [164, 92], [94, 134], [140, 122], [60, 98]]],
+    Olives: ['<circle r="8" fill="none" stroke="#2a2a35" stroke-width="7"/>', [[126, 84], [70, 90], [148, 150], [92, 112], [122, 134], [86, 164]]],
+  };
+  const form = document.querySelector("form");
+  const pizza = document.querySelector(".pizza");
+  const names = Object.keys(toppings);
+  form.querySelector(".tops").innerHTML = names.map((name, i) => `<label><input type="checkbox" name="topping" value="${name}" ${i % 2 ? "" : "checked"}><span>${name}</span></label>`).join("");
+  pizza.innerHTML += names.map((name) => `<g>${toppings[name][1].map(([x, y], i) => `<g style="transition-delay:${i * 45}ms"><g transform="translate(${x} ${y}) rotate(${i * 47})">${toppings[name][0]}</g></g>`).join("")}</g>`).join("");
+  const layers = pizza.querySelectorAll(":scope > g");
+  function draw() {
+    const boxes = [...form.querySelectorAll("input")];
+    boxes.forEach((box, i) => layers[i].classList.toggle("on", box.checked));
+    form.querySelector(".send").textContent = `Bake it, $${11 + boxes.filter((box) => box.checked).length * 2}`;
+  }
+  form.addEventListener("change", draw);
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    form.querySelector(".send").textContent = "In the oven! 18 minutes";
+  });
+  draw();
+</script>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

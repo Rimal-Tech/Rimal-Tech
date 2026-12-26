@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vauquelin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+  :root {
+    --bg: #101c38;
+    --text: #efece4;
+    --primary: #dcc79a;
+    --on-primary: #101c38;
+    --secondary: #b9c0d2;
+    --accent: #dcc79a;
+    --line: rgb(220 199 154 / .32);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { display: flex; flex-direction: column; min-height: 100svh; background: var(--bg); color: var(--text); font: 500 21px/1.4 "Cormorant", serif; }
+  a { color: inherit; text-decoration: none; }
+  button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+  ul { padding: 0; list-style: none; }
+  :focus-visible { outline: 1px solid var(--primary); outline-offset: 5px; }
+  main { flex: 1; padding: 22px 40px; font: italic 400 29px/1.3 "Cormorant", serif; text-align: center; }
+  footer { border-top: 1px solid var(--line); }
+  .face { display: grid; grid-template-columns: 1fr 312px 1fr; align-items: center; gap: 40px; max-width: 1160px; margin: auto; padding: 22px 40px 18px; }
+  nav li a { display: inline-block; padding: 7px 0; font-size: 24px; background: linear-gradient(var(--primary), var(--primary)) no-repeat 0 85% / 0 1px; transition: background-size .5s, color .3s; }
+  nav li a:hover { background-size: 100% 1px; color: var(--primary); }
+  nav:last-child { text-align: end; }
+  .clock { display: block; width: 100%; }
+  .hand { transform-origin: 170px 170px; transition: transform 1.4s cubic-bezier(.5, 0, .1, 1); }
+  .second.ticking { transition: transform .18s cubic-bezier(.3, 2, .6, 1); }
+  .cities { display: flex; justify-content: center; border-block: 1px solid var(--line); }
+  .cities button { position: relative; min-height: 58px; padding: 0 34px; color: var(--secondary); font-size: 22px; transition: color .3s; }
+  .cities button::after { content: ""; position: absolute; inset: auto 34px -1px; height: 1px; background: var(--primary); transform: scaleX(0); transition: transform .5s; }
+  .cities [aria-pressed="true"] { color: var(--text); }
+  .cities [aria-pressed="true"]::after { transform: none; }
+  .cities button:hover { color: var(--primary); }
+  .where { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 30px; max-width: 1160px; margin: auto; padding: 17px 40px 20px; color: var(--secondary); font-size: 19px; }
+  .where p { color: var(--text); }
+  .where a:hover { color: var(--primary); }
+  @media (max-width: 860px) {
+    main { padding: 20px; font-size: 24px; }
+    .face { grid-template-columns: 1fr 1fr; gap: 10px 20px; padding: 20px 24px 14px; }
+    .clock { grid-column: 1 / -1; order: -1; width: 250px; margin: auto; }
+    nav li a { padding: 9px 0; font-size: 21px; }
+    .cities button { flex: 1; padding: 0 4px; font-size: 19px; }
+    .cities button::after { inset-inline: 14px; }
+    .where { padding: 14px 24px 20px; font-size: 18px; }
+    .where p { width: 100%; }
+    .where { gap: 0 30px; align-items: center; }
+    .where a { padding: 8px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main><p>Forty-one watches a year, each finished by one pair of hands</p></main>
+<footer>
+  <div class="face">
+    <nav aria-label="Watches"><ul><li><a href="#">The Meridian</a></li><li><a href="#">The Moonphase</a></li><li><a href="#">Made to order</a></li><li><a href="#">Straps</a></li></ul></nav>
+    <svg class="clock" viewBox="0 0 340 340" role="img" aria-label="A clock showing the time in the chosen city">
+      <defs><radialGradient id="dial"><stop stop-color="#23376a"/><stop offset="1" stop-color="#142247"/></radialGradient></defs>
+      <circle cx="170" cy="170" r="166" fill="none" stroke="#dcc79a" stroke-width="1.5"/><circle cx="170" cy="170" r="156" fill="url(#dial)"/><g class="marks" stroke="#dcc79a"></g>
+      <text x="170" y="112" text-anchor="middle" fill="#efece4" font-family="Cormorant" font-size="21" font-weight="600">Vauquelin</text><text class="city" x="170" y="238" text-anchor="middle" fill="#b9c0d2" font-family="Cormorant" font-size="17" font-style="italic"></text>
+      <path class="hand hour" d="M170 186 164 164 170 84l6 80Z" fill="#dcc79a"/><path class="hand minute" d="M170 192 165.5 166 170 38l4.5 128Z" fill="#efece4"/><path class="hand second" d="M170 204V30" stroke="#e58a6b" stroke-width="1.5"/><circle cx="170" cy="170" r="6" fill="#dcc79a"/>
+    </svg>
+    <nav aria-label="The house"><ul><li><a href="#">The workshop</a></li><li><a href="#">Service and repair</a></li><li><a href="#">Register a watch</a></li><li><a href="#">Write to us</a></li></ul></nav>
+  </div>
+  <div class="cities" role="group" aria-label="Boutiques"></div>
+  <div class="where"><p role="status"></p><a href="#">Privacy</a><a href="#">Terms of sale</a><span>Vauquelin SA, since 1888</span></div>
+</footer>
+<script>
+  const boutiques = [["Geneva", "Europe/Zurich", "Rue du Rhône 41, by appointment"], ["Kyoto", "Asia/Tokyo", "Shinmonzen 212, closed on Mondays"], ["Riyadh", "Asia/Riyadh", "Al Olaya Street 80, open until ten"], ["New York", "America/New_York", "Madison Avenue 790, second floor"]];
+  const marks = document.querySelector(".marks");
+  marks.innerHTML = Array.from({ length: 60 }, (_, i) => `<path d="M170 ${i % 5 ? 20 : 20}V${i % 15 ? (i % 5 ? 25 : 36) : 46}" stroke-width="${i % 5 ? 0.8 : 2.2}" transform="rotate(${i * 6} 170 170)"/>`).join("");
+  const hands = ["hour", "minute", "second"].map((name) => document.querySelector("." + name));
+  const cities = document.querySelector(".cities");
+  const turns = [0, 0, 0];
+  let current = 0;
+
+  function set(move) {
+    const [, zone] = boutiques[current];
+    const [h, m, s] = new Date().toLocaleTimeString("en-GB", { timeZone: zone }).split(":").map(Number);
+    [(h % 12) * 30 + m / 2, m * 6 + s / 10, s * 6].forEach((angle, i) => {
+      // Always turn forwards, so passing twelve doesn’t spin a hand back.
+      turns[i] += (((angle - turns[i]) % 360) + 360) % 360;
+      hands[i].style.transform = `rotate(${turns[i]}deg)`;
+    });
+    hands[2].classList.toggle("ticking", !move);
+  }
+  function choose(index) {
+    current = index;
+    [...cities.children].forEach((button, i) => button.setAttribute("aria-pressed", i === index));
+    document.querySelector(".city").textContent = boutiques[index][0];
+    document.querySelector(".where p").textContent = boutiques[index][2];
+    set(true);
+  }
+  boutiques.forEach(([name], index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = name;
+    button.addEventListener("click", () => choose(index));
+    cities.append(button);
+  });
+  choose(0);
+  setInterval(set, 1000);
+</script>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

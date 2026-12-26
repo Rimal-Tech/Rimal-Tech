@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كاتب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Markazi+Text:wght@400;600&display=swap">
+<style>
+  :root { --bg: #2b2f1c; --text: #f5f2dc; --primary: #f2c14e; --on-primary: #2b2f1c; --secondary: #c8c7a2; --accent: #f2c14e; }
+  * { box-sizing: border-box; margin: 0; }
+  button, input, select, textarea { border: 0; background: none; color: inherit; font: inherit; }
+  button, label { cursor: pointer; }
+  a { color: inherit; }
+  body { display: grid; min-height: 100svh; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 26px; background: var(--bg); color: var(--text); font: 400 31px/1.9 "Markazi Text", serif; }
+  form { max-width: 500px; }
+  .blank { display: inline-block; max-width: 100%; border-bottom: 2px solid var(--primary); color: var(--primary); line-height: 1.35; text-align: center; transition: background .25s; }
+  input.blank { min-width: 5ch; field-sizing: content; width: 9ch; }
+  @supports (field-sizing: content) { input.blank { width: auto; } }
+  select.blank { padding: 0 12px; appearance: none; cursor: pointer; field-sizing: content; }
+  .blank option { background: var(--bg); color: var(--text); font-size: 20px; }
+  .blank::placeholder { color: var(--secondary); opacity: 1; }
+  .blank:hover, .blank:focus { background: rgb(242 193 78 / .16); outline: 0; }
+  .blank:focus-visible { box-shadow: 0 2px 0 var(--primary); }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; margin-top: 20px; }
+  .send { height: 58px; padding: 0 34px; border-radius: 4px; background: var(--primary); color: var(--on-primary); font-size: 26px; font-weight: 600; line-height: 1; transition: letter-spacing .3s, background .3s; }
+  .send:hover { background: #ffd678; }
+  .send:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
+  .foot p { color: var(--secondary); font-size: 22px; line-height: 1.4; }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<form novalidate>
+  <p>السلام عليكم، اسمي <input class="blank" name="who" placeholder="اسمك" aria-label="اسمك" autocomplete="name">، وعندي <select class="blank" name="kind" aria-label="نوع النص"><option>رواية</option><option>مجموعة قصصية</option><option>سيرة</option><option>ديوان</option></select> أبحث لها عن <select class="blank" name="need" aria-label="الخدمة"><option>محرر أدبي</option><option>مدقق لغوي</option><option>ناشر</option></select>. راسلوني على <input class="blank" name="email" type="email" dir="ltr" placeholder="بريدك" aria-label="بريدك" autocomplete="email">.</p>
+  <div class="foot"><button class="send">أرسل الرسالة</button><p role="status">نرد خلال ثلاثة أيام</p></div>
+</form>
+<script>
+  const form = document.querySelector("form");
+  const note = form.querySelector("[role=status]");
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const { who, email } = form.elements;
+    const wrong = !who.value.trim() ? [who, "بقي اسمك"] : !/^\S+@\S+\.\S+$/.test(email.value) ? [email, "بقي بريد صحيح، مثل noon@mail.com"] : null;
+    note.textContent = wrong ? wrong[1] : `وصلت رسالتك يا ${who.value.trim()}`;
+    wrong?.[0].focus();
+  });
+</script>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

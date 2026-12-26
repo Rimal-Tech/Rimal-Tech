@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>stacktrace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+  :root { --bg: #0d1a26; --text: #d8e6f3; --primary: #5cc8ff; --on-primary: #0d1a26; --secondary: #8aa4bb; --accent: #ff8f6b; }
+  * { box-sizing: border-box; margin: 0; }
+  button, input, select, textarea { border: 0; background: none; color: inherit; font: inherit; }
+  button, label { cursor: pointer; }
+  a { color: inherit; }
+  body { display: grid; min-height: 100svh; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 16px; background: var(--bg); color: var(--text); font: 400 16px/1.6 "IBM Plex Mono", monospace; }
+  form { display: flex; flex-direction: column; width: min(470px, 100%); height: min(500px, calc(100svh - 32px)); border: 1px solid #2a4158; border-radius: 10px; background: #12222f; }
+  header { padding: 10px 16px; border-bottom: 1px solid #2a4158; color: var(--secondary); }
+  .log { flex: 1; min-height: 0; padding: 14px 16px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #2a4158 transparent; }
+  .log p { animation: type .2s; }
+  .log .ask { margin-top: 10px; color: var(--primary); }
+  .log .ask:first-child { margin: 0; }
+  .log .bad { color: var(--accent); }
+  @keyframes type { from { opacity: 0; } }
+  .picks { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 10px; }
+  .picks button { min-height: 40px; padding: 0 14px; border: 1px solid #3a5874; border-radius: 6px; }
+  .picks button:hover { background: var(--primary); color: var(--on-primary); }
+  .line { display: flex; align-items: center; gap: 10px; padding: 0 8px 0 16px; border-top: 1px solid #2a4158; }
+  .line b { color: var(--accent); }
+  .line input { flex: 1; min-width: 0; height: 56px; outline: 0; caret-color: var(--primary); }
+  .line input::placeholder { color: var(--secondary); opacity: 1; }
+  .line button { height: 40px; padding: 0 14px; border-radius: 6px; background: var(--primary); color: var(--on-primary); font-weight: 600; }
+  .line:focus-within { box-shadow: inset 0 2px 0 var(--primary); }
+  button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<form novalidate>
+  <header>report a bug</header>
+  <div class="log" role="log" tabindex="0" aria-label="Your report"></div>
+  <div class="picks"></div>
+  <div class="line"><b aria-hidden="true">&gt;</b><input aria-label="Answer" autocomplete="off"><button>Enter</button></div>
+</form>
+<script>
+  const questions = [
+    { ask: "What broke?", hint: "one sentence is plenty", check: (v) => v.length > 5 || "A few more words, please." },
+    { ask: "Where did you see it?", picks: ["web", "desktop", "cli"], hint: "or type a version", check: (v) => !!v || "Pick one or type it." },
+    { ask: "How bad is it?", picks: ["annoying", "blocks me", "on fire"], hint: "be honest", check: (v) => !!v || "Pick one or type it." },
+    { ask: "Email for updates?", hint: "you@team.dev", check: (v) => /^\S+@\S+\.\S+$/.test(v) || "That doesn’t look like an email. Try you@team.dev." },
+  ];
+  const form = document.querySelector("form");
+  const log = document.querySelector(".log");
+  const picks = document.querySelector(".picks");
+  const input = document.querySelector("input");
+  let step = 0;
+  function print(text, kind = "") {
+    const line = document.createElement("p");
+    line.className = kind;
+    line.textContent = text;
+    log.append(line);
+    log.scrollTop = log.scrollHeight;
+  }
+  function ask() {
+    const question = questions[step];
+    if (question) print(question.ask, "ask");
+    else print("Filed as #4821. A person reads it within a day. Press Enter to file another.", "ask");
+    input.placeholder = question?.hint ?? "";
+    picks.innerHTML = (question?.picks ?? []).map((pick) => `<button type="button">${pick}</button>`).join("");
+  }
+  function answer(value) {
+    const question = questions[step];
+    if (!question) { log.innerHTML = ""; step = 0; return ask(); }
+    print("> " + value);
+    const result = question.check(value);
+    if (result !== true) return print(result, "bad");
+    input.value = "";
+    step++;
+    ask();
+  }
+  picks.addEventListener("click", (event) => { if (event.target.matches("button")) { answer(event.target.textContent); input.focus(); } });
+  form.addEventListener("submit", (event) => { event.preventDefault(); answer(input.value.trim()); });
+  ask();
+</script>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

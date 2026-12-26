@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bouncehouse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chango&display=swap">
+<style>
+  :root { --bg: #fff6d6; --text: #33205c; --primary: #ff5d73; --on-primary: #33205c; --secondary: #5b4785; --accent: #38c6b4; }
+  * { box-sizing: border-box; margin: 0; }
+  button, input, select, textarea { border: 0; background: none; color: inherit; font: inherit; }
+  button, label { cursor: pointer; }
+  a { color: inherit; }
+  body { position: relative; min-height: 100svh; background: var(--bg); color: var(--text); font: 400 18px/1.3 "Chango", sans-serif; overflow: hidden; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+  canvas:active { cursor: grabbing; }
+  main { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px; pointer-events: none; }
+  h1 { font-size: clamp(24px, 6.5vw, 36px); font-weight: 400; line-height: 1.05; }
+  button { height: 50px; padding: 0 20px; border-radius: 25px; background: var(--accent); color: var(--text); pointer-events: auto; white-space: nowrap; transition: transform .2s; }
+  button:hover { transform: scale(1.05) rotate(-2deg); }
+  button:focus-visible { outline: 4px solid var(--text); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<canvas aria-hidden="true"></canvas>
+<main><h1>Throw them about</h1><button type="button">Shake it</button></main>
+<script>
+  const canvas = document.querySelector("canvas");
+  const pen = canvas.getContext("2d");
+  const colours = ["#ff5d73", "#ffb928", "#38c6b4", "#8d6bff", "#4aa8ff"];
+  let width, height, held = null, balls = [], quiet = 0, running = false;
+  function size() {
+    const scale = Math.min(2, devicePixelRatio);
+    [width, height] = [innerWidth, innerHeight];
+    canvas.width = width * scale;
+    canvas.height = height * scale;
+    pen.scale(scale, scale);
+  }
+  function fill() {
+    const unit = Math.sqrt(width * height) / 15;
+    balls = Array.from({ length: 24 }, (_, i) => {
+      const r = unit * (.62 + ((i * 7) % 5) * .17);
+      return { x: r + Math.random() * (width - r * 2), y: height * .25 + Math.random() * height * .6, vx: 0, vy: 0, r, turn: Math.random() * 6, colour: colours[i % 5] };
+    });
+  }
+  function step() {
+    for (const ball of balls) {
+      if (ball === held?.ball) {
+        ball.vx = (held.x - ball.x) * .4; ball.vy = (held.y - ball.y) * .4;
+      } else { ball.vy += .5; ball.vx *= .995; }
+      ball.x += ball.vx; ball.y += ball.vy;
+      ball.turn += ball.vx / ball.r;
+    }
+    for (let pass = 0; pass < 3; pass++) {
+      for (let i = 0; i < balls.length; i++) for (let j = i + 1; j < balls.length; j++) {
+        const a = balls[i], b = balls[j], dx = b.x - a.x, dy = b.y - a.y, gap = Math.hypot(dx, dy) || 1, over = a.r + b.r - gap;
+        if (over <= 0) continue;
+        const nx = dx / gap, ny = dy / gap, share = b.r / (a.r + b.r), push = (a.vx - b.vx) * nx + (a.vy - b.vy) * ny;
+        a.x -= nx * over * share; a.y -= ny * over * share;
+        b.x += nx * over * (1 - share); b.y += ny * over * (1 - share);
+        if (push > 0) { const hit = push * (push > 1 ? .85 : .5); a.vx -= nx * hit; a.vy -= ny * hit; b.vx += nx * hit; b.vy += ny * hit; }
+      }
+      for (const ball of balls) {
+        if (ball.x < ball.r) { ball.x = ball.r; ball.vx = Math.abs(ball.vx) * .7; }
+        if (ball.x > width - ball.r) { ball.x = width - ball.r; ball.vx = -Math.abs(ball.vx) * .7; }
+        if (ball.y > height - ball.r) { ball.y = height - ball.r; ball.vy = ball.vy > 1.4 ? -ball.vy * .66 : 0; ball.vx *= .96; }
+      }
+    }
+  }
+  function draw() {
+    pen.clearRect(0, 0, width, height);
+    for (const { x, y, r, turn, colour } of balls) {
+      pen.save();
+      pen.translate(x, y);
+      pen.fillStyle = colour;
+      pen.beginPath(); pen.arc(0, 0, r, 0, 7); pen.fill();
+      pen.rotate(turn);
+      pen.fillStyle = pen.strokeStyle = "#33205c";
+      for (const side of [-1, 1]) { pen.beginPath(); pen.arc(side * r * .3, -r * .14, r * .1, 0, 7); pen.fill(); }
+      pen.lineWidth = r * .1; pen.lineCap = "round";
+      pen.beginPath(); pen.arc(0, r * .04, r * .3, .35, Math.PI - .35); pen.stroke();
+      pen.restore();
+    }
+  }
+  // Stops by itself once every ball has settled.
+  function loop() {
+    step();
+    draw();
+    quiet = held || balls.some((ball) => Math.hypot(ball.vx, ball.vy) > .75) ? 0 : quiet + 1;
+    running = quiet < 40;
+    if (running) requestAnimationFrame(loop);
+  }
+  const wake = () => { quiet = 0; if (!running) { running = true; requestAnimationFrame(loop); } };
+  canvas.addEventListener("pointerdown", ({ clientX: x, clientY: y, pointerId }) => {
+    const ball = balls.find((ball) => Math.hypot(ball.x - x, ball.y - y) < ball.r);
+    if (!ball) return;
+    held = { ball, x, y };
+    canvas.setPointerCapture(pointerId);
+    wake();
+  });
+  canvas.addEventListener("pointermove", (event) => { if (held) [held.x, held.y] = [event.clientX, event.clientY]; });
+  for (const end of ["pointerup", "pointercancel"]) canvas.addEventListener(end, () => (held = null));
+  document.querySelector("button").addEventListener("click", () => {
+    balls.forEach((ball) => { ball.vx += (Math.random() - .5) * 26; ball.vy -= 8 + Math.random() * 14; });
+    wake();
+  });
+  addEventListener("resize", () => { size(); wake(); });
+  size();
+  fill();
+  for (let i = 0; i < 260; i++) step();
+  draw();
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    balls.forEach((ball) => { ball.y -= height * .5 + Math.random() * height * .5; ball.vy = 0; });
+    wake();
+  }
+</script>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

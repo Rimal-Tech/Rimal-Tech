@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نقش</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;600&display=swap">
+<style>
+  :root { --bg: #f4f7f5; --text: #123c48; --primary: #123c48; --on-primary: #ffffff; --secondary: #4b6a72; --accent: #b8862f; }
+  * { box-sizing: border-box; margin: 0; }
+  button, input, select, textarea { border: 0; background: none; color: inherit; font: inherit; }
+  button, label { cursor: pointer; }
+  a { color: inherit; }
+  body { position: relative; display: grid; min-height: 100svh; grid-template-columns: minmax(0, 1fr); place-items: center; background: var(--bg); color: var(--text); font: 400 18px/1.5 "Reem Kufi", sans-serif; overflow: hidden; isolation: isolate; }
+  .pattern { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; }
+  .pattern path { fill: var(--fill); fill-opacity: 0; stroke: var(--line); stroke-width: 1.6; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.6s calc(var(--d) * 1ms) cubic-bezier(.5, 0, .2, 1) forwards, fill 1s calc(var(--d) * 1ms + 1.2s) forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes fill { to { fill-opacity: 1; } }
+  main { display: grid; width: 236px; height: 236px; align-content: center; justify-items: center; gap: 2px; background: var(--bg); text-align: center; clip-path: polygon(50% 0, 64.6% 14.6%, 85.4% 14.6%, 85.4% 35.4%, 100% 50%, 85.4% 64.6%, 85.4% 85.4%, 64.6% 85.4%, 50% 100%, 35.4% 85.4%, 14.6% 85.4%, 14.6% 64.6%, 0 50%, 14.6% 35.4%, 14.6% 14.6%, 35.4% 14.6%); }
+  h1 { font-size: 46px; font-weight: 600; line-height: 1.2; }
+  button { height: 44px; padding: 0 16px; color: var(--primary); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  button:hover { color: #8a6119; }
+  button:focus-visible { outline: 2px solid var(--accent); }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+  @media (prefers-reduced-motion: reduce) { .pattern path { stroke-dashoffset: 0; fill-opacity: 1; } }
+</style>
+</head>
+<body>
+<svg class="pattern" aria-hidden="true"></svg>
+<main><h1>نقش</h1><button type="button">ارسم غيره</button></main>
+<script>
+  const svg = document.querySelector(".pattern");
+  const moods = [["#123c48", "#cfe3df", "#e9d3a2", "#7fb0ab"], ["#7a2f22", "#f3d3c4", "#f6e6c4", "#d98a70"], ["#2f3f77", "#d5dcf5", "#f1dfb4", "#93a3dc"], ["#3f5a27", "#dbe6c6", "#f3e2b0", "#9dbb74"]];
+  let mood = 0, depth = .414;
+  // Stars built from a circle of points that jump between two distances.
+  function star(x, y, radius, points, inner, turn = 0) {
+    return "M" + Array.from({ length: points * 2 }, (_, i) => {
+      const angle = turn + (i * Math.PI) / points, reach = i % 2 ? radius * inner : radius;
+      return `${(x + Math.cos(angle) * reach).toFixed(1)} ${(y + Math.sin(angle) * reach).toFixed(1)}`;
+    }).join("L") + "Z";
+  }
+  function draw() {
+    const [line, star1, star2, cross] = moods[mood];
+    const [width, height] = [innerWidth, innerHeight], step = Math.max(92, width / 9);
+    const cols = Math.ceil(width / step / 2) + 1, rows = Math.ceil(height / step / 2) + 1;
+    let paths = "";
+    const add = (d, fill, x, y) => (paths += `<path pathLength="1" d="${d}" style="--fill:${fill};--line:${line};--d:${Math.round(Math.hypot(x - width / 2, y - height / 2) * 3)}"/>`);
+    for (let row = -rows; row <= rows; row++) for (let col = -cols; col <= cols; col++) {
+      const x = width / 2 + col * step, y = height / 2 + row * step;
+      add(star(x, y, step * .5, 8, depth + .35), star1, x, y);
+      add(star(x, y, step * .27, 8, depth + .2, Math.PI / 8), star2, x, y);
+      add(star(x + step / 2, y + step / 2, step * .34, 4, depth, 0), cross, x + step / 2, y + step / 2);
+    }
+    svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+    svg.innerHTML = paths;
+  }
+  document.querySelector("button").addEventListener("click", () => {
+    mood = (mood + 1) % moods.length;
+    depth = .3 + Math.random() * .24;
+    draw();
+  });
+  let wait, last = innerWidth;
+  addEventListener("resize", () => { clearTimeout(wait); if (Math.abs(innerWidth - last) > 4) wait = setTimeout(() => { last = innerWidth; draw(); }, 200); });
+  draw();
+</script>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

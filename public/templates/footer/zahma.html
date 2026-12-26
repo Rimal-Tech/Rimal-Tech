@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>زحمة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Badeen+Display&family=Cairo:wght@500;700&display=swap">
+<style>
+  :root {
+    --bg: #2b0f45;
+    --text: #ffffff;
+    --primary: #ff5ca8;
+    --on-primary: #2b0f45;
+    --secondary: #dcc6ef;
+    --accent: #ffd84a;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { display: flex; flex-direction: column; min-height: 100svh; background: var(--bg); color: var(--text); font: 500 17px/1.6 "Cairo", sans-serif; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+  ul { padding: 0; list-style: none; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  main { flex: 1; padding: 22px 40px 34px; font-size: 22px; font-weight: 700; }
+  footer { overflow: hidden; }
+  .tapes { position: relative; height: 136px; }
+  .tape { position: absolute; inset-inline: -40px; top: 34px; display: flex; color: var(--on-primary); font: 34px/64px "Badeen Display", sans-serif; white-space: nowrap; }
+  .tape:first-child { background: var(--primary); rotate: 2.5deg; }
+  .tape:last-child { background: var(--accent); rotate: -2.5deg; }
+  .tape div { display: flex; flex: none; align-items: center; animation: run 34s linear infinite; }
+  .tape:first-child div { animation-direction: reverse; }
+  @keyframes run { to { transform: translateX(100%); } }
+  .still .tape div { animation-play-state: paused; }
+  .tape svg { width: 34px; height: 34px; margin-inline: 24px; }
+  .mid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 50px; padding: 26px 40px 20px; }
+  h2 { color: var(--accent); font: 400 66px/1.15 "Badeen Display", sans-serif; }
+  .mid p { max-width: 430px; color: var(--secondary); font-size: 19px; }
+  .order { display: inline-block; margin-top: 16px; padding: 8px 32px 10px; border-radius: 40px; background: var(--primary); color: var(--on-primary); font-size: 20px; font-weight: 700; transition: rotate .2s, scale .2s; }
+  .order:hover { rotate: -3deg; scale: 1.06; }
+  .days li { display: grid; grid-template-columns: 96px 1fr auto; align-items: center; padding: 9px 18px; border-radius: 14px; }
+  .days li:nth-child(odd) { background: rgb(255 255 255 / .07); }
+  .days .now { background: var(--text); color: var(--bg); font-weight: 700; rotate: -1deg; }
+  .end { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 26px; padding: 6px 40px 14px; color: var(--secondary); }
+  .end a { padding: 9px 0; }
+  .end a:hover { color: var(--accent); }
+  .end button { min-height: 44px; margin-inline-start: auto; text-decoration: underline; text-underline-offset: 6px; }
+  @media (max-width: 860px) {
+    main { padding: 18px 20px 26px; font-size: 19px; }
+    .tapes { height: 112px; }
+    .tape { font-size: 27px; line-height: 52px; }
+    .mid { grid-template-columns: 1fr; gap: 22px; padding: 14px 20px; }
+    h2 { font-size: 48px; }
+    .days li { grid-template-columns: 78px 1fr auto; padding-inline: 14px; font-size: 16px; }
+    .end { padding: 6px 20px 16px; }
+    .end button { margin: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } .end button { display: none; } }
+</style>
+</head>
+<body>
+<main><p>الصوص سر، والباقي على الفحم قدامك.</p></main>
+<footer>
+  <div class="tapes" aria-hidden="true"><div class="tape"></div><div class="tape"></div></div>
+  <div class="mid">
+    <div><h2>وين الزحمة اليوم؟</h2><p>نوقف كل ليلة في مكان، من السادسة حتى ينتهي الخبز.</p><a class="order" href="#">احجز دورك</a></div>
+    <ul class="days"></ul>
+  </div>
+  <div class="end"><span>زحمة، شاورما متنقلة</span><a href="#">المنيو</a><a href="#">نجيك للحفلات</a><a href="#">اشتغل معنا</a><a href="#">تيك توك</a><button type="button" aria-pressed="false">أوقف الشريط</button></div>
+</footer>
+<script>
+  const words = [["شاورما على الفحم", "ثوم زيادة", "خبز توّه طالع", "لا تستعجل"], ["الدور قصير اليوم", "بطاطس بالليمون", "حار ولا عادي؟", "كاش أو شبكة"]];
+  const marks = ['<svg viewBox="0 0 34 34"><path d="M17 1l4 11 12 1-9 8 3 12-10-7-10 7 3-12-9-8 12-1Z"/></svg>', '<svg viewBox="0 0 34 34"><path d="M9 4h16l-5 27h-6Z"/><path d="M6 4h22v7H6Z"/></svg>'];
+  // Two equal strips follow each other, so the loop has no seam.
+  document.querySelectorAll(".tape").forEach((tape, i) => {
+    const strip = `<div>${words[i].concat(words[i]).map((word) => word + marks[i]).join("")}</div>`;
+    tape.innerHTML = strip.repeat(3);
+  });
+  const stops = [["السبت", "كورنيش الشاطئ", "إلى ١٢"], ["الأحد", "حديقة السلام", "إلى ١١"], ["الثلاثاء", "جامعة المدينة", "إلى ١١"], ["الخميس", "ميدان الساعة", "إلى ٢"], ["الجمعة", "كورنيش الشاطئ", "إلى ٢"]];
+  // The next night on the road, counting from today.
+  const order = { 6: 0, 0: 1, 1: 2, 2: 2, 3: 3, 4: 3, 5: 4 };
+  document.querySelector(".days").innerHTML = stops.map(([day, place, until], i) =>
+    `<li class="${i === order[new Date().getDay()] ? "now" : ""}"><span>${day}</span><span>${place}</span><span>${until}</span></li>`).join("");
+  const stop = document.querySelector(".end button");
+  stop.addEventListener("click", () => {
+    const still = document.querySelector("footer").classList.toggle("still");
+    stop.setAttribute("aria-pressed", still);
+    stop.textContent = still ? "شغّل الشريط" : "أوقف الشريط";
+  });
+</script>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رابط</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600&display=swap">
+<style>
+  :root { --bg: #f5f3fb; --text: #24203a; --primary: #6a3fd1; --on-primary: #ffffff; --secondary: #625c7c; --accent: #e9e1ff; --card: #ffffff; }
+  * { box-sizing: border-box; margin: 0; }
+  button, input, select, textarea { border: 0; background: none; color: inherit; font: inherit; }
+  button, label { cursor: pointer; }
+  a { color: inherit; }
+  body { display: grid; min-height: 100svh; align-content: end; justify-items: center; padding: 20px 22px 54px; background: var(--bg); color: var(--text); font: 400 18px/2 "Readex Pro", sans-serif; }
+  p { position: relative; max-width: 430px; text-align: center; }
+  .link { display: inline-block; }
+  .link > a { display: inline-flex; align-items: center; gap: 7px; padding: 0 10px; border-radius: 9px; background: var(--accent); color: var(--primary); font-weight: 600; line-height: 1.9; text-decoration: none; transition: background .2s, color .2s; }
+  .link > a:hover, .link > a:focus-visible { background: var(--primary); color: var(--on-primary); }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: #e0912f; }
+  .card { position: absolute; bottom: calc(100% + 12px); left: 50%; width: 250px; padding: 14px 16px; border-radius: 16px; background: var(--card); box-shadow: 0 20px 44px -18px rgb(36 32 58 / .45); font-size: 14px; line-height: 1.7; text-align: start; visibility: hidden; opacity: 0; transform: translate(-50%, 8px) scale(.97); transform-origin: bottom; transition: opacity .18s .1s, transform .3s .1s cubic-bezier(.3, 1.4, .5, 1), visibility 0s .3s; }
+  .card::after { content: ""; position: absolute; inset: 100% 0 auto; height: 48px; }
+  .link:hover .card, .link:focus-within .card, body:not(.met) .card { visibility: visible; opacity: 1; transform: translate(-50%, 0); transition-delay: .1s, .1s, 0s; }
+  .card b { display: block; font-size: 15px; }
+  .bar { height: 7px; margin: 9px 0; border-radius: 4px; background: linear-gradient(to left, var(--primary) 68%, var(--accent) 0); }
+  .card span { color: var(--secondary); }
+  :focus-visible { outline: 3px solid #b99cff; outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<p>خلصنا شاشة الدفع، وباقي <span class="link"><a href="#" aria-describedby="task"><i class="dot"></i>ربط بوابة مدى</a><span class="card" id="task" role="tooltip"><b>ربط بوابة مدى</b><i class="bar" style="display:block"></i><span>٦٨٪، عند ريم، ينتهي الأربعاء</span></span></span> قبل الإطلاق.</p>
+<script>
+  // The card greets visitors, then waits for the pointer.
+  document.addEventListener("pointermove", () => document.body.classList.add("met"), { once: true });
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

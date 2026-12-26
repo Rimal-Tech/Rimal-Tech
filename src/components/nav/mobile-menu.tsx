@@ -5,8 +5,15 @@ import { useTranslations } from "next-intl";
 import { useEffect } from "react";
 import { GitHubIcon } from "@/components/ui/github-icon";
 import { LogoMark } from "@/components/ui/logo";
-import { scrollToSection, usePageLock } from "@/lib/scroll";
-import { githubOrgUrl, navLinks } from "@/lib/site";
+import { SiteLink } from "@/components/ui/site-link";
+import { usePageLock } from "@/lib/scroll";
+import { sectionIcons } from "@/lib/section-icons";
+import {
+  galleryHref,
+  gallerySections,
+  githubOrgUrl,
+  navLinks,
+} from "@/lib/site";
 import { LanguageSwitcher } from "./controls";
 
 const ease = [0.76, 0, 0.24, 1] as const;
@@ -43,6 +50,7 @@ const fade: Variants = {
 
 export function MobileMenu({ onClose }: { onClose: () => void }) {
   const t = useTranslations("Navigation");
+  const sections = useTranslations("Gallery.sections");
   usePageLock(true);
 
   useEffect(() => {
@@ -61,7 +69,7 @@ export function MobileMenu({ onClose }: { onClose: () => void }) {
       animate="open"
       exit="closed"
       data-lenis-prevent
-      className="fixed inset-0 z-40 flex flex-col overflow-x-hidden overflow-y-auto bg-raised px-6 pt-28 pb-8 lg:hidden"
+      className="fixed inset-0 z-40 flex flex-col overflow-x-hidden overflow-y-auto bg-raised px-6 pt-24 pb-[max(1.5rem,env(safe-area-inset-bottom))] lg:hidden"
     >
       <motion.div
         variants={fade}
@@ -72,33 +80,48 @@ export function MobileMenu({ onClose }: { onClose: () => void }) {
       </motion.div>
       <nav aria-label={t("label")} className="relative">
         <ul>
-          {navLinks.map(({ key, target }) => (
+          {navLinks.map(({ key, href }) => (
             <li key={key} className="overflow-hidden border-b border-line">
-              <motion.a
-                variants={line}
-                href={`#${target}`}
-                onClick={(event) => {
-                  event.preventDefault();
-                  event.stopPropagation();
-                  scrollToSection(target);
-                  onClose();
-                }}
-                className="block origin-[left_bottom] py-4 text-[2.1rem] leading-normal font-semibold rtl:origin-[right_bottom]"
-              >
-                {t(key)}
-              </motion.a>
+              <SiteLink href={href} onFollow={onClose} className="block">
+                <motion.span
+                  variants={line}
+                  className="block origin-[left_bottom] py-2.5 text-[1.7rem] leading-normal font-semibold rtl:origin-[right_bottom]"
+                >
+                  {t(key)}
+                </motion.span>
+              </SiteLink>
             </li>
           ))}
         </ul>
+        <motion.div variants={fade} className="mt-7">
+          <h2 className="text-muted">{t("gallerySections")}</h2>
+          <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
+            {gallerySections.map((section) => {
+              const Icon = sectionIcons[section];
+              return (
+                <li key={section} className="last:max-sm:col-span-2">
+                  <SiteLink
+                    href={galleryHref(section)}
+                    onFollow={onClose}
+                    className="glass flex h-full min-h-13 items-center gap-2.5 rounded-2xl px-3.5 py-2 leading-snug font-medium"
+                  >
+                    <Icon className="size-5 shrink-0 text-gold-text" />
+                    {sections(`${section}.title`)}
+                  </SiteLink>
+                </li>
+              );
+            })}
+          </ul>
+        </motion.div>
       </nav>
       <motion.div
         variants={fade}
-        className="relative mt-auto flex items-center justify-between pt-10"
+        className="relative mt-auto flex items-center justify-between pt-6"
       >
         <LanguageSwitcher />
         <a
           href={githubOrgUrl}
-          className="flex h-10 items-center gap-2 rounded-full px-3 text-sm font-medium"
+          className="flex h-11 items-center gap-2 rounded-full px-3 text-sm font-medium"
         >
           <GitHubIcon />
           GitHub

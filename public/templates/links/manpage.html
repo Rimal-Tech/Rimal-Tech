@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>manpage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&display=swap">
+<style>
+  :root { --bg: #10201c; --text: #d7f5e6; --primary: #6ff0b0; --on-primary: #10201c; --secondary: #8fb8a6; --accent: #ffd479; }
+  * { box-sizing: border-box; margin: 0; }
+  button, input, select, textarea { border: 0; background: none; color: inherit; font: inherit; }
+  button, label { cursor: pointer; }
+  a { color: inherit; }
+  body { display: grid; min-height: 100svh; place-content: center; padding: 22px; background: var(--bg); color: var(--secondary); font: 400 17px/1.5 "Fira Code", monospace; }
+  p { margin-bottom: 12px; }
+  a { display: grid; grid-template-columns: 2ch 11ch 1fr; gap: 1ch; min-height: 44px; align-items: center; color: var(--text); text-decoration: none; }
+  a::before { content: ">"; color: var(--accent); opacity: 0; translate: -8px 0; transition: opacity .1s, translate .2s; }
+  a b { color: var(--primary); font-weight: 600; white-space: pre; }
+  a:hover, a:focus-visible { background: rgb(111 240 176 / .1); outline: 0; }
+  a:hover::before, a:focus-visible::before { opacity: 1; translate: 0; }
+  a:focus-visible { outline: 1px solid var(--primary); }
+  @media (max-width: 420px) { body { font-size: 14px; } }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div>
+  <p>$ backup --help</p>
+  <a href="#"><b>install</b><span>one line, no sudo</span></a>
+  <a href="#"><b>schedule</b><span>nightly, hourly, never</span></a>
+  <a href="#"><b>restore</b><span>the part that matters</span></a>
+</div>
+<script>
+  // Letters shuffle, then settle one by one from the left.
+  const glyphs = "abcdefghijklmnopqrstuvwxyz_/-+*";
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  document.querySelectorAll("a").forEach((link) => {
+    const word = link.querySelector("b");
+    const text = word.textContent;
+    link.setAttribute("aria-label", link.textContent);
+    let timer;
+    const shuffle = () => {
+      if (still.matches) return;
+      let step = 0;
+      clearInterval(timer);
+      timer = setInterval(() => {
+        word.textContent = [...text].map((letter, i) => (i < step / 2 ? letter : glyphs[Math.floor(Math.random() * glyphs.length)])).join("");
+        if (step++ > text.length * 2) clearInterval(timer);
+      }, 28);
+    };
+    link.addEventListener("pointerenter", shuffle);
+    link.addEventListener("focus", shuffle);
+  });
+</script>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

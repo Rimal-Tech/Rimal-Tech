@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dial-Up Records</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap">
+<style>
+  :root {
+    --bg: #1d8a86;
+    --text: #000000;
+    --primary: #20208c;
+    --on-primary: #ffffff;
+    --secondary: #3c3c3c;
+    --accent: #ffe14d;
+    --face: #c9c6c0;
+    --raised: inset -1px -1px #000, inset 1px 1px #fff, inset -2px -2px #85827c, inset 2px 2px #e6e4e0;
+    --pressed: inset 1px 1px #000, inset -1px -1px #fff, inset 2px 2px #85827c;
+    --well: inset 1px 1px #85827c, inset -1px -1px #fff, inset 2px 2px #000;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { min-height: 100svh; padding: 22px 26px 76px; background: var(--bg); color: var(--text); font: 15px/1.4 Tahoma, "MS Sans Serif", Geneva, sans-serif; }
+  a { color: inherit; text-decoration: none; }
+  button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+  ul { padding: 0; list-style: none; }
+  :focus-visible { outline: 1px dotted currentColor; outline-offset: -4px; }
+  .window { max-width: 1120px; margin: auto; padding: 4px; background: var(--face); box-shadow: var(--raised); }
+  .title { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 4px 0 10px; background: linear-gradient(90deg, var(--primary), #4a86c8); color: var(--on-primary); font-weight: 700; }
+  .title i { width: 22px; height: 22px; background: var(--face); box-shadow: var(--raised); color: #000; font: 700 14px/20px Tahoma, sans-serif; text-align: center; }
+  .title i:first-of-type { margin-inline-start: auto; }
+  .menubar { display: flex; padding: 3px 2px; }
+  .menubar > li { position: relative; }
+  .menubar > li > button { height: 34px; padding: 0 14px; }
+  .menubar > li > button::first-letter { text-decoration: underline; }
+  .menubar [aria-expanded="true"], .drop a:hover, .drop a:focus-visible, .start-menu a:hover, .start-menu a:focus-visible { background: var(--primary); color: var(--on-primary); }
+  .drop { position: absolute; top: 100%; left: 0; z-index: 4; display: none; width: 236px; padding: 4px; background: var(--face); box-shadow: var(--raised), 3px 3px 0 rgb(0 0 0 / .35); }
+  [aria-expanded="true"] + .drop { display: block; }
+  .drop a { display: flex; justify-content: space-between; padding: 8px 14px 8px 26px; }
+  .drop li.line { margin-top: 5px; padding-top: 5px; border-top: 1px solid #85827c; box-shadow: inset 0 1px #fff; }
+  .tools { display: flex; align-items: center; gap: 4px; padding: 6px 4px; border-block: 1px solid #85827c; box-shadow: inset 0 1px #fff; }
+  .tools button { display: grid; justify-items: center; gap: 2px; min-width: 74px; padding: 6px 8px; }
+  .tools button:hover { box-shadow: var(--raised); }
+  .tools button:active, .tools button[aria-pressed="true"] { box-shadow: var(--pressed); background: #dedbd6; }
+  .tools svg { width: 30px; height: 30px; shape-rendering: crispEdges; }
+  .address { display: flex; flex: 1; align-items: center; gap: 10px; margin-inline-start: 14px; }
+  .address input { width: 100%; height: 34px; padding: 0 10px; border: 0; background: #fff; box-shadow: var(--well); font: inherit; }
+  .body { display: grid; grid-template-columns: 1fr auto; align-items: center; margin-top: 4px; padding: 26px 34px; background: #fff; box-shadow: var(--well); }
+  h1 { font: 700 46px/1.05 "Pixelify Sans", sans-serif; color: var(--primary); }
+  .body p { max-width: 470px; margin-top: 8px; color: var(--secondary); font-size: 17px; }
+  .body svg { width: 150px; shape-rendering: crispEdges; }
+  .taskbar { position: fixed; inset: auto 0 0; z-index: 6; display: flex; align-items: center; gap: 6px; height: 50px; padding: 5px 6px; background: var(--face); box-shadow: inset 0 1px #fff, inset 0 2px #e6e4e0; }
+  .taskbar > button, .task { display: flex; align-items: center; gap: 9px; height: 40px; padding: 0 14px; box-shadow: var(--raised); }
+  .taskbar > button { font: 700 21px/1 "Pixelify Sans", sans-serif; }
+  .taskbar > button[aria-expanded="true"], .task { box-shadow: var(--pressed); }
+  .taskbar svg { width: 24px; height: 24px; }
+  .task { width: 210px; background: #dedbd6; font-weight: 700; }
+  .clock { display: grid; height: 40px; margin-inline-start: auto; padding: 0 16px; place-items: center; box-shadow: var(--well); }
+  .task, .clock { white-space: nowrap; }
+  .start-menu { position: fixed; bottom: 48px; left: 6px; z-index: 7; display: grid; grid-template-columns: 38px 250px; padding: 4px; background: var(--face); box-shadow: var(--raised); }
+  .start-menu[hidden] { display: none; }
+  .start-menu > strong { display: grid; place-items: end center; padding: 12px 0; background: var(--primary); color: var(--accent); font: 700 24px/1 "Pixelify Sans", sans-serif; writing-mode: vertical-rl; rotate: 180deg; place-items: center start; }
+  .start-menu a { display: flex; align-items: center; min-height: 46px; padding: 0 16px; font-size: 16px; }
+  @media (max-width: 820px) {
+    body { padding: 10px 8px 66px; }
+    .menubar > li > button { height: 44px; padding: 0 10px; }
+    .menubar > li:nth-child(n + 3) .drop { left: auto; right: -60px; }
+    .address { display: none; }
+    .tools button { flex: 1; min-width: 0; padding-inline: 2px; }
+    .body { grid-template-columns: 1fr; padding: 20px; }
+    .body svg { display: none; }
+    h1 { font-size: 34px; }
+    .task { display: block; width: auto; min-width: 0; overflow: hidden; line-height: 40px; text-overflow: ellipsis; }
+  }
+</style>
+</head>
+<body>
+<div class="window">
+  <header>
+    <div class="title">Dial-Up Records <i aria-hidden="true">_</i><i aria-hidden="true">x</i></div>
+    <nav aria-label="Main">
+      <ul class="menubar">
+        <li><button type="button" aria-expanded="false">Shop</button><ul class="drop"><li><a href="#">New this week <span>41</span></a></li><li><a href="#">Used vinyl <span>2,380</span></a></li><li><a href="#">Cassettes</a></li><li class="line"><a href="#">Gift cards</a></li></ul></li>
+        <li><button type="button" aria-expanded="false">Genres</button><ul class="drop"><li><a href="#">Ambient</a></li><li><a href="#">City pop</a></li><li><a href="#">Drum and bass</a></li><li><a href="#">Italo disco</a></li></ul></li>
+        <li><button type="button" aria-expanded="false">Radio</button><ul class="drop"><li><a href="#">Listen live</a></li><li><a href="#">Past shows</a></li></ul></li>
+        <li><button type="button" aria-expanded="false">Help</button><ul class="drop"><li><a href="#">Shipping from $6</a></li><li><a href="#">How we grade records</a></li><li class="line"><a href="#">Call the shop</a></li></ul></li>
+      </ul>
+    </nav>
+    <div class="tools">
+      <button type="button" aria-pressed="true"><svg viewBox="0 0 15 15"><path d="M1 7h2V6h1V5h1V4h1V3h1V2h1v1h1v1h1v1h1v1h1v1h2v1h-2v6H3V8H1Z" fill="#b33"/><path d="M6 9h3v5H6Z" fill="#ffe14d"/></svg>Home</button>
+      <button type="button" aria-pressed="false"><svg viewBox="0 0 15 15"><path d="M4 1h7v1h2v2h1v7h-1v2h-2v1H4v-1H2v-2H1V4h1V2h2Z"/><path d="M6 5h3v1h1v3H9v1H6V9H5V6h1Z" fill="#ffe14d"/><path d="M7 7h1v1H7Z"/></svg>Crate</button>
+      <button type="button" aria-pressed="false"><svg viewBox="0 0 15 15"><path d="M1 3h13v10H1Z" fill="#20208c"/><path d="M2 4h11v5H2Z" fill="#7fd6d2"/><path d="M3 10h3v2H3ZM9 10h3v2H9Z" fill="#ffe14d"/></svg>Radio</button>
+      <button type="button" aria-pressed="false"><svg viewBox="0 0 15 15"><path d="M1 3h2l1 6h8l1-5H4v1h8l-1 3H5Z"/><path d="M4 11h2v2H4ZM10 11h2v2h-2Z" fill="#b33"/></svg>Cart (3)</button>
+      <label class="address">Find <input value="yellow vinyl, 1983"></label>
+    </div>
+  </header>
+  <main class="body">
+    <div><h1>Records worth the phone bill</h1><p>Every sleeve is scanned, every side is played, and every scratch is written down before it goes online.</p></div>
+    <svg viewBox="0 0 30 30" aria-hidden="true"><path d="M9 1h12v2h4v3h3v4h1v10h-1v4h-3v3h-4v2H9v-2H5v-3H2v-4H1V10h1V6h3V3h4Z"/><path d="M12 9h6v3h3v6h-3v3h-6v-3H9v-6h3Z" fill="#ffe14d"/><path d="M14 14h2v2h-2Z"/><path d="M7 7h3v2H8v2H6V8h1ZM21 21h3v2h-2v1h-2v-2h1Z" fill="#fff"/></svg>
+  </main>
+</div>
+<div class="start-menu" id="start" hidden><strong>Dial-Up</strong><ul><li><a href="#">Your orders</a></li><li><a href="#">Wish list</a></li><li><a href="#">Sell us your records</a></li><li><a href="#">Find the shop</a></li><li><a href="#">Sign in</a></li></ul></div>
+<div class="taskbar">
+  <button type="button" aria-expanded="false" aria-controls="start"><svg viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="M3 0h6v1h2v2h1v6h-1v2H9v1H3v-1H1V9H0V3h1V1h2Z"/><path d="M4 4h4v4H4Z" fill="#ffe14d"/></svg>Start</button>
+  <span class="task">Dial-Up Records</span>
+  <time class="clock"></time>
+</div>
+<script>
+  const menus = [...document.querySelectorAll(".menubar > li > button")];
+  const start = document.querySelector("[aria-controls=start]");
+  const startMenu = document.querySelector("#start");
+  const clock = document.querySelector(".clock");
+
+  const openMenu = () => menus.find((menu) => menu.ariaExpanded === "true");
+  const show = (chosen) => menus.forEach((menu) => (menu.ariaExpanded = menu === chosen));
+  function toggleStart(open) {
+    startMenu.hidden = !open;
+    start.ariaExpanded = open;
+  }
+
+  menus.forEach((menu, i) => {
+    menu.addEventListener("click", () => show(menu === openMenu() ? null : menu));
+    // Once one menu is open, the others follow the pointer and the arrow keys.
+    menu.addEventListener("pointerenter", () => openMenu() && show(menu));
+    menu.parentElement.addEventListener("keydown", (event) => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+      if (!step) return;
+      const next = menus.at((i + step) % menus.length);
+      if (openMenu()) show(next);
+      next.focus();
+    });
+  });
+  start.addEventListener("click", () => toggleStart(startMenu.hidden));
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest(".menubar button")) show(null);
+    if (!event.target.closest("[aria-controls=start]")) toggleStart(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    const last = openMenu() ?? (startMenu.hidden ? null : start);
+    show(null);
+    toggleStart(false);
+    last?.focus();
+  });
+  const tick = () => (clock.textContent = new Date().toLocaleTimeString("en", { hour: "numeric", minute: "2-digit" }));
+  tick();
+  setInterval(tick, 10000);
+</script>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

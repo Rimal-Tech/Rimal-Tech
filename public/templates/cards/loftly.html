@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loftly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+  :root { --bg: #eef0f4; --text: #14202b; --primary: #0f5c75; --on-primary: #ffffff; --secondary: #566470; --accent: #ffb48a; --card: #ffffff; }
+  * { box-sizing: border-box; margin: 0; }
+  button, input, select, textarea { border: 0; background: none; color: inherit; font: inherit; }
+  button, label { cursor: pointer; }
+  a { color: inherit; }
+  body { display: grid; min-height: 100svh; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 20px; background: var(--bg); color: var(--text); font: 400 16px/1.5 "Instrument Sans", sans-serif; }
+  article { width: min(360px, 100%); padding: clamp(18px, 6vw, 26px); border-radius: 22px; background: var(--card); box-shadow: 0 30px 50px -36px rgb(20 32 43 / .5); }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  h2 { font-size: 21px; font-weight: 600; }
+  .period { position: relative; display: flex; padding: 3px; border-radius: 12px; background: var(--bg); }
+  .period label { position: relative; }
+  .period input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .period span { display: grid; padding: 0 10px; height: 38px; place-items: center; border-radius: 9px; font-size: 15px; font-weight: 500; color: var(--secondary); transition: background .25s, color .25s, box-shadow .25s; }
+  .period :checked + span { background: var(--card); color: var(--text); box-shadow: 0 2px 6px rgb(20 32 43 / .15); }
+  .period :focus-visible + span { outline: 2px solid var(--primary); }
+  .price { display: flex; align-items: baseline; gap: 8px; margin: 22px 0 4px; font-size: 54px; white-space: nowrap; font-weight: 600; line-height: 1; letter-spacing: -.04em; }
+  .price small { color: var(--secondary); font-size: clamp(14px, 4.4vw, 16px); font-weight: 400; letter-spacing: 0; }
+  .digit { display: inline-block; height: 1em; overflow: hidden; vertical-align: top; }
+  .digit i { display: grid; font-style: normal; transition: transform .6s cubic-bezier(.2, .9, .2, 1); }
+  .save { min-height: 24px; color: var(--primary); font-weight: 500; }
+  ul { display: grid; gap: 11px; margin: 20px 0 24px; padding: 20px 0 0; border-top: 1px solid var(--bg); list-style: none; }
+  li { display: flex; gap: 11px; align-items: center; }
+  li svg { width: 20px; flex: none; fill: none; stroke: var(--primary); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .cta { display: grid; width: 100%; height: 50px; place-items: center; border-radius: 13px; background: var(--primary); color: var(--on-primary); font-weight: 600; text-decoration: none; transition: filter .2s; }
+  .cta:hover { filter: brightness(1.15); }
+  .cta:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<article>
+  <div class="top"><h2>Studio</h2><div class="period" role="radiogroup" aria-label="Billing"><label><input type="radio" name="period" value="38" checked><span>Monthly</span></label><label><input type="radio" name="period" value="29"><span>Yearly</span></label></div></div>
+  <p class="price"><span class="number" role="img"></span><small>a desk, monthly</small></p>
+  <p class="save" role="status"></p>
+  <ul>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Your own desk, day and night</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>12 hours of meeting rooms</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Coffee that isn’t from a pod</li>
+  </ul>
+  <a class="cta" href="#">Book a tour</a>
+</article>
+<script>
+  const number = document.querySelector(".number");
+  // Every digit is a strip from 0 to 9 that slides to its place.
+  number.innerHTML = "$" + '<span class="digit"><i>0<b>1</b></i></span>'.repeat(2);
+  const strips = [...number.querySelectorAll("i")];
+  strips.forEach((strip) => (strip.innerHTML = [...Array(10).keys()].map((n) => `<span>${n}</span>`).join("")));
+  function draw(price) {
+    [...price].forEach((digit, i) => (strips[i].style.transform = `translateY(${digit * -10}%)`));
+    number.setAttribute("aria-label", "$" + price);
+    document.querySelector(".save").textContent = price === "29" ? "You save $108 a year" : "Leave any month";
+  }
+  document.querySelector(".period").addEventListener("change", (event) => draw(event.target.value));
+  draw("38");
+</script>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

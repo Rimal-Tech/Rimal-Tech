@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دار الهامش</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Katibeh&family=Scheherazade+New:wght@400;700&display=swap">
+<style>
+  :root {
+    --bg: #e4ead9;
+    --text: #1c2a52;
+    --primary: #1c2a52;
+    --on-primary: #ffffff;
+    --secondary: #47537a;
+    --accent: #b02a1e;
+    --rule: #a9b59c;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { display: flex; flex-direction: column; min-height: 100svh; background: var(--bg); color: var(--text); font: 400 21px/1.6 "Scheherazade New", serif; }
+  a { color: inherit; text-decoration: none; }
+  button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+  ul { padding: 0; list-style: none; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  main { flex: 1; padding: 16px 56px; font-size: 25px; text-align: center; }
+  footer { display: grid; grid-template-columns: 1.7fr 1fr; margin: 0 40px; border: 1px solid var(--rule); border-bottom: 0; background: #f3f6ec; box-shadow: 0 -10px 40px -20px rgb(28 42 82 / .4); }
+  .page { padding: 20px 46px 14px; }
+  .page:first-child { background: linear-gradient(to left, transparent 90%, rgb(28 42 82 / .1)); }
+  .page:last-child { display: flex; flex-direction: column; align-items: center; justify-content: center; border-inline-start: 1px solid var(--rule); background: linear-gradient(to right, transparent 86%, rgb(28 42 82 / .1)); text-align: center; }
+  h2 { font: 400 46px/1.1 "Katibeh", serif; }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .letters { display: flex; }
+  .letters button { min-width: 38px; height: 44px; border-radius: 4px; font-size: 24px; line-height: 1; transition: color .2s, background .2s; }
+  .letters button:hover { color: var(--accent); }
+  .letters [aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .index { columns: 2; column-gap: 50px; margin-top: 8px; }
+  .index li { break-inside: avoid; transition: opacity .25s; }
+  .index a { display: flex; align-items: baseline; gap: 8px; padding: 3px 0; line-height: 1.7; }
+  .index i { flex: 1; border-bottom: 2px dotted var(--rule); translate: 0 -5px; }
+  .index a:hover, .index .match a { color: var(--accent); }
+  .index a:hover i { border-color: var(--accent); }
+  .index.sorted li:not(.match) { opacity: .5; }
+  .seal { width: 58px; margin-bottom: 6px; }
+  .colophon p { line-height: 1.55; }
+  .page small { margin-top: 10px; color: var(--secondary); font-size: 18px; }
+  .page small a { text-decoration: underline; text-underline-offset: 6px; }
+  @media (max-width: 960px) {
+    main { padding: 16px 20px; font-size: 22px; }
+    footer { grid-template-columns: 1fr; margin: 0 10px; }
+    .page { padding: 16px 20px 10px; }
+    .page:last-child { border: 0; border-top: 1px solid var(--rule); background: none; }
+    .head { display: block; }
+    h2 { font-size: 40px; }
+    .letters { flex-wrap: wrap; margin-inline: -8px; }
+    .index { column-gap: 24px; font-size: 19px; }
+    .index a { gap: 6px; padding: 5px 0; }
+    .seal { display: none; }
+    .page small a { display: inline-block; padding: 4px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main><p>كل كتاب يستحق هامشاً واسعاً يكتب فيه قارئه.</p></main>
+<footer>
+  <div class="page">
+    <div class="head"><h2>الفهرس</h2><div class="letters" role="group" aria-label="ابحث بالحرف الأول"></div></div>
+    <nav aria-label="فهرس الموقع"><ul class="index"></ul></nav>
+  </div>
+  <div class="page">
+    <svg class="seal" viewBox="0 0 60 60" fill="none" stroke="#b02a1e" stroke-width="2" aria-hidden="true"><path d="M30 3l8 8h11v11l8 8-8 8v11H38l-8 8-8-8H11V38l-8-8 8-8V11h11Z"/><path d="M30 12l5 13 13 5-13 5-5 13-5-13-13-5 13-5Z" fill="#b02a1e"/></svg>
+    <!-- Old books end this way: lines that narrow to a point. -->
+    <div class="colophon"><p>تم الموقع بحمد الله في دار الهامش للنشر</p><p>بمدينة جدة، حي البلد، بيت رقم ١٢</p><p>في شتاء سنة ٢٠٢٦</p><p>ونسخه فريق الدار</p><p>والسلام</p></div>
+    <small><a href="#">الخصوصية</a> و<a href="#">شروط البيع</a></small>
+  </div>
+</footer>
+<script>
+  // The page numbers can be anything you like, such as the number of titles.
+  const pages = [["أدب الرحلات", 12], ["اشترك في البريد", 20], ["المتجر", 24], ["بودكاست الهامش", 31], ["ترجمات", 38], ["تواصل معنا", 42], ["دواوين", 47], ["رسائل القراء", 55], ["روايات", 60], ["شحن وإرجاع", 71], ["كتب الأطفال", 78], ["من نحن", 84], ["معارض الكتاب", 88], ["مقالات", 93]];
+  const index = document.querySelector(".index");
+  const letters = document.querySelector(".letters");
+  const initial = (title) => title.replace(/^ال/, "").charAt(0).replace(/[أإآ]/, "ا");
+  index.innerHTML = pages.map(([title, page]) => `<li data-letter="${initial(title)}"><a href="#"><span>${title}</span><i></i><span>${page.toLocaleString("ar-EG")}</span></a></li>`).join("");
+  for (const letter of new Set([...index.children].map((item) => item.dataset.letter).sort((a, b) => a.localeCompare(b, "ar")))) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = letter;
+    button.setAttribute("aria-pressed", false);
+    button.addEventListener("click", () => {
+      const on = button.getAttribute("aria-pressed") !== "true";
+      [...letters.children].forEach((other) => other.setAttribute("aria-pressed", on && other === button));
+      index.classList.toggle("sorted", on);
+      [...index.children].forEach((item) => item.classList.toggle("match", on && item.dataset.letter === letter));
+    });
+    letters.append(button);
+  }
+</script>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

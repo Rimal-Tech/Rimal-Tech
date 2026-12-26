@@ -9,6 +9,7 @@ import {
   isArriving,
   registerCurtain,
 } from "@/lib/page-transition";
+import { scrollToSection } from "@/lib/scroll";
 
 const hiddenBelow = "inset(100% 0% 0% 0%)";
 const covering = "inset(0% 0% 0% 0%)";
@@ -34,6 +35,9 @@ export function PageCurtain() {
 
   useEffect(() => {
     if (!isArriving()) return;
+    // The sections have their final place only now that pinning is set up.
+    const section = location.hash.slice(1);
+    if (section) scrollToSection(section, { immediate: true });
     // Still arriving until the curtain is gone, in case the new page mounts
     // twice and this has to start over.
     const lift = animate(

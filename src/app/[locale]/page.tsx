@@ -10,8 +10,7 @@ import { SideNav } from "@/components/shell/side-nav";
 export default function HomePage() {
   return (
     <>
-      <SideNav />
-      <main id="main">
+      <main>
         <Hero />
         <Marquee />
         <About />
@@ -20,6 +19,7 @@ export default function HomePage() {
         <Upcoming />
         <Contribute />
       </main>
+      <SideNav />
     </>
   );
 }

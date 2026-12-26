@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600&display=swap">
+<style>
+  :root { --bg: #eef1ee; --text: #17261d; --primary: #17714a; --on-primary: #ffffff; --secondary: #55665b; --accent: #dff0e5; --card: #ffffff; }
+  * { box-sizing: border-box; margin: 0; }
+  button, input, select, textarea { border: 0; background: none; color: inherit; font: inherit; }
+  button, label { cursor: pointer; }
+  a { color: inherit; }
+  body { display: grid; min-height: 100svh; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 20px; background: var(--bg); color: var(--text); font: 400 15px/1.6 "Noto Kufi Arabic", sans-serif; }
+  nav { width: min(400px, 100%); border-radius: 20px; background: var(--card); overflow: hidden; }
+  a { position: relative; display: grid; grid-template-columns: 44px 1fr 22px; align-items: center; gap: 14px; padding: 11px 16px; text-decoration: none; transition: background .2s; }
+  a + a::before { content: ""; position: absolute; inset: 0 74px auto 16px; height: 1px; background: var(--bg); }
+  a:hover, a:focus-visible { background: var(--accent); outline: 0; }
+  a:focus-visible { box-shadow: inset 0 0 0 2px var(--primary); }
+  i { display: grid; height: 44px; place-items: center; border-radius: 13px; background: var(--accent); color: var(--primary); transition: background .25s, color .25s, border-radius .35s; }
+  a:hover i, a:focus-visible i { background: var(--primary); color: var(--on-primary); border-radius: 22px; }
+  svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  b { display: block; font-weight: 600; line-height: 1.5; }
+  small { color: var(--secondary); font-size: 13px; }
+  a > svg { color: var(--secondary); transition: translate .25s; }
+  a:hover > svg { translate: -5px 0; color: var(--primary); }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<nav aria-label="المساعدة">
+  <a href="#"><i><svg viewBox="0 0 24 24"><path d="M3 8h18v11H3ZM7 8V5h10v3M3 13h18"/></svg></i><span><b>تتبّع طلبك</b><small>طلب واحد في الطريق</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></a>
+  <a href="#"><i><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2L4 8M4 3v5h5"/></svg></i><span><b>الإرجاع والاستبدال</b><small>خلال ١٤ يوماً من الاستلام</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></a>
+  <a href="#"><i><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4Z"/></svg></i><span><b>تحدّث معنا</b><small>نرد عادة خلال دقيقتين</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></a>
+</nav>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

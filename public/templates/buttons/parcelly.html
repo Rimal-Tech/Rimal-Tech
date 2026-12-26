@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parcelly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&display=swap">
+<style>
+  :root { --bg: #f6f5f1; --text: #1d1a10; --primary: #ffd21f; --on-primary: #1d1a10; --secondary: #68624f; --accent: #1f6f4a; }
+  * { box-sizing: border-box; margin: 0; }
+  button, input, select, textarea { border: 0; background: none; color: inherit; font: inherit; }
+  button, label { cursor: pointer; }
+  a { color: inherit; }
+  body { display: grid; min-height: 100svh; place-content: center; justify-items: center; gap: 14px; padding: 24px; background: var(--bg); color: var(--text); font: 500 17px/1.4 "Figtree", sans-serif; }
+  .buy { position: relative; display: flex; width: 280px; height: 60px; border-radius: 30px; background: var(--primary); color: var(--on-primary); font-weight: 800; overflow: hidden; }
+  .buy > * { position: absolute; inset: 0; transition: transform .45s cubic-bezier(.3, 1.2, .4, 1), opacity .3s, visibility 0s .3s; }
+  .add { display: flex; align-items: center; justify-content: center; gap: 12px; }
+  .add:hover { background: rgb(0 0 0 / .06); }
+  .add svg { width: 28px; overflow: visible; }
+  .lid { transform-origin: 3px 9px; transition: transform .3s; }
+  .add:hover .lid { transform: rotate(-24deg); }
+  .steps { display: grid; grid-template-columns: 60px 1fr 60px; align-items: center; text-align: center; }
+  .steps button { height: 100%; font-size: 26px; }
+  .steps button:hover { background: rgb(0 0 0 / .08); }
+  .steps output { display: inline-block; }
+  .buy:not(.open) .steps { transform: translateY(100%); visibility: hidden; opacity: 0; }
+  .buy.open .add { transform: translateY(-100%); visibility: hidden; opacity: 0; }
+  .buy .add, .buy.open .steps { transition: transform .45s cubic-bezier(.3, 1.2, .4, 1), opacity .3s, visibility 0s; }
+  .bump { animation: bump .3s; }
+  @keyframes bump { 40% { transform: translateY(-7px) scale(1.15); } }
+  :focus-visible { outline: 3px solid var(--text); outline-offset: -6px; border-radius: 30px; }
+  p { color: var(--secondary); }
+  p b { color: var(--accent); }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="buy">
+  <button class="add" type="button"><svg viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h20v13H4Z"/><path d="M11 14h6"/><path class="lid" d="M2 4h24v6H2Z"/></svg>Add to cart, $24</button>
+  <div class="steps" role="group" aria-label="Quantity"><button type="button" aria-label="Remove one">−</button><span><output>1</output> in cart</span><button type="button" aria-label="Add one">+</button></div>
+</div>
+<p role="status"><b>In stock.</b> Arrives Thursday.</p>
+<script>
+  const buy = document.querySelector(".buy");
+  const add = buy.querySelector(".add");
+  const [less, more] = buy.querySelectorAll(".steps button");
+  const count = buy.querySelector("output");
+  const note = document.querySelector("p");
+  let amount = 0;
+  function set(next) {
+    const wasOpen = amount > 0;
+    amount = next;
+    buy.classList.toggle("open", amount > 0);
+    if (amount) count.textContent = amount;
+    count.classList.remove("bump");
+    void count.offsetWidth;
+    count.classList.add("bump");
+    note.innerHTML = amount ? `<b>$${amount * 24}</b> so far. ${amount > 1 ? "Free delivery." : "One more for free delivery."}` : "<b>In stock.</b> Arrives Thursday.";
+    if (wasOpen !== amount > 0) (amount ? more : add).focus({ preventScroll: true });
+  }
+  add.addEventListener("click", () => set(1));
+  more.addEventListener("click", () => set(Math.min(amount + 1, 9)));
+  less.addEventListener("click", () => set(amount - 1));
+</script>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

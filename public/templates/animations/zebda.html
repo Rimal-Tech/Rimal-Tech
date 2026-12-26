@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>زبدة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;600&display=swap">
+<style>
+  :root { --bg: #ffe9dc; --text: #5a2440; --primary: #ff7f8f; --on-primary: #3d1229; --secondary: #7a4560; --accent: #ffb74f; }
+  * { box-sizing: border-box; margin: 0; }
+  button, input, select, textarea { border: 0; background: none; color: inherit; font: inherit; }
+  button, label { cursor: pointer; }
+  a { color: inherit; }
+  body { position: relative; display: grid; min-height: 100svh; grid-template-columns: minmax(0, 1fr); place-items: center; background: var(--bg); color: var(--text); font: 400 18px/1.5 "Vazirmatn", sans-serif; overflow: hidden; isolation: isolate; }
+  .goo { position: absolute; z-index: -1; inset: 0; filter: url(#goo); }
+  .goo i { position: absolute; top: 50%; left: 50%; width: var(--s); aspect-ratio: 1; margin: calc(var(--s) / -2); border-radius: 50%; background: var(--c); will-change: transform; }
+  main { padding: 20px; text-align: center; }
+  h1 { color: var(--on-primary); font: 400 clamp(64px, 20vw, 108px)/1 "Lalezar", sans-serif; }
+  p { color: var(--on-primary); font-weight: 600; }
+  button { position: absolute; bottom: 20px; left: 20px; height: 44px; padding: 0 18px; border-radius: 22px; background: #fff; font-weight: 600; }
+  button:hover { background: #fff4ee; }
+  button:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="goo" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="16"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 26 -11"/></filter></svg>
+<div class="goo" aria-hidden="true"></div>
+<main><h1>زبدة</h1><p>كريم يدين يذوب بلمسة</p></main>
+<button type="button">أوقف الحركة</button>
+<script>
+  const goo = document.querySelector(".goo");
+  const button = document.querySelector("button");
+  const colours = ["#ff7f8f", "#ffb74f", "#ff9f7a", "#ff7f8f", "#ffc56b", "#ff8f9a", "#ffb74f"];
+  const blobs = colours.map((colour, i) => {
+    const el = document.createElement("i");
+    el.style.cssText = `--c:${colour};--s:${i ? 90 + ((i * 47) % 80) : 250}px`;
+    goo.append(el);
+    return { el, x: 0, y: 0 };
+  });
+  let pointer = null, time = 900, before = 0;
+  let on = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // The big drop stays in the middle, the small ones circle it, and one follows the pointer.
+  function place(ease) {
+    blobs.forEach((blob, i) => {
+      const angle = time / (1500 + i * 260) + i * 1.05, reach = 110 + (i % 3) * 34 + Math.sin(time / 1100 + i) * 26;
+      let x = i ? Math.cos(angle) * reach * 1.25 : Math.sin(time / 1300) * 8, y = i ? Math.sin(angle * 1.15) * reach * .85 : Math.cos(time / 1500) * 8;
+      if (i === 1 && pointer) [x, y] = [pointer[0] - innerWidth / 2, pointer[1] - innerHeight / 2];
+      blob.x += (x - blob.x) * ease;
+      blob.y += (y - blob.y) * ease;
+      blob.el.style.transform = `translate(${blob.x}px, ${blob.y}px)`;
+    });
+  }
+  function loop(now) {
+    if (!on) return;
+    time += Math.min(50, now - before);
+    before = now;
+    place(.09);
+    requestAnimationFrame(loop);
+  }
+  function set(next) {
+    on = next;
+    button.textContent = on ? "أوقف الحركة" : "شغّل الحركة";
+    before = performance.now();
+    if (on) requestAnimationFrame(loop);
+  }
+  addEventListener("pointermove", (event) => (pointer = [event.clientX, event.clientY]));
+  document.documentElement.addEventListener("pointerleave", () => (pointer = null));
+  button.addEventListener("click", () => set(!on));
+  place(1);
+  set(on);
+</script>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

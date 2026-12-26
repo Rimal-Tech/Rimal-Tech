@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ورّاق</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&display=swap">
+<style>
+  :root { --bg: #d9cfc4; --text: #2c211c; --primary: #9c1f2b; --on-primary: #ffe7dc; --secondary: #5f4c42; --accent: #9c1f2b; --paper: #fffdf8; }
+  * { box-sizing: border-box; margin: 0; }
+  button, input, select, textarea { border: 0; background: none; color: inherit; font: inherit; }
+  button, label { cursor: pointer; }
+  a { color: inherit; }
+  body { display: grid; min-height: 100svh; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 20px; background: var(--bg); color: var(--text); font: 400 20px/1.6 "Aref Ruqaa", serif; }
+  .letter { position: relative; width: min(380px, 100%); padding: 24px 28px 28px; background: var(--paper); box-shadow: 0 18px 34px -22px rgb(44 33 28 / .8); }
+  .letter p { max-width: 300px; }
+  .foot { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; color: var(--secondary); }
+  .seal { position: relative; width: 104px; height: 104px; color: var(--on-primary); font-size: 24px; font-weight: 700; transition: transform .25s; }
+  .seal svg { position: absolute; inset: 0; width: 100%; filter: drop-shadow(0 6px 5px rgb(44 33 28 / .4)); }
+  .seal span { position: relative; text-shadow: 0 -1px 0 rgb(0 0 0 / .4); }
+  .seal:hover { transform: rotate(-6deg) scale(1.04); }
+  .seal:focus-visible { outline: 2px solid var(--primary); outline-offset: 5px; border-radius: 50%; }
+  .seal.down { animation: stamp .55s cubic-bezier(.4, 0, .3, 1); }
+  @keyframes stamp { 35% { transform: translateY(-34px) scale(1.25) rotate(-12deg); } 62% { transform: scale(.9); } }
+  .seal[aria-pressed="false"] svg { opacity: .32; filter: none; }
+  .seal[aria-pressed="false"] span { color: var(--primary); text-shadow: none; }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="letter">
+  <p>نتشرف بنشر كتابك الأول، ونتعهد بأن نحفظ كل كلمة كما كتبتها.</p>
+  <div class="foot"><span role="status">بانتظار ختمك</span><button class="seal" type="button" aria-pressed="false"><svg viewBox="0 0 104 104" aria-hidden="true"><path d="M52 5c9-3 15 5 23 7s15 3 18 12-1 14 3 22-1 16-5 22-3 15-12 19-14 1-22 7-17 3-24-1-15-1-21-8-3-14-7-22-3-15 1-23 2-15 9-21 14-2 21-6 9-6 16-8Z" fill="#9c1f2b"/><circle cx="52" cy="52" r="33" fill="none" stroke="#6d0f1a" stroke-width="3"/><circle cx="52" cy="53" r="33" fill="none" stroke="#d1515a" stroke-width="1.2"/></svg><span>اختم</span></button></div>
+</div>
+<script>
+  const seal = document.querySelector(".seal");
+  const [status] = document.querySelectorAll("[role=status]");
+  seal.addEventListener("click", () => {
+    const sealed = seal.getAttribute("aria-pressed") === "false";
+    seal.classList.remove("down");
+    void seal.offsetWidth;
+    if (sealed) seal.classList.add("down");
+    // The wax fills in as the stamp lands.
+    setTimeout(() => {
+      seal.setAttribute("aria-pressed", sealed);
+      seal.lastElementChild.textContent = sealed ? "قُبِل" : "اختم";
+      status.textContent = sealed ? "خُتم العقد اليوم" : "بانتظار ختمك";
+    }, sealed ? 340 : 0);
+  });
+</script>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slime Courier</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
+<style>
+  :root {
+    --bg: #1b1744;
+    --text: #fff7e0;
+    --primary: #ffcc33;
+    --on-primary: #1b1744;
+    --secondary: #7ee06b;
+    --accent: #ff5d73;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--bg); color: var(--text); font: 24px/1.3 VT323, monospace; }
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible { outline: 4px solid var(--secondary); outline-offset: 6px; }
+  .hero { position: relative; display: flex; flex-direction: column; min-height: 100svh; overflow: hidden; isolation: isolate; background: linear-gradient(var(--bg) 0 34%, #2c2467 34% 52%, #4a2f86 52% 66%, #7d3f96 66% 76%, #c0567f 76%); }
+  canvas { image-rendering: pixelated; }
+  .hud { display: flex; align-items: center; justify-content: space-between; padding: 26px 40px; font: 15px/1.6 "Press Start 2P", monospace; }
+  .hud span { color: var(--primary); }
+  .hearts { display: flex; gap: 8px; }
+  .copy { position: relative; z-index: 2; margin: auto; padding: 0 20px 210px; text-align: center; }
+  h1 { font: 400 clamp(2.1rem, 6.6vw, 5.2rem)/1.22 "Press Start 2P", monospace; color: var(--secondary); text-shadow: 0 6px 0 #2f7d3a, 0 12px 0 #0f0c2c; }
+  h1 b { display: block; color: var(--primary); font-weight: 400; text-shadow: 0 6px 0 #b86a12, 0 12px 0 #0f0c2c; }
+  .copy p { max-width: 590px; margin: 34px auto 30px; font-size: 28px; }
+  .menu { display: inline-grid; gap: 6px; text-align: start; font: 18px/1.5 "Press Start 2P", monospace; }
+  .menu a { display: flex; align-items: center; min-height: 46px; padding-inline: 38px 16px; }
+  .menu a::before { content: ""; width: 16px; height: 20px; margin-inline: -28px 12px; background: var(--accent); clip-path: polygon(0 0, 50% 0, 50% 20%, 100% 20%, 100% 80%, 50% 80%, 50% 100%, 0 100%); opacity: 0; }
+  .menu:not(:hover) a:first-child::before, .menu a:hover::before { opacity: 1; animation: blink 1s steps(2, jump-none) infinite; }
+  .menu a:hover, .menu:not(:hover) a:first-child { color: var(--primary); }
+  .world { position: absolute; z-index: 1; inset: auto 0 0; height: 220px; }
+  .moon { position: absolute; z-index: -1; top: 108px; right: 13%; width: 112px; }
+  .star { position: absolute; z-index: -1; width: 4px; height: 4px; background: var(--text); animation: blink 3s steps(2, jump-none) infinite; }
+  #ground { position: absolute; bottom: 0; left: 0; animation: scroll 4s steps(60) infinite; }
+  .actor { position: absolute; bottom: 72px; }
+  #slime { left: 22%; animation: hop 1.1s steps(8) infinite; }
+  #coin { right: 25%; bottom: 150px; animation: hop 1.6s steps(6) infinite; }
+  #ghost { right: 13%; bottom: 96px; animation: hop 2.2s steps(8) infinite; }
+  .foot { position: absolute; z-index: 2; inset: auto 40px 16px; display: flex; justify-content: space-between; font-size: 22px; }
+  @keyframes hop { 50% { transform: translateY(-34px); } }
+  @keyframes blink { 50% { opacity: .15; } }
+  @keyframes scroll { to { transform: translateX(-240px); } }
+  @media (max-width: 760px) {
+    .hud { padding: 18px 16px; font-size: 10px; white-space: nowrap; }
+    .copy { padding-bottom: 230px; }
+    .copy p { font-size: 24px; }
+    .menu { font-size: 14px; }
+    #slime { left: 8%; } #ghost { right: 5%; } #coin { right: 40%; }
+    .moon { top: 46px; right: 0; scale: .55; }
+    .foot { inset-inline: 16px; font-size: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+</head>
+<body>
+<section class="hero">
+  <canvas class="moon" id="moon" aria-hidden="true"></canvas>
+  <i class="star" style="top:18%;left:8%"></i><i class="star" style="top:30%;left:19%;animation-delay:-1s"></i><i class="star" style="top:13%;left:33%;animation-delay:-2s"></i><i class="star" style="top:22%;left:69%;animation-delay:-.5s"></i><i class="star" style="top:40%;left:90%;animation-delay:-1.7s"></i><i class="star" style="top:44%;left:6%;animation-delay:-2.4s"></i>
+  <div class="hud"><div>Score <span>004820</span></div><div class="hearts" id="hearts" role="img" aria-label="Two of three lives"></div><div>World <span>1-3</span></div></div>
+  <div class="copy">
+    <h1>Slime <b>Courier</b></h1>
+    <p>You are the only slime with a job. Bounce 40 parcels through a haunted city before the sun melts you.</p>
+    <nav class="menu" aria-label="Game"><a href="#">Play the demo</a><a href="#">Buy for $12.99</a><a href="#">Watch the trailer</a></nav>
+  </div>
+  <div class="world" aria-hidden="true"><canvas id="ground"></canvas><canvas class="actor" id="slime"></canvas><canvas class="actor" id="coin"></canvas><canvas class="actor" id="ghost"></canvas></div>
+  <div class="foot"><span>© 2026 Two Bit Studio</span><span>Out now on PC and Mac</span></div>
+</section>
+<script>
+  // Each letter is one pixel. Change the drawings or the colours freely.
+  const colours = { k: "#0f0c2c", g: "#7ee06b", d: "#3fa34d", w: "#fff7e0", b: "#a8683a", n: "#7a4526", y: "#ffcc33", o: "#e08a1e", r: "#ff5d73", p: "#cdb9ff", m: "#ffe9b0", c: "#e8c87d", t: "#3a9d5d", u: "#2a6f4a" };
+  const sprites = {
+    slime: ["....bbbbbb....", "....bnbbnb....", "....bbyybb....", "....bnyynb....", "...kkkkkkkk...", "..kggggggggk..", ".kggwggggggdk.", ".kgwggggggggdk", "kgggkkggkkgggk", "kgggkwggkwgggk", "kggggggggggddk", "kgggrkkkkrgddk", ".kddddddddddk.", "..kkkkkkkkkk.."],
+    ghost: ["...kkkkkk...", "..kppppppk..", ".kpppppppwk.", ".kpkkppkkpk.", "kppkwppkwppk", "kppppppppppk", "kpprppppprpk", "kpppkkkkpppk", "kppppppppppk", "kpppkppkpppk", ".kk..kk..kk."],
+    coin: ["..kkkk..", ".kyyyyk.", "kymyyyok", "kymyoyok", "kymyoyok", "kyyyyyok", ".kyoook.", "..kkkk.."],
+    moon: ["....mmmmmm....", "..mmmmmmmmmm..", ".mmcmmmmmmmmm.", ".mcccmmmmmcmm.", "mmmcmmmmmmmmmm", "mmmmmmmmccmmmm", "mmmmmmmmccmmmm", "mmcmmmmmmmmmmm", "mmmmmmmmmmmcmm", ".mmmmccmmmmmm.", ".mmmmccmmmmmm.", "..mmmmmmmmmm..", "....mmmmmm...."],
+    heart: [".kk.kk.", "krrkrrk", "krwrrrk", "krrrrrk", ".krrrk.", "..krk..", "...k..."],
+    tile: ["tttttttttttt", "gtggtgtggtgt", "tutttuttttut", "uuuuuuuuuuuu", "nnnbnnnnnbnn", "nnnnnnbnnnnn", "nbnnnnnnnnbn", "nnnnbnnnbnnn"],
+  };
+  function draw(canvas, rows, size, repeat = 1) {
+    const width = rows[0].length;
+    canvas.width = width * repeat;
+    canvas.height = rows.length;
+    canvas.style.width = width * repeat * size + "px";
+    const context = canvas.getContext("2d");
+    for (let x = 0; x < canvas.width; x++)
+      rows.forEach((row, y) => {
+        const colour = colours[row[x % width]];
+        if (!colour) return;
+        context.fillStyle = colour;
+        context.fillRect(x, y, 1, 1);
+      });
+  }
+  draw(document.querySelector("#slime"), sprites.slime, 9);
+  draw(document.querySelector("#ghost"), sprites.ghost, 7);
+  draw(document.querySelector("#coin"), sprites.coin, 6);
+  draw(document.querySelector("#moon"), sprites.moon, 8);
+  draw(document.querySelector("#ground"), sprites.tile, 10, Math.ceil(screen.width / 120) + 4);
+  for (let i = 0; i < 3; i++) {
+    const heart = document.createElement("canvas");
+    draw(heart, sprites.heart, 4);
+    if (i === 2) heart.style.opacity = 0.3;
+    document.querySelector("#hearts").append(heart);
+  }
+</script>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

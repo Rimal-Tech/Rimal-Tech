@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نَفَس</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mada:wght@500;700&display=swap">
+<style>
+  :root { --bg: #dde6ea; --text: #2b3f49; --primary: #0f6e7c; --on-primary: #ffffff; --secondary: #4c626d; --accent: #0f6e7c; --lit: #ffffff; --dim: #b3c1c9; }
+  * { box-sizing: border-box; margin: 0; }
+  button, input, select, textarea { border: 0; background: none; color: inherit; font: inherit; }
+  button, label { cursor: pointer; }
+  a { color: inherit; }
+  body { display: grid; min-height: 100svh; place-content: center; justify-items: center; gap: 24px; padding: 24px; background: var(--bg); color: var(--text); font: 500 19px/1.4 "Mada", sans-serif; }
+  button { border-radius: 24px; background: var(--bg); box-shadow: -7px -7px 16px var(--lit), 7px 7px 16px var(--dim), inset 0 0 0 transparent, inset 0 0 0 transparent; transition: box-shadow .3s, color .3s; }
+  button:active, [aria-pressed="true"] { box-shadow: 0 0 0 transparent, 0 0 0 transparent, inset -5px -5px 12px var(--lit), inset 5px 5px 12px var(--dim); color: var(--accent); }
+  button:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
+  .main { display: grid; width: 108px; height: 108px; place-items: center; border-radius: 50%; }
+  .main svg { width: 42px; }
+  svg { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+  .main[aria-pressed="true"] svg { filter: drop-shadow(0 0 7px rgb(15 110 124 / .55)); }
+  .row { display: flex; gap: clamp(10px, 4vw, 18px); }
+  .row button { min-width: clamp(72px, 24vw, 84px); height: 56px; padding: 0 12px; font-weight: 700; }
+  p { color: var(--secondary); }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<button class="main" type="button" aria-label="تشغيل المنقّي" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M12 3v9M6.3 6.8a8 8 0 1 0 11.4 0"/></svg></button>
+<div class="row" role="group" aria-label="السرعة"><button type="button" aria-pressed="false">هادئ</button><button type="button" aria-pressed="true">عادي</button><button type="button" aria-pressed="false">سريع</button></div>
+<p role="status">هواء الغرفة نقي، ٩٦٪</p>
+<script>
+  const main = document.querySelector(".main");
+  const speeds = [...document.querySelectorAll(".row button")];
+  const note = document.querySelector("p");
+  const texts = ["ينقّي بلا صوت", "هواء الغرفة نقي، ٩٦٪", "ينقّي الغرفة في ٨ دقائق"];
+  let speed = 1, on = true;
+  function draw() {
+    main.setAttribute("aria-pressed", on);
+    speeds.forEach((button, i) => button.setAttribute("aria-pressed", on && i === speed));
+    note.textContent = on ? texts[speed] : "المنقّي متوقف";
+  }
+  main.addEventListener("click", () => { on = !on; draw(); });
+  speeds.forEach((button, i) => button.addEventListener("click", () => { speed = i; on = true; draw(); }));
+</script>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>
