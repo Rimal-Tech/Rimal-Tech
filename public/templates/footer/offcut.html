@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offcut</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&display=swap">
+<style>
+  :root {
+    --bg: #ffffff;
+    --text: #140a05;
+    --primary: #140a05;
+    --on-primary: #ffffff;
+    --secondary: #140a05;
+    --accent: #ff5c22;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { display: flex; flex-direction: column; min-height: 100svh; background: var(--bg); color: var(--text); font: 500 18px/1.45 "Anybody", sans-serif; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  ul { padding: 0; list-style: none; }
+  :focus-visible { outline: 3px solid var(--text); outline-offset: 4px; }
+  main { flex: 1; padding: 22px 28px; font-size: 21px; }
+  footer { background: var(--accent); }
+  .top { display: grid; grid-template-columns: 1.7fr 1fr 1fr 1fr; gap: 28px; padding: 28px 28px 10px; }
+  .hello { display: inline-block; font-size: clamp(34px, 3.9vw, 54px); font-weight: 800; line-height: 1; letter-spacing: -.02em; box-shadow: 0 5px 0 var(--text); transition: box-shadow .25s; }
+  .hello:hover { box-shadow: inset 0 -1.05em 0 var(--text); color: var(--accent); }
+  .top li a { display: inline-block; padding: 5px 0; }
+  .top li a:hover { font-weight: 900; }
+  address { font-style: normal; }
+  .word { display: flex; align-items: flex-end; width: 100%; height: 23.5vw; padding: 0 1.2vw; overflow: hidden; user-select: none; cursor: ew-resize; }
+  .word svg { flex: var(--grow, 1) 1 0; min-width: 0; height: 100%; margin-inline: .4vw; transition: flex-grow .35s cubic-bezier(.2, .8, .2, 1); }
+  .legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 26px; padding: 14px 28px; background: var(--primary); color: var(--on-primary); font-size: 16px; }
+  .legal a { padding: 2px 0; }
+  .legal a:hover { color: #ff8b60; }
+  @media (max-width: 860px) {
+    main { padding: 18px 20px; font-size: 19px; }
+    .top { grid-template-columns: 1fr 1fr; gap: 20px 24px; padding: 24px 20px 18px; }
+    .top > div:first-child { grid-column: 1 / -1; }
+    .top li a { padding: 10px 0; }
+    .top address { grid-column: 1 / -1; }
+    .word { height: 190px; }
+    .legal { padding: 10px 20px; gap: 0 26px; align-items: center; }
+    .legal a { padding: 9px 0; }
+    .hello { padding-block: 5px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main><p>Tables, shelves and stools from wood that was headed for the fire.</p></main>
+<footer>
+  <div class="top">
+    <div><a class="hello" href="#">hello@offcut.build</a></div>
+    <address>Unit 9, Canal Yard<br>Glasgow G4 0LP<br>Weekdays, 8 to 5</address>
+    <nav aria-label="Shop"><ul><li><a href="#">Tables</a></li><li><a href="#">Shelves</a></li><li><a href="#">Stools from £85</a></li></ul></nav>
+    <nav aria-label="Studio"><ul><li><a href="#">Visit the workshop</a></li><li><a href="#">Give us your scraps</a></li><li><a href="#">Instagram</a></li></ul></nav>
+  </div>
+  <!-- Every letter is a shape that can be stretched, so the word always fills the width. -->
+  <div class="word" role="img" aria-label="Offcut">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0h100v100H0ZM30 24v52h40V24Z" fill-rule="evenodd"/></svg>
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0h100v24H32v17h54v23H32v36H0Z"/></svg>
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0h100v24H32v17h54v23H32v36H0Z"/></svg>
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0h100v24H31v52h69v24H0Z"/></svg>
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0h31v76h38V0h31v100H0Z"/></svg>
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0h100v24H66v76H34V24H0Z"/></svg>
+  </div>
+  <div class="legal"><span>Offcut Furniture, 2026</span><a href="#">Delivery and returns</a><a href="#">How we price</a><a href="#">Privacy</a></div>
+</footer>
+<script>
+  const word = document.querySelector(".word");
+  const letters = [...word.children];
+  // The letter under the pointer takes room from the others.
+  word.addEventListener("pointermove", (event) => {
+    const box = word.getBoundingClientRect();
+    const at = ((event.clientX - box.left) / box.width) * letters.length - 0.5;
+    letters.forEach((letter, i) => letter.style.setProperty("--grow", 0.45 + 3.2 * Math.exp(-((i - at) ** 2) / 0.7)));
+  });
+  for (const type of ["pointerleave", "pointercancel"])
+    word.addEventListener(type, () => letters.forEach((letter) => letter.style.removeProperty("--grow")));
+</script>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

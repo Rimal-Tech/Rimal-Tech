@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>انطلق</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Changa:wght@500;800&display=swap">
+<style>
+  :root { --bg: #2a0815; --text: #ffe9df; --primary: #ff5a1f; --on-primary: #2a0815; --secondary: #e0a99a; --accent: #ffc83d; }
+  * { box-sizing: border-box; margin: 0; }
+  button, input, select, textarea { border: 0; background: none; color: inherit; font: inherit; }
+  button, label { cursor: pointer; }
+  a { color: inherit; }
+  body { display: grid; min-height: 100svh; place-content: center; justify-items: center; gap: 14px; padding: 20px; background: var(--bg) repeating-linear-gradient(115deg, transparent 0 34px, rgb(255 90 31 / .07) 34px 68px); color: var(--text); font: 500 19px/1.4 "Changa", sans-serif; text-align: center; }
+  button { --p: 0; position: relative; display: grid; width: 190px; height: 190px; place-content: center; border-radius: 50%; background: var(--primary); color: var(--on-primary); font-size: 34px; font-weight: 800; line-height: 1.35; touch-action: none; user-select: none; -webkit-touch-callout: none; transition: transform .2s, background .3s; }
+  button::before { content: ""; position: absolute; inset: -14px; border-radius: 50%; background: conic-gradient(var(--accent) calc(var(--p) * 1turn), rgb(255 233 223 / .16) 0); mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 7px)); }
+  button.held { transform: scale(.93); }
+  button.go { background: var(--accent); }
+  button small { font-size: 16px; font-weight: 500; }
+  button:focus-visible { outline: 3px solid var(--text); outline-offset: 22px; }
+  p { min-height: 27px; margin-top: 16px; color: var(--secondary); }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<button type="button"><span>انطلق</span><small>اضغط مطوّلاً</small></button>
+<p role="status">سباق الكورنيش، ٥ كم</p>
+<script>
+  // Holding for a second and a bit confirms, so no one starts by accident.
+  const wait = 1200;
+  const button = document.querySelector("button");
+  const [word, hint] = button.children;
+  const note = document.querySelector("p");
+  let held = false, progress = 0, last = 0, clock;
+  function frame(now) {
+    progress = Math.min(1, Math.max(0, progress + ((held ? 1 : -2.5) * (now - last)) / wait));
+    last = now;
+    button.style.setProperty("--p", progress);
+    if (progress === 1) return start();
+    if (held || progress) requestAnimationFrame(frame);
+  }
+  function press() {
+    if (clock) return stop();
+    if (held) return;
+    held = true;
+    button.classList.add("held");
+    last = performance.now();
+    requestAnimationFrame(frame);
+  }
+  function release() {
+    if (held && progress < 1 && !clock) note.textContent = "ارفعت بدري، كمّل الضغط";
+    held = false;
+    button.classList.remove("held");
+  }
+  function start() {
+    release();
+    const began = Date.now();
+    button.classList.add("go");
+    hint.textContent = "اضغط للإيقاف";
+    note.textContent = "يلا، الكل وراك";
+    const tick = () => (word.textContent = new Date(Date.now() - began).toLocaleTimeString("ar-EG", { minute: "2-digit", second: "2-digit" }));
+    tick();
+    clock = setInterval(tick, 250);
+  }
+  function stop() {
+    clearInterval(clock);
+    clock = null;
+    progress = 0;
+    button.style.setProperty("--p", 0);
+    button.classList.remove("go");
+    note.textContent = `وقتك ${word.textContent}، حلو`;
+    word.textContent = "انطلق";
+    hint.textContent = "اضغط مطوّلاً";
+  }
+  button.addEventListener("pointerdown", press);
+  ["pointerup", "pointerleave", "pointercancel", "blur"].forEach((type) => button.addEventListener(type, release));
+  button.addEventListener("contextmenu", (event) => event.preventDefault());
+  button.addEventListener("keydown", (event) => [" ", "Enter"].includes(event.key) && !event.repeat && press());
+  button.addEventListener("keyup", release);
+</script>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

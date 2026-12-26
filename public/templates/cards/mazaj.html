@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مزاج</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700&display=swap">
+<style>
+  :root { --bg: #f3eefc; --text: #35294f; --primary: #35294f; --on-primary: #ffffff; --secondary: #665880; --accent: #ffd77a; --card: #ffd77a; }
+  * { box-sizing: border-box; margin: 0; }
+  button, input, select, textarea { border: 0; background: none; color: inherit; font: inherit; }
+  button, label { cursor: pointer; }
+  a { color: inherit; }
+  body { display: grid; min-height: 100svh; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 20px; background: var(--bg); color: var(--text); font: 500 18px/1.5 "Baloo Bhaijaan 2", sans-serif; }
+  article { width: min(330px, 100%); padding: 24px 24px 22px; border-radius: 40px; background: var(--card); text-align: center; transition: background .5s; }
+  h2 { font-size: 23px; font-weight: 700; }
+  .face { display: block; width: 190px; margin: 12px auto 2px; overflow: visible; }
+  .face * { transition: d .45s cubic-bezier(.3, 1.3, .5, 1), transform .45s; }
+  .eye { transform-box: fill-box; transform-origin: center; }
+  output { display: block; font-size: 32px; font-weight: 700; line-height: 1.3; }
+  input { width: 100%; height: 44px; appearance: none; background: linear-gradient(rgb(53 41 79 / .2), rgb(53 41 79 / .2)) center / 100% 12px no-repeat; border-radius: 6px; cursor: grab; }
+  input::-webkit-slider-thumb { width: 38px; height: 38px; appearance: none; border: 5px solid #fff; border-radius: 50%; background: var(--primary); }
+  input::-moz-range-thumb { width: 28px; height: 28px; border: 5px solid #fff; border-radius: 50%; background: var(--primary); }
+  :focus-visible { outline: 3px solid var(--primary); outline-offset: 4px; border-radius: 20px; }
+  .save { width: 100%; height: 52px; margin-top: 12px; border-radius: 26px; background: var(--primary); color: var(--on-primary); font-weight: 700; }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<article>
+  <h2>كيف كان يومك؟</h2>
+  <svg class="face" viewBox="0 0 190 150" aria-hidden="true" fill="none" stroke="#35294f" stroke-width="9" stroke-linecap="round"><circle class="eye" cx="55" cy="52" r="9" fill="#35294f" stroke="none"/><circle class="eye" cx="135" cy="52" r="9" fill="#35294f" stroke="none"/><path class="mouth"/><path class="brow"/></svg>
+  <output></output>
+  <input type="range" min="0" max="4" value="3" step="1" aria-label="المزاج">
+  <button class="save" type="button">سجّل اليوم</button>
+</article>
+<script>
+  const moods = [
+    ["صعب", "#b9c3f5", "M55 118Q95 84 135 118", "M36 32Q50 22 66 30M154 32Q140 22 124 30", 0.7],
+    ["متعب", "#c5dff0", "M60 112Q95 98 130 112", "M38 30Q52 26 68 32M152 30Q138 26 122 32", 0.5],
+    ["عادي", "#d3ead0", "M62 106Q95 106 128 106", "M40 28Q54 26 68 28M150 28Q136 26 122 28", 1],
+    ["حلو", "#ffd77a", "M55 98Q95 132 135 98", "M38 28Q54 18 68 26M152 28Q136 18 122 26", 1],
+    ["رائع", "#ffb3a0", "M45 92Q95 156 145 92", "M36 24Q54 8 70 22M154 24Q136 8 120 22", 1.25],
+  ];
+  const range = document.querySelector("input");
+  const save = document.querySelector("button");
+  function draw() {
+    const [name, colour, mouth, brow, eye] = moods[range.value];
+    document.querySelector("article").style.setProperty("--card", colour);
+    document.querySelector("output").textContent = name;
+    range.setAttribute("aria-valuetext", name);
+    for (const [part, d] of [[".mouth", mouth], [".brow", brow]]) {
+      const path = document.querySelector(part);
+      path.setAttribute("d", d);
+      path.style.d = `path("${d}")`;
+    }
+    document.querySelectorAll(".eye").forEach((dot) => (dot.style.transform = `scale(1, ${eye})`));
+    save.textContent = "سجّل اليوم";
+  }
+  range.addEventListener("input", draw);
+  save.addEventListener("click", () => (save.textContent = "سُجّل، نراك غداً"));
+  draw();
+</script>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

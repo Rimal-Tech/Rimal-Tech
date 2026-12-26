@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حبر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+  :root { --bg: #311a2c; --text: #f7ecdf; --primary: #e0a93f; --on-primary: #311a2c; --secondary: #d3b7c4; --accent: #e0a93f; }
+  * { box-sizing: border-box; margin: 0; }
+  button, input, select, textarea { border: 0; background: none; color: inherit; font: inherit; }
+  button, label { cursor: pointer; }
+  a { color: inherit; }
+  body { display: grid; min-height: 100svh; place-content: center; padding: 26px; background: var(--bg); color: var(--text); font: 400 27px/2.1 "Amiri", serif; text-align: center; }
+  p { max-width: 460px; }
+  a { position: relative; display: inline-block; padding: 0 8px; line-height: 1.7; text-decoration: none; isolation: isolate; transition: color .4s; }
+  a svg { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; overflow: visible; fill: var(--primary); clip-path: inset(82% 0 -12% 0); transition: clip-path .5s cubic-bezier(.3, .8, .2, 1); }
+  a:hover, a:focus-visible { color: var(--on-primary); }
+  a:hover svg, a:focus-visible svg { clip-path: inset(-12% 0 -12% 0); }
+  a:focus-visible { outline: 1px solid var(--primary); outline-offset: 6px; }
+  footer { margin-top: 8px; color: var(--secondary); font-size: 20px; }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div>
+  <p>على قدر أهل العزم تأتي <a href="#"><svg viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true"><path d="M1 12C20 4 60 9 99 5c-2 12 1 24-1 38-30 6-70 1-96 5C4 36-1 24 1 12Z"/></svg>العزائم</a></p>
+  <footer>من <a href="#"><svg viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true"><path d="M1 8c30 3 60-5 98 1-2 14 0 26 1 36-34-3-66 5-99 1C3 32-1 20 1 8Z"/></svg>ديوان المتنبي</a>، ١٢ قصيدة مشروحة</footer>
+</div>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

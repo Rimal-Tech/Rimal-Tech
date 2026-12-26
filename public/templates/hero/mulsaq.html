@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ملصق</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Rubik:wght@500;700&display=swap">
+<style>
+  :root {
+    --bg: #ffde3b;
+    --text: #0d0d0d;
+    --primary: #ff5fa2;
+    --on-primary: #0d0d0d;
+    --secondary: #ffffff;
+    --accent: #3f8cff;
+    --line: 4px solid var(--text);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--bg); color: var(--text); font: 500 17px/1.6 Rubik, sans-serif; }
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible { outline: 4px solid var(--accent); outline-offset: 4px; }
+  .hero { display: flex; flex-direction: column; min-height: 100svh; overflow: hidden; }
+  header { display: flex; align-items: stretch; border-bottom: var(--line); background: var(--secondary); }
+  header a { display: flex; align-items: center; min-height: 66px; padding: 0 26px; font-weight: 700; }
+  .brand { background: var(--text); color: var(--bg); font: 34px/1 Lalezar, sans-serif; }
+  nav { display: flex; flex: 1; }
+  nav a { border-inline-end: var(--line); }
+  nav a:hover { background: var(--bg); }
+  .cart { border-inline-start: var(--line); background: var(--accent); }
+  .main { position: relative; display: grid; flex: 1; grid-template-columns: 1fr 1.2fr; align-items: center; padding: 36px 48px; }
+  h1 { font: 400 clamp(4.4rem, 11.2vw, 9.4rem)/.98 Lalezar, sans-serif; }
+  h1 span { display: inline-block; padding: 0 .16em; border: var(--line); background: var(--primary); box-shadow: 10px 10px 0 var(--text); rotate: 2deg; }
+  .copy p { max-width: 430px; margin: 28px 0; font-size: 20px; }
+  .button { display: inline-flex; align-items: center; min-height: 62px; padding: 0 30px; border: var(--line); background: var(--accent); box-shadow: 7px 7px 0 var(--text); font-size: 20px; font-weight: 700; transition: translate .12s, box-shadow .12s; }
+  .button:hover { translate: 4px 4px; box-shadow: 3px 3px 0 var(--text); }
+  .stickers { position: relative; width: 480px; height: 480px; margin: auto; scale: 1.2; }
+  .sticker { position: absolute; transition: rotate .25s cubic-bezier(.3, 2.4, .5, 1); }
+  .sticker:hover { rotate: 0deg !important; }
+  .sticker svg { display: block; width: 100%; overflow: visible; stroke: var(--text); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; filter: drop-shadow(0 0 0 #fff) drop-shadow(7px 7px 0 var(--text)); }
+  .price { position: absolute; padding: 2px 12px; border: 3px solid var(--text); background: var(--secondary); font-weight: 700; white-space: nowrap; }
+  .tape { display: flex; border-block: var(--line); background: var(--text); color: var(--bg); font: 30px/64px Lalezar, sans-serif; white-space: nowrap; }
+  .tape div { display: flex; flex: none; animation: run 22s linear infinite; }
+  .tape span { padding: 0 26px; }
+  .tape span:nth-child(even) { color: var(--primary); }
+  @keyframes run { to { transform: translateX(100%); } }
+  @media (max-width: 860px) {
+    nav { display: none; }
+    header { justify-content: space-between; }
+    .main { grid-template-columns: 1fr; gap: 24px; padding: 32px 20px; }
+    .stickers { width: 100%; max-width: 420px; height: 470px; scale: none; }
+    .sticker { zoom: .82; }
+    .button { width: 100%; justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<section class="hero">
+  <header>
+    <a class="brand" href="#">ملصق!</a>
+    <nav aria-label="الرئيسية"><a href="#">كل الملصقات</a><a href="#">اطبع تصميمك</a><a href="#">للجملة</a></nav>
+    <a class="cart" href="#">السلة: ٣</a>
+  </header>
+  <div class="main">
+    <div class="copy">
+      <h1>لابتوبك <span>ممل</span></h1>
+      <p>ملصقات فينيل يرسمها فنانون من جدة والقاهرة وعمّان. تتحمل الماء والشمس ومزاجك.</p>
+      <a class="button" href="#">غطّه بـ ٥ ملصقات، ٤٥ ر.س</a>
+    </div>
+    <div class="stickers">
+      <div class="sticker" style="inset:0 auto auto 48%;width:230px;rotate:9deg">
+        <svg viewBox="0 0 200 200" role="img" aria-label="ملصق شمس بنظارة"><path d="m100 6 19 28 32-13 4 34 34 5-13 31 24 21-28 19 11 32-34 3-6 34-31-14-22 26-19-28-32 12-4-34-34-5 14-31L0 105l28-19-12-32 34-3 6-34 31 13Z" fill="#ff8a1f"/><circle cx="101" cy="102" r="54" fill="#ffde3b"/><path d="M54 90h94v10q-2 22-22 22t-22-20h-6q-2 20-22 20T54 100Z" fill="#0d0d0d"/><path d="M78 134q24 18 46 0" fill="none"/></svg>
+        <span class="price" style="bottom:-8px;left:20px">١٢ ر.س</span>
+      </div>
+      <div class="sticker" style="inset:118px auto auto 0;width:220px;rotate:-10deg">
+        <svg viewBox="0 0 200 210" role="img" aria-label="ملصق قطة غاضبة"><path d="M24 66 34 10l44 30h44l44-30 10 56q16 28 8 66-10 60-84 60T16 132q-8-38 8-66Z" fill="#fff"/><path d="m52 78 34 14M148 78l-34 14"/><circle cx="72" cy="106" r="9" fill="#0d0d0d"/><circle cx="128" cy="106" r="9" fill="#0d0d0d"/><path d="m92 124 8 9 8-9Z" fill="#ff5fa2"/><path d="M78 152q22-16 44 0" fill="none"/><path d="M8 118l34 4M8 144l34-8M192 118l-34 4M192 144l-34-8" fill="none"/></svg>
+        <span class="price" style="top:14px;right:-22px">الأكثر مبيعاً</span>
+      </div>
+      <div class="sticker" style="inset:250px auto auto 45%;width:250px;rotate:-4deg">
+        <svg viewBox="0 0 240 170" role="img" aria-label="ملصق كوب شاي"><path d="M30 40h140l-12 84q-4 26-34 26H76q-30 0-34-26Z" fill="#3f8cff"/><path d="M166 62h24q26 0 22 28t-34 28h-18" fill="none"/><path d="M34 40h132l-4 26q-32 14-62 0t-61 0Z" fill="#c0392b"/><path d="M76 24q-12-10 0-20M104 24q-12-10 0-20M132 24q-12-10 0-20" fill="none"/><path d="M14 160h176" /></svg>
+        <span class="price" style="bottom:-20px;right:30px">شاي ثم نتفاهم</span>
+      </div>
+    </div>
+  </div>
+  <div class="tape" aria-hidden="true">
+    <div><span>شحن مجاني فوق ٩٩</span><span>ما يترك صمغ</span><span>تصاميم جديدة كل خميس</span><span>فينيل ضد الماء</span><span>شحن مجاني فوق ٩٩</span><span>ما يترك صمغ</span></div>
+    <div><span>شحن مجاني فوق ٩٩</span><span>ما يترك صمغ</span><span>تصاميم جديدة كل خميس</span><span>فينيل ضد الماء</span><span>شحن مجاني فوق ٩٩</span><span>ما يترك صمغ</span></div>
+  </div>
+</section>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

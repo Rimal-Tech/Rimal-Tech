@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verso</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<style>
+  :root { --bg: #dfe5df; --text: #1b2622; --primary: #1b2622; --on-primary: #ffffff; --secondary: #4d5a54; --accent: #d8462b; --card: #fbfcfa; }
+  * { box-sizing: border-box; margin: 0; }
+  button, input, select, textarea { border: 0; background: none; color: inherit; font: inherit; }
+  button, label { cursor: pointer; }
+  a { color: inherit; }
+  body { display: grid; min-height: 100svh; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 20px; background: var(--bg); color: var(--text); font: 400 17px/1.6 "Source Serif 4", serif; }
+  article { width: min(400px, 100%); background: var(--card); }
+  .plate { height: 210px; overflow: hidden; }
+  .plate svg { display: block; width: 100%; height: 100%; transition: transform 1.2s cubic-bezier(.2, .8, .2, 1); }
+  article:hover .plate svg { transform: scale(1.06); }
+  .text { padding: 20px clamp(18px, 6vw, 24px) 22px; }
+  h2 { font: 700 30px/1.12 "Playfair Display", serif; letter-spacing: -.01em; }
+  .by { margin-top: 8px; color: var(--secondary); }
+  .more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s cubic-bezier(.2, .8, .2, 1); }
+  .more > div { overflow: hidden; visibility: hidden; transition: visibility 0s .6s; }
+  .open .more { grid-template-rows: 1fr; }
+  .open .more > div { visibility: visible; transition: none; }
+  .more p { padding-top: 12px; }
+  .more p::first-letter { float: left; padding: 7px 9px 0 0; color: var(--accent); font: 700 58px/.8 "Playfair Display", serif; }
+  .foot { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+  .foot > * { white-space: nowrap; }
+  button { height: 44px; padding: 0; font: italic 500 19px/1 "Playfair Display", serif; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 7px; }
+  button:hover { color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .foot span { color: var(--secondary); font-size: 16px; }
+  .open .plate { height: 120px; }
+  .plate { transition: height .6s cubic-bezier(.2, .8, .2, 1); }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<article>
+  <div class="plate"><svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#d8462b" d="M0 0h400v210H0z"/><circle cx="292" cy="72" r="44" fill="#fbfcfa"/><g fill="#1b2622"><path d="M0 170c60-26 110-10 170-24s130-40 230-10v74H0Z"/><path d="M118 40h26v112h-26zM108 32h46v10h-46zM122 18h18v14h-18z"/><path d="M126 60h10v14h-10zm0 28h10v14h-10z" fill="#ffd9a8"/></g><path d="m140 26 260-40v70Z" fill="#fbfcfa" opacity=".35"/></svg></div>
+  <div class="text">
+    <h2>The last keeper of Skarv Light</h2>
+    <p class="by">Words by Ingrid Moe, prints by Tomas Reyl</p>
+    <div class="more" id="rest"><div><p>Every evening at four, whether or not a ship is due, Arne climbs one hundred and eight steps with a flask and a cloth. The lamp has been automatic since 1987. He polishes it anyway.</p></div></div>
+    <div class="foot"><button type="button" aria-expanded="false" aria-controls="rest">Read the opening</button><span>14 min</span></div>
+  </div>
+</article>
+<script>
+  const card = document.querySelector("article");
+  const button = document.querySelector("button");
+  button.addEventListener("click", () => {
+    const open = card.classList.toggle("open");
+    button.setAttribute("aria-expanded", open);
+    button.textContent = open ? "Close it again" : "Read the opening";
+  });
+</script>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

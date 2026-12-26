@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مهرجان موج</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marhey:wght@500;700&family=Rakkas&display=swap">
+<style>
+  :root {
+    --bg: #f8e4bb;
+    --text: #47200f;
+    --primary: #c43f1d;
+    --on-primary: #fff5dd;
+    --secondary: #1d7770;
+    --accent: #eea62b;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--bg); color: var(--text); font: 500 18px/1.7 Marhey, sans-serif; }
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible { outline: 3px solid var(--secondary); outline-offset: 4px; }
+  .hero { position: relative; min-height: 100svh; overflow: hidden; isolation: isolate; }
+  .rays { position: absolute; z-index: -3; inset: auto auto 120px 50%; width: 2200px; height: 2200px; margin: 0 0 -1100px -1100px; border-radius: 50%; background: repeating-conic-gradient(rgb(238 166 43 / .3) 0 7.5deg, transparent 0 15deg); animation: turn 90s linear infinite; }
+  .sun { position: absolute; z-index: -2; inset: auto auto 120px 50%; width: 860px; aspect-ratio: 2; margin-left: -430px; border-radius: 430px 430px 0 0; background: radial-gradient(circle at 50% 100%, var(--accent) 0 226px, var(--bg) 0 240px, #e4702a 0 294px, var(--bg) 0 308px, var(--primary) 0 362px, var(--bg) 0 376px, var(--secondary) 0 430px); }
+  .waves { position: absolute; z-index: -1; inset: auto 0 0; width: 100%; height: 170px; }
+  .waves path { animation: sail 9s linear infinite; }
+  .waves path:nth-child(2) { animation-duration: 7s; animation-direction: reverse; }
+  .waves path:nth-child(3) { animation-duration: 5s; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 24px 48px; font-weight: 700; }
+  nav { display: flex; gap: 28px; }
+  nav a { padding: 8px 0; }
+  nav a:hover { color: var(--primary); }
+  .title { padding: 0 20px; text-align: center; }
+  h1 { color: var(--primary); font: 400 clamp(8rem, 21.5vw, 17.5rem)/.86 Rakkas, serif; text-shadow: 0 5px 0 var(--bg), 0 11px 0 var(--text); }
+  .title p { display: inline-block; margin-top: 56px; padding: 7px 28px; border-radius: 30px; background: var(--text); color: var(--bg); font-size: 22px; font-weight: 700; }
+  .side { position: absolute; bottom: 196px; width: 250px; }
+  .side h2 { margin-bottom: 4px; color: var(--secondary); font: 400 30px/1.4 Rakkas, serif; }
+  .line { right: 48px; }
+  .line li { font-size: 20px; font-weight: 700; line-height: 1.75; }
+  ul { padding: 0; list-style: none; }
+  .ticket { left: 48px; }
+  .stub { display: block; padding: 20px 22px; border-radius: 16px; background: var(--primary); color: var(--on-primary); mask: radial-gradient(circle 13px at 0 50%, transparent 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 13px at 100% 50%, transparent 98%, #000) 100% 0 / 51% 100% no-repeat; text-align: center; transition: rotate .3s; }
+  .stub:hover { rotate: -3deg; }
+  .stub b { display: block; font: 400 46px/1.15 Rakkas, serif; }
+  .stub span { display: block; margin-top: 6px; padding-top: 8px; border-top: 3px dotted var(--on-primary); font-weight: 700; }
+  .radio { position: absolute; z-index: -1; inset: auto auto 116px 50%; width: 330px; margin-left: -165px; }
+  .cone { transform-box: fill-box; transform-origin: center; animation: beat .72s ease-in-out infinite alternate; }
+  @keyframes turn { to { transform: rotate(1turn); } }
+  @keyframes sail { to { transform: translateX(-160px); } }
+  @keyframes beat { to { transform: scale(1.07); } }
+  @media (max-width: 960px) {
+    .title p { margin-top: 34px; text-wrap: balance; }
+    .hero { padding-bottom: 440px; }
+    header { padding: 18px 20px; }
+    nav { display: none; }
+    .title p { font-size: 17px; padding-inline: 20px; }
+    .side { position: static; width: auto; margin: 26px 20px 0; text-align: center; }
+    .line ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 18px; }
+    .sun { width: 520px; margin-left: -260px; background-size: 100%; background: radial-gradient(circle at 50% 100%, var(--accent) 0 140px, var(--bg) 0 150px, #e4702a 0 180px, var(--bg) 0 190px, var(--primary) 0 220px, var(--bg) 0 228px, var(--secondary) 0 260px); }
+    .radio { width: 250px; margin-left: -125px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="rays"></div><div class="sun"></div>
+  <header><a href="#">موج ٢٠٢٦</a><nav aria-label="الرئيسية"><a href="#">البرنامج</a><a href="#">الوصول</a><a href="#">أسئلة</a></nav><a href="#">صور العام الماضي</a></header>
+  <div class="title"><h1>موج</h1><p>ثلاث ليالٍ من الفانك والطرب على كورنيش جدة</p></div>
+  <div class="side line"><h2>على المسرح</h2><ul><li>فرقة النورس</li><li>سلمى ولوحة المفاتيح</li><li>عود كهربائي</li><li>دي جي أبو شريط</li></ul></div>
+  <svg class="radio" viewBox="0 0 330 210" aria-hidden="true"><path d="M80 48V22q0-12 12-12h146q12 0 12 12v26" fill="none" stroke="#47200f" stroke-width="11"/><rect x="8" y="44" width="314" height="160" rx="22" fill="#47200f"/><rect x="20" y="56" width="290" height="136" rx="13" fill="#fff5dd"/><g class="cone"><circle cx="82" cy="130" r="47" fill="#47200f"/><circle cx="82" cy="130" r="34" fill="#c43f1d"/><circle cx="82" cy="130" r="13" fill="#eea62b"/></g><g class="cone"><circle cx="248" cy="130" r="47" fill="#47200f"/><circle cx="248" cy="130" r="34" fill="#c43f1d"/><circle cx="248" cy="130" r="13" fill="#eea62b"/></g><rect x="136" y="70" width="58" height="26" rx="4" fill="#1d7770"/><rect x="136" y="106" width="58" height="44" rx="5" fill="#eea62b"/><circle cx="152" cy="128" r="7" fill="#fff5dd"/><circle cx="178" cy="128" r="7" fill="#fff5dd"/><path d="M138 164h10m6 0h10m6 0h10m6 0h8" stroke="#47200f" stroke-width="10"/></svg>
+  <div class="side ticket"><h2>من ٩ إلى ١١ أبريل</h2><a class="stub" href="#"><b>١٨٠ ر.س</b>لليلة، والأطفال مجاناً<span>احجز تذكرتك</span></a></div>
+  <svg class="waves" viewBox="0 0 1280 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path d="M-160 60q40-36 80 0t80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0v120H-160Z" fill="#1d7770"/>
+    <path d="M-160 98q40-36 80 0t80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0v90H-160Z" fill="#f8e4bb"/>
+    <path d="M-160 128q40-36 80 0t80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0v60H-160Z" fill="#c43f1d"/>
+  </svg>
+</section>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

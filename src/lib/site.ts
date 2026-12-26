@@ -13,14 +13,15 @@ export const pageSections = [
 
 // `components` is the second half of the pinned "offerings" section.
 export const navLinks = [
-  { key: "home", target: "top", section: "top" },
-  { key: "gallery", target: "gallery", section: "gallery" },
-  { key: "components", target: "components", section: "offerings" },
-  { key: "upcoming", target: "upcoming", section: "upcoming" },
-  { key: "about", target: "about", section: "about" },
+  { key: "home", href: "/#top", section: "top" },
+  { key: "gallery", href: "/#gallery", section: "gallery" },
+  { key: "palettes", href: "/gallery/palettes", section: "palettes" },
+  { key: "components", href: "/#components", section: "offerings" },
+  { key: "upcoming", href: "/#upcoming", section: "upcoming" },
+  { key: "about", href: "/#about", section: "about" },
 ] as const;
 
-export const gallerySections = [
+export const designSections = [
   "hero",
   "navbar",
   "buttons",
@@ -30,20 +31,21 @@ export const gallerySections = [
   "forms",
   "footer",
 ] as const;
+export type DesignSection = (typeof designSections)[number];
 
+export const gallerySections = [...designSections, "palettes"] as const;
 export type GallerySection = (typeof gallerySections)[number];
 
-// Temporary: the section pages do not exist yet, so links lead to the section
-// card on the home page. Point this at `/gallery/${section}` once they do.
-export function gallerySectionTarget(section: GallerySection) {
-  return `gallery-${section}`;
+export function galleryHref(section: GallerySection) {
+  return `/gallery/${section}`;
 }
 
 // Every component a visitor can operate on the home page. The statistic counts
 // this list, so keep it in step with components/previews.
 export const liveComponents = [
-  "layout switcher",
-  "sliding tabs",
+  "design switcher",
+  "navbar switcher",
+  "footer switcher",
   "shine button",
   "fill button",
   "status button",
@@ -58,6 +60,7 @@ export const liveComponents = [
   "corner slider",
   "direction toggle",
   "copy button",
+  "palette picker",
 ] as const;
 
 export const technologies = [

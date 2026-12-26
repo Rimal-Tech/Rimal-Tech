@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شلّتي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&display=swap">
+<style>
+  :root { --bg: #bfe3ff; --text: #23305c; --primary: #ff7d4d; --on-primary: #23305c; --secondary: #45538a; --accent: #ffd64f; --card: #f3faff; }
+  * { box-sizing: border-box; margin: 0; }
+  button, input, select, textarea { border: 0; background: none; color: inherit; font: inherit; }
+  button, label { cursor: pointer; }
+  a { color: inherit; }
+  body { display: grid; min-height: 100svh; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 16px; background: var(--bg); color: var(--text); font: 600 18px/1.4 "Baloo Bhaijaan 2", sans-serif; }
+  form { width: min(390px, 100%); padding: 20px clamp(16px, 6vw, 24px) 24px; border-radius: 46px; background: var(--card); box-shadow: inset 0 -12px 20px -8px rgb(70 120 200 / .28), inset 0 10px 14px -4px #fff, 0 26px 40px -24px rgb(35 48 92 / .55); }
+  h1 { font-size: 26px; font-weight: 800; text-align: center; }
+  .me { display: block; width: 176px; margin: 4px auto 6px; }
+  .me * { transition: fill .3s; }
+  .me.pop { animation: pop .45s cubic-bezier(.3, 1.8, .5, 1); }
+  @keyframes pop { from { transform: scale(.88, 1.1); } }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 54px; padding: 0; border: 0; }
+  .dots { display: flex; gap: clamp(7px, 3vw, 12px); }
+  .dots label { position: relative; }
+  .dots input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  .dots i { display: grid; width: clamp(42px, 12vw, 46px); height: clamp(42px, 12vw, 46px); place-items: center; border-radius: 50%; background: var(--c, #dcecfb); box-shadow: inset 0 -5px 7px -2px rgb(0 0 0 / .18), inset 0 4px 5px -1px rgb(255 255 255 / .8); font-style: normal; font-size: 15px; transition: transform .3s cubic-bezier(.3, 2, .5, 1); }
+  .dots .word i { width: auto; min-width: 54px; padding: 0 9px; border-radius: 23px; }
+  .dots :checked + i { transform: scale(1.08); outline: 4px solid var(--text); }
+  .dots :focus-visible + i { outline: 4px dashed var(--primary); outline-offset: 3px; }
+  .name { width: 100%; height: 54px; margin-top: 8px; padding: 0 22px; border-radius: 27px; background: #dcecfb; box-shadow: inset 0 5px 9px -2px rgb(70 120 200 / .4); text-align: center; }
+  .name::placeholder { color: var(--secondary); opacity: 1; }
+  .name:focus { outline: 4px solid var(--text); }
+  .send { width: 100%; height: 60px; margin-top: 12px; border-radius: 30px; background: var(--primary); color: var(--on-primary); font-size: 22px; font-weight: 800; box-shadow: inset 0 -9px 12px -4px rgb(120 30 0 / .35), inset 0 8px 10px -3px rgb(255 255 255 / .65); transition: transform .3s cubic-bezier(.3, 2, .5, 1); }
+  .send:hover { transform: scale(1.03); }
+  .send:active { transform: scale(.96); }
+  .send:focus-visible { outline: 4px solid var(--text); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<form novalidate>
+  <h1>ارسم نفسك</h1>
+  <svg class="me" viewBox="0 0 176 160" aria-hidden="true"></svg>
+  <div class="row" role="radiogroup" aria-label="البشرة"><span>البشرة</span><div class="dots"><label style="--c:#ffd9b8"><input type="radio" name="skin" value="#ffd9b8" aria-label="فاتحة"><i></i></label><label style="--c:#dba071"><input type="radio" name="skin" value="#dba071" aria-label="حنطية" checked><i></i></label><label style="--c:#8a5533"><input type="radio" name="skin" value="#8a5533" aria-label="سمراء"><i></i></label></div></div>
+  <div class="row" role="radiogroup" aria-label="القميص"><span>القميص</span><div class="dots"><label style="--c:#ff7d4d"><input type="radio" name="shirt" value="#ff7d4d" aria-label="برتقالي"><i></i></label><label style="--c:#57c785"><input type="radio" name="shirt" value="#57c785" aria-label="أخضر" checked><i></i></label><label style="--c:#8f7bff"><input type="radio" name="shirt" value="#8f7bff" aria-label="بنفسجي"><i></i></label></div></div>
+  <div class="row" role="radiogroup" aria-label="القبعة"><span>القبعة</span><div class="dots"><label class="word"><input type="radio" name="hat" value="cap" checked><i>كاب</i></label><label class="word"><input type="radio" name="hat" value="crown"><i>تاج</i></label><label class="word"><input type="radio" name="hat" value="none"><i>بدون</i></label></div></div>
+  <input class="name" aria-label="اسمك في الشلّة" placeholder="اسمك في الشلّة" maxlength="14" autocomplete="off">
+  <button class="send">أنا جاهز</button>
+</form>
+<script>
+  const form = document.querySelector("form");
+  const me = document.querySelector(".me");
+  const hats = {
+    cap: '<path d="M46 62c0-30 20-44 42-44s42 14 42 44Z" fill="#ffd64f"/><path d="M40 56h64q10 0 10 7t-10 7H28q-6 0-6-6t18-8Z" fill="#ff7d4d"/><circle cx="88" cy="18" r="6" fill="#ff7d4d"/>',
+    crown: '<path d="M50 58V22l20 16 18-24 18 24 20-16v36Z" fill="#ffd64f" stroke="#e0a92a" stroke-width="4" stroke-linejoin="round"/><circle cx="88" cy="46" r="5" fill="#ff7d4d"/>',
+    none: "",
+  };
+  function draw() {
+    const { skin, shirt, hat } = Object.fromEntries(new FormData(form));
+    me.innerHTML = `<path d="M24 160c0-34 26-46 64-46s64 12 64 46Z" fill="${shirt}"/><path d="M76 104h24v18a12 12 0 0 1-24 0Z" fill="${skin}"/><path d="M44 66c0-26 20-40 44-40s44 14 44 40v14a44 40 0 0 1-88 0Z" fill="${skin}"/><path d="M42 68c-4-36 24-46 46-46s50 10 46 46c-8-10-24-16-46-16s-38 6-46 16Z" fill="#3a2418"/><circle cx="72" cy="82" r="6" fill="#23305c"/><circle cx="104" cy="82" r="6" fill="#23305c"/><circle cx="60" cy="96" r="7" fill="#ff7d6b" opacity=".45"/><circle cx="116" cy="96" r="7" fill="#ff7d6b" opacity=".45"/><path d="M76 97q12 12 24 0" fill="none" stroke="#23305c" stroke-width="5" stroke-linecap="round"/>${hats[hat]}`;
+    me.classList.remove("pop");
+    void me.getBoundingClientRect();
+    me.classList.add("pop");
+  }
+  form.addEventListener("change", (event) => event.target.type === "radio" && draw());
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const name = form.querySelector(".name");
+    if (!name.value.trim()) { name.placeholder = "نحتاج اسمك أولاً"; return name.focus(); }
+    form.querySelector(".send").textContent = `أهلاً يا ${name.value.trim()}`;
+  });
+  draw();
+</script>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

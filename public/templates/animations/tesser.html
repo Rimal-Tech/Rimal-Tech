@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tesser</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;500&display=swap">
+<style>
+  :root { --bg: #07131a; --text: #e2f4f5; --primary: #46e0d0; --on-primary: #07131a; --secondary: #8db0b5; --accent: #ff7a59; }
+  * { box-sizing: border-box; margin: 0; }
+  button, input, select, textarea { border: 0; background: none; color: inherit; font: inherit; }
+  button, label { cursor: pointer; }
+  a { color: inherit; }
+  body { position: relative; display: flex; min-height: 100svh; flex-direction: column; justify-content: space-between; padding: 22px 24px; background: radial-gradient(60% 60% at 50% 50%, #12303a, transparent), var(--bg); color: var(--text); font: 400 14px/1.6 "Martian Mono", monospace; overflow: hidden; isolation: isolate; }
+  canvas { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+  canvas:active { cursor: grabbing; }
+  body > * { pointer-events: none; }
+  canvas, button { pointer-events: auto; }
+  div { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; }
+  h1 { font-size: 15px; font-weight: 500; }
+  p { color: var(--secondary); }
+  button { height: 44px; padding: 0 16px; border: 1px solid #2f5762; border-radius: 6px; color: var(--primary); }
+  button:hover { background: var(--primary); color: var(--on-primary); }
+  button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<canvas aria-hidden="true"></canvas>
+<h1>Tesser edge network</h1>
+<div><p><span></span> requests<br>right now</p><button type="button">Pause</button></div>
+<script>
+  const canvas = document.querySelector("canvas");
+  const pen = canvas.getContext("2d");
+  const button = document.querySelector("button");
+  const total = 900, golden = Math.PI * (3 - Math.sqrt(5));
+  // Points spread evenly over a ball, some of them cities.
+  const points = Array.from({ length: total }, (_, i) => {
+    const y = 1 - (i / (total - 1)) * 2, r = Math.sqrt(1 - y * y);
+    return [Math.cos(i * golden) * r, y, Math.sin(i * golden) * r, i % 61 === 0];
+  });
+  let width, height, turn = .6, lean = .35, speed = .0035, drag = null, frame = 0;
+  let on = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function size() {
+    const scale = Math.min(2, devicePixelRatio);
+    [width, height] = [innerWidth, innerHeight];
+    canvas.width = width * scale;
+    canvas.height = height * scale;
+    pen.scale(scale, scale);
+  }
+  function draw() {
+    pen.clearRect(0, 0, width, height);
+    const radius = Math.min(width, height) * .37;
+    const [ct, st, cl, sl] = [Math.cos(turn), Math.sin(turn), Math.cos(lean), Math.sin(lean)];
+    for (const [x, y, z, city] of points) {
+      const x1 = x * ct + z * st, z1 = z * ct - x * st, y1 = y * cl - z1 * sl, z2 = z1 * cl + y * sl;
+      const depth = (z2 + 1) / 2, near = 1 / (1.55 - z2 * .5);
+      const px = width / 2 + x1 * radius * near * 1.35, py = height / 2 + y1 * radius * near * 1.35;
+      pen.globalAlpha = .12 + depth * .88;
+      pen.fillStyle = city ? "#ff7a59" : "#46e0d0";
+      pen.beginPath();
+      pen.arc(px, py, city ? 1.6 + depth * 2.6 : .5 + depth * 1.4, 0, 7);
+      pen.fill();
+      if (city && depth > .55) {
+        const pulse = (frame / 60 + 5 + x * 5) % 1;
+        pen.globalAlpha = (1 - pulse) * depth;
+        pen.strokeStyle = "#ff7a59";
+        pen.beginPath();
+        pen.arc(px, py, 4 + pulse * 16, 0, 7);
+        pen.stroke();
+      }
+    }
+    pen.globalAlpha = 1;
+    if (frame % 40 === 0) document.querySelector("p span").textContent = (48200 + Math.round(Math.sin(frame / 90) * 900) + (frame % 370)).toLocaleString("en");
+  }
+  function loop() {
+    if (!on && !drag && Math.abs(speed) < .0004) return (running = false);
+    if (!drag) { turn += speed; speed += ((on ? .0035 : 0) - speed) * .03; }
+    if (on) frame++;
+    draw();
+    requestAnimationFrame(loop);
+  }
+  let running = false;
+  const start = () => { if (!running) { running = true; requestAnimationFrame(loop); } };
+  canvas.addEventListener("pointerdown", (event) => { drag = [event.clientX, event.clientY]; canvas.setPointerCapture(event.pointerId); start(); });
+  canvas.addEventListener("pointermove", (event) => {
+    if (!drag) return;
+    speed = (event.clientX - drag[0]) * .006;
+    turn += speed;
+    lean = Math.min(1.2, Math.max(-1.2, lean - (event.clientY - drag[1]) * .006));
+    drag = [event.clientX, event.clientY];
+  });
+  for (const end of ["pointerup", "pointercancel"]) canvas.addEventListener(end, () => (drag = null));
+  button.addEventListener("click", () => { on = !on; button.textContent = on ? "Pause" : "Play"; start(); });
+  addEventListener("resize", () => { size(); draw(); });
+  size();
+  draw();
+  button.textContent = on ? "Pause" : "Play";
+  if (on) start();
+</script>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

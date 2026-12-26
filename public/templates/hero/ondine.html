@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ondine</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Jost:wght@300;400&display=swap">
+<style>
+  :root {
+    --bg: #260810;
+    --text: #f6e6dd;
+    --primary: #f6e6dd;
+    --on-primary: #260810;
+    --secondary: #cfa79b;
+    --accent: #e2a48c;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--bg); color: var(--text); font: 300 17px/1.8 Jost, sans-serif; }
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible { outline: 1px solid var(--accent); outline-offset: 6px; }
+  .hero { position: relative; display: grid; grid-template-columns: 1fr 1fr; min-height: 100svh; overflow: hidden; }
+  .scene { position: relative; min-height: 420px; background: radial-gradient(90% 60% at 50% 78%, #8e2f3b, #4d101c 60%, #330a14); overflow: hidden; }
+  .scene > svg { position: absolute; inset: auto 0 0; width: 100%; height: 88%; }
+  .silk { transform-origin: 50% 100%; animation: breathe 14s ease-in-out infinite alternate; }
+  .gleam { animation: gleam 7s 1s ease-in-out infinite; }
+  .copy { display: flex; flex-direction: column; padding: 38px 64px 48px; }
+  nav { display: flex; justify-content: flex-end; gap: 36px; font-size: 16px; }
+  nav a { padding: 8px 0; background: linear-gradient(var(--accent), var(--accent)) 0 85% / 0 1px no-repeat; transition: background-size .5s; }
+  nav a:hover { background-size: 100% 1px; }
+  .brand { position: absolute; z-index: 1; inset: 36px auto auto 48px; font: 400 32px/1 "Bodoni Moda", serif; letter-spacing: .02em; }
+  .words { margin: auto 0; }
+  h1 { font: 400 clamp(3.4rem, 6.9vw, 5.9rem)/1.02 "Bodoni Moda", serif; letter-spacing: -.03em; }
+  .words p { max-width: 390px; margin: 34px 0 40px; color: var(--secondary); font-size: 19px; }
+  .buy { display: inline-flex; align-items: center; min-height: 58px; padding: 0 38px; background: var(--primary); color: var(--on-primary); font-weight: 400; transition: background .4s; }
+  .buy:hover { background: var(--accent); }
+  .second { margin-inline-start: 30px; padding: 12px 0; border-bottom: 1px solid var(--accent); }
+  dl { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 24px; }
+  dt { font: italic 400 19px/1.4 "Bodoni Moda", serif; color: var(--accent); }
+  dd { margin: 0; font-size: 16px; line-height: 1.5; }
+  @keyframes breathe { to { transform: scale(1.08) translateY(6px); } }
+  @keyframes gleam { 0%, 30% { transform: translateX(-190px); } 70%, 100% { transform: translateX(230px); } }
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; }
+    nav { display: none; }
+    .brand { inset: 24px auto auto 24px; }
+    .scene { min-height: 54svh; }
+    .copy { gap: 40px; padding: 40px 24px; }
+    .second { margin: 20px 0 0; display: table; }
+    dl { grid-template-columns: 1fr; gap: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<section class="hero">
+  <a class="brand" href="#">Ondine</a>
+  <div class="scene">
+    <svg viewBox="0 0 640 720" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Bottle of Ondine No. 7 on draped silk">
+      <defs>
+        <linearGradient id="glass" x2="1"><stop stop-color="#7c2430"/><stop offset=".16" stop-color="#e9a48f"/><stop offset=".3" stop-color="#b9524e"/><stop offset=".72" stop-color="#8b2c37"/><stop offset=".92" stop-color="#f0b9a2"/><stop offset="1" stop-color="#6f1d29"/></linearGradient>
+        <linearGradient id="cap" x2="1"><stop stop-color="#5b3029"/><stop offset=".25" stop-color="#f5d3c0"/><stop offset=".5" stop-color="#a5695a"/><stop offset=".8" stop-color="#eec0aa"/><stop offset="1" stop-color="#55281f"/></linearGradient>
+        <linearGradient id="fold" y2="1"><stop stop-color="#a8424a"/><stop offset="1" stop-color="#3d0c16"/></linearGradient>
+        <linearGradient id="shine" x2="1"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <clipPath id="body"><path d="M212 300q0-34 34-34h148q34 0 34 34v248q0 26-26 26H238q-26 0-26-26Z"/></clipPath>
+      </defs>
+      <g class="silk">
+        <path d="M-40 560c120-70 210-60 320-20s240 30 400-60v260H-40Z" fill="url(#fold)"/>
+        <path d="M-40 610c90-50 190-30 280 0s260 40 440-40v170H-40Z" fill="#7a2430"/>
+        <path d="M-40 604c90-50 190-30 280 0s260 40 440-40" fill="none" stroke="#d98a80" stroke-width="3" opacity=".6"/>
+        <path d="M-40 668c140-50 260-10 360 6s220 6 360-44v110H-40Z" fill="#54131f"/>
+        <path d="M-40 666c140-50 260-10 360 6s220 6 360-44" fill="none" stroke="#c0686a" stroke-width="2" opacity=".6"/>
+      </g>
+      <ellipse cx="320" cy="582" rx="140" ry="16" fill="#1a0409" opacity=".6"/>
+      <rect x="286" y="232" width="68" height="40" fill="url(#cap)"/>
+      <path d="M262 118q58-18 116 0v118q-58 12-116 0Z" fill="url(#cap)"/>
+      <path d="M262 118q58 16 116 0-58-18-116 0Z" fill="#f9dfd0"/>
+      <g clip-path="url(#body)">
+        <path d="M200 250h240v340H200Z" fill="url(#glass)"/>
+        <path d="M200 340q120 18 240 0v250H200Z" fill="#5e1420" opacity=".55"/>
+        <path class="gleam" d="M260 250h70l-60 340h-70Z" fill="url(#shine)"/>
+      </g>
+      <path d="M212 300q0-34 34-34h148q34 0 34 34v248q0 26-26 26H238q-26 0-26-26Z" fill="none" stroke="#f3c4b0" stroke-opacity=".7" stroke-width="1.5"/>
+      <rect x="252" y="386" width="136" height="108" fill="#f6e6dd"/>
+      <text x="320" y="434" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="30" fill="#260810">Ondine</text>
+      <text x="320" y="466" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="17" font-style="italic" fill="#260810">No. 7</text>
+    </svg>
+  </div>
+  <div class="copy">
+    <nav aria-label="Main"><a href="#">Perfumes</a><a href="#">The atelier</a><a href="#">Engraving</a><a href="#">Paris, 6e</a></nav>
+    <div class="words">
+      <h1>The hour after the guests leave</h1>
+      <p>Damask rose, candle smoke and the last of the plum wine. Six hundred bottles are poured each autumn.</p>
+      <a class="buy" href="#">Reserve No. 7, €310</a><a class="second" href="#">Order a €12 sample</a>
+    </div>
+    <dl><div><dt>First</dt><dd>Plum, pink pepper</dd></div><div><dt>Then</dt><dd>Damask rose, orris</dd></div><div><dt>Last</dt><dd>Smoke, sandalwood</dd></div></dl>
+  </div>
+</section>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

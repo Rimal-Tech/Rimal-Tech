@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gumdrop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chewy&family=Nunito:wght@700&display=swap">
+<style>
+  :root { --bg: #e3f4ff; --text: #3a2160; --primary: #ff6fae; --on-primary: #3a2160; --secondary: #5c4688; --accent: #ffd84a; }
+  * { box-sizing: border-box; margin: 0; }
+  button, input, select, textarea { border: 0; background: none; color: inherit; font: inherit; }
+  button, label { cursor: pointer; }
+  a { color: inherit; }
+  body { display: grid; min-height: 100svh; place-content: center; justify-items: center; gap: 24px; padding: 20px; background: var(--bg); color: var(--text); font: 700 18px/1.4 "Nunito", sans-serif; overflow: hidden; }
+  .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+  button { --c: var(--primary); height: clamp(60px, 19vw, 74px); padding: 2px clamp(22px, 7vw, 34px) 0; border-radius: 37px; background: var(--c); color: var(--on-primary); font: 400 clamp(23px, 7vw, 28px)/1 "Chewy", sans-serif; box-shadow: inset 0 -12px 16px -6px rgb(58 33 96 / .28), inset 0 12px 14px -4px rgb(255 255 255 / .75), 0 16px 22px -12px var(--c); transition: transform .5s cubic-bezier(.3, 2.4, .5, 1); }
+  button:hover { transform: scale(1.06, .95); }
+  button:active { transform: scale(1.14, .78); transition-duration: .08s; }
+  button:nth-child(2) { --c: var(--accent); }
+  button:nth-child(3) { --c: #8ce0c4; }
+  button:focus-visible { outline: 4px solid var(--text); outline-offset: 5px; }
+  .bit { position: fixed; width: 13px; height: 13px; border-radius: 4px; pointer-events: none; }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="row"><button type="button">Yay!</button><button type="button">Again</button><button type="button">Hooray</button></div>
+<p role="status">Three stickers to go.</p>
+<script>
+  const colours = ["#ff6fae", "#ffd84a", "#8ce0c4", "#8fa8ff", "#ff9a62"];
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  let left = 3;
+  document.querySelectorAll("button").forEach((button) =>
+    button.addEventListener("click", () => {
+      left = left ? left - 1 : 3;
+      document.querySelector("p").textContent = left ? `${left} sticker${left > 1 ? "s" : ""} to go.` : "Sheet complete. Pick a prize!";
+      if (still.matches) return;
+      const box = button.getBoundingClientRect();
+      for (let i = 0; i < 26; i++) {
+        const bit = document.createElement("i");
+        bit.className = "bit";
+        bit.style.cssText = `left:${box.left + box.width / 2}px;top:${box.top + 20}px;background:${colours[i % 5]}`;
+        document.body.append(bit);
+        const x = (Math.random() - .5) * 340, up = -60 - Math.random() * 130, spin = Math.random() * 900;
+        // Up fast, then down with gravity.
+        bit.animate([{ transform: "none" }, { transform: `translate(${x * .6}px, ${up}px) rotate(${spin / 2}deg)`, easing: "cubic-bezier(.5, 0, 1, .7)", offset: .4 }, { transform: `translate(${x}px, 260px) rotate(${spin}deg)`, opacity: .9 }], { duration: 1100 + Math.random() * 500, easing: "cubic-bezier(0, .6, .5, 1)" }).onfinish = () => bit.remove();
+      }
+    }),
+  );
+</script>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

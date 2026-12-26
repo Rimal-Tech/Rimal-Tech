@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>وصفة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lemonada:wght@400;600;700&display=swap">
+<style>
+  :root { --bg: #d6f0d2; --text: #2b3a1f; --primary: #d9432f; --on-primary: #ffffff; --secondary: #54653f; --accent: #ffd15c; --card: #fffef6; }
+  * { box-sizing: border-box; margin: 0; }
+  button, input, select, textarea { border: 0; background: none; color: inherit; font: inherit; }
+  button, label { cursor: pointer; }
+  a { color: inherit; }
+  body { display: grid; min-height: 100svh; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 18px; background: var(--bg); color: var(--text); font: 400 14px/1.6 "Lemonada", sans-serif; }
+  article { position: relative; width: min(360px, 100%); padding: 84px 22px 20px; border-radius: 34px; background: var(--card); margin-top: 74px; box-shadow: 0 10px 0 #b3d9ab; }
+  .pot { position: absolute; top: -84px; left: 50%; width: 176px; translate: -50%; overflow: visible; }
+  .steam { fill: none; stroke: #fff; stroke-width: 7; stroke-linecap: round; animation: steam 2.6s ease-in-out infinite; }
+  .steam + .steam { animation-delay: -1.3s; }
+  @keyframes steam { from { transform: translateY(10px); opacity: 0; } 50% { opacity: .95; } to { transform: translateY(-14px); opacity: 0; } }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  h2 { font-size: 21px; font-weight: 700; }
+  .top p { color: var(--secondary); }
+  .serves { display: flex; align-items: center; border-radius: 24px; background: var(--accent); font-weight: 700; }
+  .serves button { width: 44px; height: 46px; font-size: 22px; border-radius: 24px; }
+  .serves button:hover { background: rgb(0 0 0 / .1); }
+  output { min-width: 26px; font-size: 18px; text-align: center; }
+  ul { margin-top: 10px; padding: 0; list-style: none; }
+  li label { display: flex; align-items: center; gap: 12px; min-height: 46px; border-bottom: 2px dotted #cfe0c4; }
+  li:last-child label { border: 0; }
+  li input { position: absolute; opacity: 0; }
+  li i { display: grid; width: 26px; height: 26px; flex: none; place-items: center; border: 3px solid var(--secondary); border-radius: 9px; transition: background .2s, border-color .2s; }
+  li svg { width: 16px; fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 26; stroke-dashoffset: 26; transition: stroke-dashoffset .3s; }
+  li :checked + i { border-color: var(--primary); background: var(--primary); }
+  li :checked + i svg { stroke-dashoffset: 0; }
+  li :focus-visible + i { outline: 3px solid var(--primary); outline-offset: 2px; }
+  li :checked ~ span { opacity: .6; text-decoration: line-through; }
+  li b { margin-inline-start: auto; font-weight: 600; }
+  button:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<article>
+  <svg class="pot" viewBox="0 0 176 164" aria-hidden="true"><path class="steam" d="M66 46c-10-12 10-18 0-32"/><path class="steam" d="M108 46c-10-12 10-18 0-32"/><path d="M26 74h124v44a34 34 0 0 1-34 34H60a34 34 0 0 1-34-34Z" fill="#d9432f"/><path d="M26 118a34 34 0 0 0 34 34h56a34 34 0 0 0 34-34Z" fill="#b4301f"/><path d="M10 84h18M148 84h18" stroke="#b4301f" stroke-width="12" stroke-linecap="round"/><ellipse cx="88" cy="74" rx="62" ry="17" fill="#ffd15c"/><circle cx="66" cy="72" r="8" fill="#5da044"/><circle cx="98" cy="68" r="9" fill="#ff8a3c"/><circle cx="118" cy="77" r="7" fill="#5da044"/><circle cx="84" cy="81" r="6" fill="#fff"/><path d="M42 98v22" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".5"/></svg>
+  <div class="top"><div><h2>جريش أمي</h2><p>ساعة وربع، سهلة</p></div><div class="serves" role="group" aria-label="عدد الأشخاص"><button type="button" aria-label="زد شخصاً">+</button><output>٤</output><button type="button" aria-label="أنقص شخصاً">−</button></div></div>
+  <ul></ul>
+</article>
+<script>
+  // Amounts for one person, and how to write them.
+  const items = [["جريش مجروش", .5, "كوب"], ["لبن", .75, "كوب"], ["بصل", .5, "حبة"], ["سمن بلدي", 1, "ملعقة"]];
+  const [more, less] = document.querySelectorAll(".serves button");
+  const parts = { 25: "ربع", 5: "نصف", 75: "ثلاثة أرباع" };
+  function write(amount, unit) {
+    const whole = Math.floor(amount), part = parts[String(amount).split(".")[1]];
+    if (!whole) return `${part} ${unit}`;
+    return `${whole.toLocaleString("ar-EG")} ${unit}${part ? ` و${part}` : ""}`;
+  }
+  document.querySelector("ul").innerHTML = items.map(([name]) => `<li><label><input type="checkbox"><i><svg viewBox="0 0 24 24"><path d="m4 13 5 5L20 7"/></svg></i><span>${name}</span><b></b></label></li>`).join("");
+  const amounts = document.querySelectorAll("li b");
+  let people = 4;
+  function set(next) {
+    people = Math.min(12, Math.max(1, next));
+    document.querySelector("output").textContent = people.toLocaleString("ar-EG");
+    items.forEach(([, each, unit], i) => (amounts[i].textContent = write(each * people, unit)));
+  }
+  more.addEventListener("click", () => set(people + 1));
+  less.addEventListener("click", () => set(people - 1));
+  set(4);
+</script>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

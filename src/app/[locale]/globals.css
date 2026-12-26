@@ -108,6 +108,13 @@
 @layer base {
   html {
     background: var(--background);
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--foreground) 28%, transparent)
+      transparent;
+  }
+
+  * {
+    scrollbar-width: thin;
   }
 
   body {
@@ -239,6 +246,13 @@
     --marquee-end: 50%;
   }
 
+  /* A row that scrolls sideways, with no scrollbar under it. */
+  .scroll-row {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
   .range {
     height: 1.75rem;
     appearance: none;
@@ -267,8 +281,19 @@
 
   /* The drawn cursor replaces the system one, except where people type. */
   .custom-cursor,
-  .custom-cursor *:not(input:not([type="range"], [type="checkbox"]), textarea) {
+  .custom-cursor
+    *:not(
+      input:not([type="range"], [type="checkbox"]),
+      textarea,
+      dialog,
+      dialog *
+    ) {
     cursor: none;
+  }
+
+  /* Dialogs cover the drawn cursor, so they keep the system one. */
+  .custom-cursor dialog {
+    cursor: auto;
   }
 
   /* If scripts fail, the loading screen still leaves. */

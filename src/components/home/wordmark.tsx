@@ -11,7 +11,7 @@ const letter: Variants = {
 // The organization's name across the page, with the logo as its first letter.
 export function Wordmark() {
   return (
-    <div dir="ltr" aria-hidden="true" className="@container mt-20">
+    <div dir="ltr" aria-hidden="true" className="@container">
       <motion.div
         initial="hidden"
         whileInView="shown"

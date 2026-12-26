@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quarry docs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono&display=swap">
+<style>
+  :root {
+    --bg: #14171c;
+    --text: #e8ebf0;
+    --primary: #9db2ff;
+    --on-primary: #10131a;
+    --secondary: #9aa3b2;
+    --accent: #ff9ecb;
+    --line: #2a3039;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--bg); color: var(--text); font: 400 15px/1.5 "Geist", sans-serif; }
+  a { color: inherit; text-decoration: none; }
+  button, input { border: 0; background: none; color: inherit; font: inherit; }
+  button { cursor: pointer; }
+  ul { padding: 0; list-style: none; }
+  :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  header { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid var(--line); background: var(--bg); }
+  .bar { display: flex; align-items: center; gap: 14px; height: 60px; padding: 0 24px; }
+  .brand { min-height: 44px; display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 600; }
+  .brand svg { width: 24px; }
+  details { position: relative; }
+  summary { display: flex; align-items: center; height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 20px; color: var(--secondary); font: 13px "Geist Mono", monospace; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  details ul { position: absolute; top: 48px; z-index: 1; width: 190px; padding: 6px; border: 1px solid var(--line); border-radius: 12px; background: #1c2027; box-shadow: 0 20px 40px rgb(0 0 0 / .4); }
+  details li a { display: flex; justify-content: space-between; padding: 9px 12px; border-radius: 8px; }
+  details li a:hover { background: #282e38; }
+  details small { color: var(--secondary); font-size: 13px; }
+  .find { display: flex; align-items: center; gap: 10px; width: 360px; height: 40px; margin-inline: auto; padding: 0 8px 0 14px; border: 1px solid var(--line); border-radius: 10px; background: #1c2027; color: var(--secondary); text-align: start; transition: border-color .2s; }
+  .find:hover { border-color: var(--primary); }
+  .find svg { width: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  kbd { margin-inline-start: auto; padding: 2px 8px; border-radius: 6px; background: #2a3039; font: 12px/1.5 "Geist Mono", monospace; }
+  .side { display: flex; align-items: center; gap: 4px; }
+  .side a { display: flex; align-items: center; height: 40px; padding: 0 12px; border-radius: 8px; color: var(--secondary); }
+  .side a:hover { color: var(--text); }
+  .side .go { margin-inline-start: 8px; background: var(--primary); color: var(--on-primary); font-weight: 600; }
+  .side .go:hover { color: var(--on-primary); background: #bccaff; }
+  .tabs { display: flex; gap: 4px; padding: 0 12px; overflow-x: auto; scrollbar-width: none; }
+  .tabs a { position: relative; flex: none; padding: 9px 12px 12px; color: var(--secondary); }
+  .tabs a:hover, .tabs a[aria-current] { color: var(--text); }
+  .tabs a[aria-current]::after { content: ""; position: absolute; inset: auto 12px 0; height: 2px; background: var(--accent); }
+  main { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; max-width: 1080px; margin: auto; padding: 52px 24px; }
+  h1 { font-size: 38px; font-weight: 600; line-height: 1.15; letter-spacing: -.03em; }
+  main p { margin-top: 14px; color: var(--secondary); font-size: 17px; }
+  pre { padding: 22px 24px; border: 1px solid var(--line); border-radius: 14px; background: #101216; font: 14px/1.75 "Geist Mono", monospace; overflow: auto; }
+  pre b { color: var(--primary); font-weight: 400; } pre i { color: var(--accent); font-style: normal; }
+  dialog { width: min(600px, calc(100vw - 24px)); margin: 40px auto auto; padding: 0; border: 1px solid #3a4250; border-radius: 16px; background: #1c2027; color: var(--text); box-shadow: 0 40px 90px rgb(0 0 0 / .6); }
+  dialog[open] { animation: drop .25s cubic-bezier(.2, .9, .3, 1); }
+  @keyframes drop { from { opacity: 0; transform: translateY(-14px) scale(.98); } }
+  dialog::backdrop { background: rgb(10 12 15 / .65); }
+  dialog input { width: 100%; height: 58px; padding: 0 20px; border-bottom: 1px solid var(--line); font-size: 17px; outline: 0; }
+  dialog input::placeholder { color: var(--secondary); }
+  .results { max-height: min(300px, 55svh); overflow: auto; padding: 8px; }
+  .results li { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 9px; cursor: pointer; }
+  .results li[aria-selected="true"] { background: var(--primary); color: var(--on-primary); }
+  .results small { margin-inline-start: auto; opacity: .8; font-size: 13px; }
+  .none { padding: 26px; color: var(--secondary); text-align: center; }
+  @media (max-width: 900px) {
+    .bar { gap: 10px; padding: 0 16px; }
+    .find { width: 44px; height: 44px; padding: 0; justify-content: center; margin-inline: auto 0; }
+    .find span, kbd, .side a:not(.go) { display: none; }
+    .tabs { padding: 0 4px; }
+    main { grid-template-columns: 1fr; gap: 26px; padding: 34px 16px; }
+    h1 { font-size: 31px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="#"><svg viewBox="0 0 24 24"><path d="M2 20 9 6l5 9 3-5 5 10Z" fill="#9db2ff"/><path d="m9 6 2.7 4.9L8 14l-2-2Z" fill="#ff9ecb"/></svg>Quarry</a>
+    <details><summary>v4.2</summary><ul><li><a href="#">v4.2 <small>latest</small></a></li><li><a href="#">v4.1 <small>supported</small></a></li><li><a href="#">v3.9 <small>until June</small></a></li></ul></details>
+    <button class="find" type="button" aria-label="Search the docs"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search the docs</span><kbd>Ctrl K</kbd></button>
+    <div class="side"><a href="#">Status</a><a href="#">GitHub</a><a class="go" href="#">Dashboard</a></div>
+  </div>
+  <nav class="tabs" aria-label="Documentation"><a href="#" aria-current="page">Guides</a><a href="#">Queries</a><a href="#">Client libraries</a><a href="#">Self-hosting</a><a href="#">Changelog</a></nav>
+</header>
+<main>
+  <div><h1>Ask your database in the language you already write</h1><p>Quarry turns a typed function into a query, then warns you before a slow one reaches production.</p></div>
+  <pre><b>const</b> late = <b>await</b> db.orders
+  .where({ status: <i>"unpaid"</i> })
+  .olderThan(<i>"30 days"</i>)
+  .limit(50)</pre>
+</main>
+<dialog aria-label="Search the docs">
+  <input role="combobox" aria-expanded="true" aria-controls="results" aria-label="Search the docs" placeholder="Try: index, backup, migrate" autocomplete="off">
+  <ul class="results" id="results" role="listbox" aria-label="Results"></ul>
+</dialog>
+<script>
+  const pages = [
+    ["Install the client", "Guides"], ["Write your first query", "Guides"], ["Migrate from Postgres", "Guides"],
+    ["Add an index", "Queries"], ["Find slow queries", "Queries"], ["Python library", "Client libraries"],
+    ["Back up every night", "Self-hosting"], ["Rotate your keys", "Self-hosting"], ["What changed in 4.2", "Changelog"],
+  ];
+  const dialog = document.querySelector("dialog");
+  const input = dialog.querySelector("input");
+  const list = dialog.querySelector("ul");
+  let chosen = 0;
+
+  function render() {
+    const words = input.value.trim().toLowerCase();
+    const found = pages.filter((page) => page.join(" ").toLowerCase().includes(words)).slice(0, 6);
+    chosen = found.length && (chosen + found.length) % found.length;
+    list.innerHTML = found.length
+      ? found.map(([title, group], i) => `<li id="r${i}" role="option" aria-selected="${i === chosen}">${title}<small>${group}</small></li>`).join("")
+      : '<li class="none">Nothing matches. Try a shorter word.</li>';
+    input.setAttribute("aria-activedescendant", found.length ? "r" + chosen : "");
+  }
+  function open() {
+    input.value = "";
+    chosen = 0;
+    render();
+    dialog.showModal();
+  }
+  document.querySelector(".find").addEventListener("click", open);
+  input.addEventListener("input", () => { chosen = 0; render(); });
+  document.addEventListener("keydown", (event) => {
+    if ((event.ctrlKey || event.metaKey) && event.code === "KeyK") {
+      event.preventDefault();
+      if (!dialog.open) open();
+    }
+    if (!dialog.open) return;
+    const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
+    if (step) { event.preventDefault(); chosen += step; render(); }
+    if (event.key === "Enter") dialog.close();
+  });
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog || event.target.closest("[role=option]")) dialog.close();
+  });
+</script>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

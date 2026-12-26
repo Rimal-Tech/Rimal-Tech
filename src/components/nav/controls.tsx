@@ -8,7 +8,7 @@ import { transitionTo } from "@/lib/page-transition";
 import { toggleTheme } from "@/lib/theme";
 
 const control =
-  "grid size-10 place-items-center rounded-full transition-colors duration-300 hover:bg-foreground/10";
+  "grid size-11 place-items-center rounded-full transition-colors duration-300 hover:bg-foreground/10";
 
 export function ThemeToggle() {
   const t = useTranslations("Navigation");
@@ -55,7 +55,7 @@ export function LanguageSwitcher() {
       lang={locale}
       onClick={switchLanguage}
       aria-label={t("switchLanguage")}
-      className="flex h-10 items-center gap-2 rounded-full px-3 text-sm font-medium transition-colors duration-300 hover:bg-foreground/10"
+      className="flex h-11 items-center gap-2 rounded-full px-3 text-sm font-medium transition-colors duration-300 hover:bg-foreground/10"
     >
       <Languages className="size-[1.15rem]" />
       {label}

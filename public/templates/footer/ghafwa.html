@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>غفوة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Beiruti:wght@400;500;700&display=swap">
+<style>
+  :root {
+    --bg: #ffe9dc;
+    --text: #43305e;
+    --primary: #43305e;
+    --on-primary: #ffffff;
+    --secondary: #67547f;
+    --accent: #ffb45e;
+    --sky: linear-gradient(#ffe0cb, #f5d6ea 60%, #d9cdf5);
+    --far: #cdb9ee;
+    --near: #b39be3;
+    --bed: #ffffff;
+    --blanket: #ff9d8a;
+  }
+  .night {
+    --bg: #1d1a3a;
+    --text: #f3ecff;
+    --primary: #ffd27a;
+    --on-primary: #251f4a;
+    --secondary: #c8bdea;
+    --sky: linear-gradient(#1b1840, #2d2763 60%, #4a3d86);
+    --far: #3c3373;
+    --near: #2b2459;
+    --bed: #d9d3f2;
+    --blanket: #7460c4;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { display: flex; flex-direction: column; min-height: 100svh; padding: 0 20px 20px; background: var(--bg); color: var(--text); font: 400 21px/1.5 "Beiruti", sans-serif; transition: background-color .8s, color .8s; }
+  a { color: inherit; text-decoration: none; }
+  button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; border-radius: 12px; }
+  main { flex: 1; padding: 22px 28px; font-size: 25px; font-weight: 500; }
+  footer { position: relative; min-height: 470px; border-radius: 48px; background: var(--sky); text-align: center; overflow: hidden; isolation: isolate; }
+  .body { position: absolute; z-index: -1; top: 36px; right: 11%; width: 92px; height: 92px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 18px rgb(255 180 94 / .22), 0 0 0 40px rgb(255 180 94 / .12); transition: background-color .8s, box-shadow .8s; }
+  .body::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #1f1b47; opacity: 0; translate: -70px -40px; transition: translate .8s cubic-bezier(.3, 1.3, .5, 1), opacity .5s; }
+  .night .body { background: #fff1cf; box-shadow: none; }
+  .night .body::after { opacity: 1; translate: -28px -14px; }
+  .stars { position: absolute; z-index: -1; inset: 0 0 auto; width: 100%; fill: #fff; opacity: 0; transition: opacity .8s; }
+  .night .stars { opacity: .9; }
+  h2 { padding-top: 32px; font-size: 62px; font-weight: 700; line-height: 1.15; }
+  .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 34px; margin-top: 10px; font-weight: 500; }
+  .links a { padding: 8px 0; }
+  .links a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 7px; }
+  .switch { display: inline-flex; align-items: center; gap: 14px; min-height: 48px; margin-top: 10px; padding: 0 10px; font-weight: 500; }
+  .switch i { position: relative; width: 72px; height: 38px; border-radius: 19px; background: var(--primary); transition: background-color .5s; }
+  .switch i::after { content: ""; position: absolute; top: 4px; right: 4px; width: 30px; height: 30px; border-radius: 50%; background: var(--on-primary); transition: translate .5s cubic-bezier(.3, 1.4, .5, 1), background-color .5s; }
+  .night .switch i::after { translate: -34px 0; }
+  .scene { position: absolute; z-index: -1; inset: auto 0 0; width: 100%; height: 250px; }
+  .scene path, .scene rect { transition: fill .8s; }
+  .breath { transform-box: fill-box; transform-origin: bottom; animation: breathe 4.5s ease-in-out infinite alternate; }
+  @keyframes breathe { to { transform: scaleY(1.09); } }
+  .z { fill: var(--text); font: 700 26px "Beiruti", sans-serif; opacity: 0; }
+  .night .z { animation: z 3.6s ease-out infinite; }
+  .night .z:last-of-type { animation-delay: 1.8s; }
+  @keyframes z { 20% { opacity: .9; } to { opacity: 0; transform: translate(-26px, -56px); } }
+  small { position: absolute; inset: auto 34px 16px; display: flex; justify-content: space-between; color: var(--text); font-size: 17px; }
+  small a { padding: 4px 0; }
+  @media (max-width: 760px) {
+    body { padding: 0 10px 10px; }
+    main { padding: 18px 12px; font-size: 22px; }
+    footer { min-height: 560px; border-radius: 34px; }
+    .body { top: 28px; right: 24px; width: 62px; height: 62px; }
+    h2 { padding-top: 104px; font-size: 48px; }
+    .links { gap: 0 26px; padding-inline: 20px; }
+    .links a { padding: 7px 0; }
+    small { inset-inline: 22px; bottom: 10px; align-items: center; }
+    small a { padding: 8px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<main><p>مئة ليلة تجرّب فيها المرتبة، وإن ما ارتحت نرجعها من بيتك.</p></main>
+<footer>
+  <span class="body" aria-hidden="true"></span>
+  <svg class="stars" viewBox="0 0 1200 200" aria-hidden="true"><circle cx="90" cy="60" r="3"/><circle cx="190" cy="140" r="2"/><circle cx="290" cy="40" r="4"/><circle cx="390" cy="110" r="2"/><circle cx="800" cy="36" r="3"/><circle cx="870" cy="130" r="2"/><circle cx="1140" cy="150" r="3"/><circle cx="60" cy="170" r="2"/></svg>
+  <h2>تصبح على خير</h2>
+  <nav class="links" aria-label="روابط غفوة"><a href="#">المراتب</a><a href="#">المخدات</a><a href="#">الأغطية</a><a href="#">زر المعرض</a><a href="#">الضمان</a><a href="#">كلّمنا</a></nav>
+  <button class="switch" type="button" role="switch" aria-checked="false"><i></i><span>أطفئ النور</span></button>
+  <svg class="scene" viewBox="0 0 1200 250" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path d="M-400 150Q-100 60 260 120t520-20 820 50v120H-400Z" style="fill:var(--far)"/>
+    <path d="M-400 200q400-60 900-20t1100-10v100H-400Z" style="fill:var(--near)"/>
+    <g><rect x="440" y="92" width="16" height="110" rx="8" style="fill:var(--text)"/><rect x="752" y="134" width="14" height="68" rx="7" style="fill:var(--text)"/><rect x="446" y="146" width="312" height="40" rx="14" style="fill:var(--bed)"/>
+      <rect x="462" y="118" width="86" height="34" rx="17" style="fill:var(--bed)"/><circle cx="520" cy="116" r="21" fill="#c98660"/><path d="M499 114a21 21 0 0 1 40-10q-14 4-19-2-6 12-21 12Z" fill="#3a2530"/><path d="M526 120q5 4 9 0" stroke="#3a2530" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      <path class="breath" d="M544 160q6-44 74-40 76 2 136 26 10 4 10 16v10H544Z" style="fill:var(--blanket)"/>
+      <text class="z" x="486" y="84">ز</text><text class="z" x="470" y="70">ز</text></g>
+  </svg>
+  <small><span>غفوة، ٢٠٢٦</span><a href="#">الخصوصية</a></small>
+</footer>
+<script>
+  // The switch turns the whole page to night by swapping its colours.
+  const light = document.querySelector(".switch");
+  light.addEventListener("click", () => {
+    const night = document.body.classList.toggle("night");
+    light.setAttribute("aria-checked", night);
+    light.lastElementChild.textContent = night ? "أشعل النور" : "أطفئ النور";
+  });
+</script>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نطنط</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marhey:wght@500;700&display=swap">
+<style>
+  :root { --bg: #ffc93c; --text: #2d1e5f; --primary: #2d1e5f; --on-primary: #ffffff; --secondary: #4a3a80; --accent: #ff5d5d; }
+  * { box-sizing: border-box; margin: 0; }
+  button, input, select, textarea { border: 0; background: none; color: inherit; font: inherit; }
+  button, label { cursor: pointer; }
+  a { color: inherit; }
+  body { display: grid; min-height: 100svh; place-content: center; padding: 20px; background: var(--bg); color: var(--text); font: 700 clamp(20px, 6vw, 26px)/1.4 "Marhey", sans-serif; }
+  nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px 18px; max-width: 460px; }
+  a { position: relative; padding: 9px clamp(14px, 4.5vw, 22px); background: var(--c); color: var(--text); text-decoration: none; border-radius: 16px; rotate: var(--r); transition: rotate .4s cubic-bezier(.3, 2, .5, 1), translate .4s cubic-bezier(.3, 2, .5, 1); box-shadow: 0 0 0 5px #fff, 0 9px 12px 3px rgb(45 30 95 / .3); }
+  /* The corner of the sticker peels off. */
+  a::after { content: ""; position: absolute; left: -5px; bottom: -5px; width: 0; height: 0; border-top-right-radius: 14px; background: linear-gradient(to bottom left, #fff 50%, var(--bg) 50%); transition: width .3s, height .3s; }
+  a:hover, a:focus-visible { rotate: 0deg; translate: 0 -5px; }
+  a:hover::after, a:focus-visible::after { width: 26px; height: 26px; }
+  a:active { translate: 0 2px; }
+  a:focus-visible { outline: 4px solid var(--primary); outline-offset: 8px; }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<nav aria-label="الألعاب"><a href="#" style="--c:#9be7ff;--r:-4deg">لوّن معي</a><a href="#" style="--c:#ffb3c7;--r:3deg">قصص قبل النوم</a><a href="#" style="--c:#b8f2a0;--r:2deg">تجارب المطبخ</a><a href="#" style="--c:#fff;--r:-3deg">للكبار فقط</a></nav>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

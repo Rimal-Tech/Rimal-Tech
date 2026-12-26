@@ -5,12 +5,14 @@ import { AnimatePresence, motion } from "motion/react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { SectionThumbnail } from "@/components/previews/section-thumbnail";
+import { PaletteStrip } from "@/components/palettes/palette-strip";
+import { SiteLink } from "@/components/ui/site-link";
+import { sectionSize } from "@/lib/designs";
+import { palettes } from "@/lib/palettes";
 import { sectionIcons } from "@/lib/section-icons";
-import {
-  gallerySectionTarget,
-  gallerySections,
-  type GallerySection,
-} from "@/lib/site";
+import { galleryHref, gallerySections, type GallerySection } from "@/lib/site";
+
+const strips = palettes.filter((_, index) => index % 9 === 1).slice(0, 4);
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -27,7 +29,7 @@ export function MegaMenu({ onNavigate }: { onNavigate: () => void }) {
       transition={{ duration: 0.35, ease }}
       className="absolute inset-x-0 top-full pt-3"
     >
-      <div className="grid grid-cols-[1fr_19rem] gap-3 rounded-3xl border border-line bg-raised/95 p-3 shadow-(--shadow) backdrop-blur-2xl">
+      <div className="grid grid-cols-[1fr_19rem] gap-3 rounded-3xl border border-line bg-raised p-3 shadow-(--shadow)">
         <ul className="grid grid-cols-2 gap-1">
           {gallerySections.map((section, index) => {
             const Icon = sectionIcons[section];
@@ -37,13 +39,14 @@ export function MegaMenu({ onNavigate }: { onNavigate: () => void }) {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 0.03 * index, ease }}
+                className="last:col-span-2"
               >
-                <a
-                  href={`#${gallerySectionTarget(section)}`}
-                  onClick={onNavigate}
+                <SiteLink
+                  href={galleryHref(section)}
+                  onFollow={onNavigate}
                   onPointerEnter={() => setPreview(section)}
                   onFocus={() => setPreview(section)}
-                  className={`flex items-center gap-4 rounded-2xl p-3.5 transition-colors duration-300 ${preview === section ? "bg-foreground/7" : ""}`}
+                  className={`flex items-center gap-4 rounded-2xl p-3 transition-colors duration-300 ${preview === section ? "bg-foreground/7" : ""}`}
                 >
                   <span
                     className={`grid size-11 shrink-0 place-items-center rounded-xl border transition-colors duration-300 ${
@@ -62,15 +65,31 @@ export function MegaMenu({ onNavigate }: { onNavigate: () => void }) {
                       {t(`${section}.description`)}
                     </span>
                   </span>
-                </a>
+                  {section === "palettes" && (
+                    <span className="ms-auto flex gap-2">
+                      {strips.map((palette) => (
+                        <PaletteStrip
+                          key={palette.id}
+                          colors={palette.light}
+                          className="h-8 w-16 rounded-lg"
+                        />
+                      ))}
+                    </span>
+                  )}
+                  <span
+                    className={`text-sm text-muted tabular-nums ${section === "palettes" ? "ms-2" : "ms-auto"}`}
+                  >
+                    {sectionSize(section)}
+                  </span>
+                </SiteLink>
               </motion.li>
             );
           })}
         </ul>
 
-        <a
-          href="#gallery"
-          onClick={onNavigate}
+        <SiteLink
+          href="/#gallery"
+          onFollow={onNavigate}
           className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-[radial-gradient(circle_at_50%_0%,var(--glow),transparent_70%)]"
         >
           <div className="relative flex-1">
@@ -96,7 +115,7 @@ export function MegaMenu({ onNavigate }: { onNavigate: () => void }) {
             {nav("allSections")}
             <ArrowUpRight className="size-5 text-gold-text transition-transform duration-300 group-hover:-translate-y-0.5 rtl:-scale-x-100" />
           </span>
-        </a>
+        </SiteLink>
       </div>
     </motion.div>
   );

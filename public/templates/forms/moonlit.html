@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moonlit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap">
+<style>
+  :root { --bg: #14233f; --text: #ffffff; --primary: #ffe2a8; --on-primary: #14233f; --secondary: #cfdcf5; --accent: #ffe2a8; }
+  * { box-sizing: border-box; margin: 0; }
+  button, input, select, textarea { border: 0; background: none; color: inherit; font: inherit; }
+  button, label { cursor: pointer; }
+  a { color: inherit; }
+  body { position: relative; display: grid; min-height: 100svh; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 20px; background: linear-gradient(#0f1a33, #2f4c80 62%, #8aa2cf); color: var(--text); font: 500 17px/1.5 "Quicksand", sans-serif; overflow: hidden; isolation: isolate; }
+  .sky { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; }
+  .moon { transition: transform 1.4s cubic-bezier(.3, 1.2, .4, 1); }
+  .sent ~ .sky .moon, .sent + .sky .moon { transform: translateY(-46px); }
+  form { width: min(390px, 100%); margin-top: clamp(64px, 26vw, 120px); padding: clamp(20px, 7vw, 28px); border-radius: 32px; background: rgb(24 42 78 / .5); box-shadow: inset 0 1px 1px rgb(255 255 255 / .6), inset 0 0 0 1px rgb(255 255 255 / .16), 0 30px 60px -30px #0a1226; backdrop-filter: blur(16px); }
+  h1 { font-size: 28px; font-weight: 700; line-height: 1.25; }
+  h1 + p { margin: 6px 0 20px; color: var(--secondary); }
+  .float { position: relative; margin-bottom: 14px; }
+  .float input { width: 100%; height: 60px; padding: 20px 20px 0; border: 1.5px solid rgb(255 255 255 / .45); border-radius: 20px; background: rgb(255 255 255 / .08); outline: 0; transition: border-color .2s, background .2s; }
+  .float input:focus { border-color: var(--accent); background: rgb(255 255 255 / .15); }
+  .float label { position: absolute; top: 17px; left: 21px; color: var(--secondary); transform-origin: left; transition: transform .22s; pointer-events: none; }
+  .float input:focus + label, .float input:not(:placeholder-shown) + label { transform: translateY(-11px) scale(.8); }
+  .send { width: 100%; height: 56px; border-radius: 28px; background: var(--primary); color: var(--on-primary); font-weight: 700; transition: box-shadow .3s; }
+  .send:hover { box-shadow: 0 0 34px -4px var(--accent); }
+  .send:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .note { min-height: 26px; margin-top: 12px; color: var(--secondary); text-align: center; }
+  .note.bad { color: #ffc4b8; }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<form novalidate>
+  <h1>Be first to sleep on it</h1><p>Moonlit opens in May. 2,140 people are ahead of you.</p>
+  <div class="float"><input id="name" autocomplete="given-name" placeholder=" "><label for="name">First name</label></div>
+  <div class="float"><input id="email" type="email" autocomplete="email" placeholder=" " aria-describedby="note"><label for="email">Email</label></div>
+  <button class="send">Save my spot</button>
+  <p class="note" id="note" role="status">One letter when we open. That’s all.</p>
+</form>
+<svg class="sky" viewBox="0 0 600 600" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g fill="#fff"><circle cx="90" cy="70" r="2"/><circle cx="180" cy="130" r="1.5"/><circle cx="430" cy="60" r="2"/><circle cx="520" cy="150" r="1.5"/><circle cx="250" cy="40" r="1.5"/><circle cx="40" cy="190" r="1.5"/><circle cx="560" cy="40" r="2"/></g><g class="moon"><circle cx="330" cy="100" r="54" fill="#ffe2a8"/><circle cx="312" cy="86" r="9" fill="#f1cc85"/><circle cx="348" cy="112" r="13" fill="#f1cc85"/><circle cx="342" cy="74" r="5" fill="#f1cc85"/></g></svg>
+<script>
+  const form = document.querySelector("form");
+  const note = document.querySelector(".note");
+  const say = (text, bad) => { note.textContent = text; note.classList.toggle("bad", bad); };
+  form.addEventListener("input", () => note.classList.contains("bad") && say("One letter when we open. That’s all.", false));
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const name = form.elements.name.value.trim();
+    if (!/^\S+@\S+\.\S+$/.test(form.email.value)) {
+      say("That email needs an @ and a dot, like ana@mail.com.", true);
+      return form.email.focus();
+    }
+    form.classList.add("sent");
+    say(`Sleep well${name ? `, ${name}` : ""}. You’re number 2,141.`, false);
+    form.querySelector(".send").textContent = "Spot saved";
+  });
+</script>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

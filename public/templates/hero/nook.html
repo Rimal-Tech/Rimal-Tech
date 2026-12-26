@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nook</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+  :root {
+    --bg: #e3e8f0;
+    --text: #28324a;
+    --primary: #c2410c;
+    --on-primary: #ffffff;
+    --secondary: #4f5b75;
+    --accent: #ea7a2f;
+    --light: #ffffff;
+    --shade: #b7c0d0;
+    --out: 10px 10px 24px var(--shade), -10px -10px 24px var(--light);
+    --out-small: 5px 5px 12px var(--shade), -5px -5px 12px var(--light);
+    --in: inset 5px 5px 11px var(--shade), inset -5px -5px 11px var(--light);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--bg); color: var(--text); font: 500 16px/1.6 "Plus Jakarta Sans", sans-serif; }
+  a { color: inherit; text-decoration: none; }
+  button { border: 0; background: var(--bg); color: inherit; font: inherit; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
+  .hero { display: flex; flex-direction: column; min-height: 100svh; padding: 28px 48px 44px; overflow: clip; }
+  header { display: flex; align-items: center; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 700; }
+  .brand span { width: 40px; height: 40px; border: 11px solid var(--bg); border-radius: 14px; background: var(--primary); box-shadow: var(--out-small); }
+  nav { display: flex; gap: 6px; padding: 6px; border-radius: 18px; box-shadow: var(--in); }
+  nav a { padding: 9px 20px; border-radius: 13px; font-size: 15px; }
+  nav a[aria-current] { box-shadow: var(--out-small); }
+  .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 16px; box-shadow: var(--out-small); font-weight: 600; }
+  .button:active { box-shadow: var(--in); }
+  .body { display: grid; flex: 1; grid-template-columns: 1fr 430px 1fr; align-items: center; gap: 48px; max-width: 1240px; width: 100%; margin: 0 auto; }
+  h1 { font-size: clamp(2.3rem, 3.5vw, 3rem); font-weight: 700; line-height: 1.14; letter-spacing: -.03em; }
+  .copy p { margin: 18px 0 28px; color: var(--secondary); }
+  .buy { background: var(--primary); color: var(--on-primary); }
+  .dial { position: relative; display: grid; width: 100%; aspect-ratio: 1; place-items: center; border-radius: 50%; box-shadow: 22px 22px 50px var(--shade), -22px -22px 50px var(--light); }
+  .dial svg { position: absolute; inset: 0; rotate: 135deg; }
+  .dial circle { fill: none; stroke-width: 12; stroke-linecap: round; }
+  #heat { stroke: url(#warm); transition: stroke-dashoffset .6s cubic-bezier(.3, 1.3, .5, 1); }
+  .face { display: grid; width: 62%; aspect-ratio: 1; place-content: center; justify-items: center; border-radius: 50%; box-shadow: var(--out); text-align: center; }
+  .face output { font-size: 76px; font-weight: 600; line-height: 1; letter-spacing: -.05em; }
+  .face small { margin-top: 10px; color: var(--secondary); font-size: 15px; }
+  .steps { position: absolute; bottom: 4%; display: flex; gap: 22px; }
+  .steps button { width: 54px; height: 54px; border-radius: 50%; box-shadow: var(--out-small); font-size: 26px; line-height: 1; }
+  .steps button:active { box-shadow: var(--in); }
+  .rooms { display: grid; gap: 22px; }
+  .room { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 18px 20px; border-radius: 22px; box-shadow: var(--out); text-align: start; }
+  .room small { display: block; color: var(--secondary); font-size: 14px; }
+  .switch { position: relative; width: 58px; height: 32px; border-radius: 16px; box-shadow: var(--in); }
+  .switch::after { content: ""; position: absolute; inset: 5px auto 5px 5px; width: 22px; border-radius: 50%; background: #8c97ab; transition: translate .3s, background .3s; }
+  [aria-checked="true"] .switch::after { translate: 26px 0; background: var(--primary); }
+  @media (max-width: 1020px) {
+    .hero { padding: 20px; }
+    nav { display: none; }
+    .body { grid-template-columns: 1fr; gap: 40px; padding: 40px 0; }
+    .dial { width: min(100%, 380px); margin: auto; }
+    .face output { font-size: 60px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<section class="hero">
+  <header>
+    <a class="brand" href="#"><span></span>Nook</a>
+    <nav aria-label="Main"><a href="#" aria-current="page">Thermostat</a><a href="#">Sensors</a><a href="#">Lights</a><a href="#">Help</a></nav>
+    <a class="button" href="#">Sign in</a>
+  </header>
+  <div class="body">
+    <div class="copy">
+      <h1>Warm where you are. Off where you aren't.</h1>
+      <p>Nook heats one room at a time and learns when you leave it. Most homes save around $19 a month.</p>
+      <a class="button buy" href="#">Get Nook for $149</a>
+    </div>
+    <div class="dial">
+      <svg viewBox="0 0 400 400" aria-hidden="true">
+        <defs><linearGradient id="warm"><stop stop-color="var(--accent)"/><stop offset="1" stop-color="var(--primary)"/></linearGradient></defs>
+        <circle cx="200" cy="200" r="158" pathLength="360" stroke="#cdd5e1" stroke-dasharray="270 360"/>
+        <circle id="heat" cx="200" cy="200" r="158" pathLength="360" stroke-dasharray="270 360" stroke-dashoffset="108"/>
+      </svg>
+      <div class="face"><output id="degrees">21°</output><small id="state">Living room, heating</small></div>
+      <div class="steps">
+        <button type="button" data-step="-1" aria-label="Cooler">−</button>
+        <button type="button" data-step="1" aria-label="Warmer">+</button>
+      </div>
+    </div>
+    <div class="rooms">
+      <button class="room" type="button" role="switch" aria-checked="true"><span>Living room<small>21°, two people</small></span><span class="switch"></span></button>
+      <button class="room" type="button" role="switch" aria-checked="false"><span>Bedroom<small>17°, warms at 9 pm</small></span><span class="switch"></span></button>
+      <button class="room" type="button" role="switch" aria-checked="true"><span>Study<small>20°, desk in use</small></span><span class="switch"></span></button>
+    </div>
+  </div>
+</section>
+<script>
+  let degrees = 21;
+  document.querySelectorAll("[data-step]").forEach((button) => {
+    button.onclick = () => {
+      degrees = Math.min(28, Math.max(12, degrees + Number(button.dataset.step)));
+      document.querySelector("#degrees").textContent = degrees + "°";
+      document.querySelector("#heat").style.strokeDashoffset = 270 - ((degrees - 10) / 18) * 270 + 3;
+      document.querySelector("#state").textContent = "Living room, " + (degrees > 19 ? "heating" : "resting");
+    };
+  });
+  document.querySelectorAll(".room").forEach((room) => {
+    room.onclick = () => room.setAttribute("aria-checked", room.getAttribute("aria-checked") !== "true");
+  });
+</script>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

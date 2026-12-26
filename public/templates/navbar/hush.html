@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hush</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&display=swap">
+<style>
+  :root {
+    --bg: #231a26;
+    --text: #fbefe7;
+    --primary: #ffb690;
+    --on-primary: #2b1a1c;
+    --secondary: #cdb7be;
+    --accent: #b98cd8;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: radial-gradient(90% 90% at 50% 115%, #a4506a, #56304f 45%, transparent 75%) no-repeat var(--bg); min-height: 100svh; color: var(--text); font: 400 17px/1.5 "Outfit", sans-serif; }
+  a { color: inherit; text-decoration: none; }
+  button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+  svg { display: block; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  .island { position: fixed; top: 18px; left: 50%; z-index: 4; width: 610px; height: 64px; border-radius: 32px; background: #0d090f; box-shadow: 0 24px 60px -20px rgb(0 0 0 / .7); overflow: hidden; transform: translateX(-50%); transition: width .55s cubic-bezier(.3, 1.3, .4, 1), height .55s cubic-bezier(.3, 1.3, .4, 1), border-radius .4s; }
+  .island[data-state="player"] { width: 460px; height: 208px; border-radius: 42px; }
+  .island[data-state="menu"] { width: 700px; height: 280px; border-radius: 42px; }
+  .face { position: absolute; inset: 0; opacity: 0; visibility: hidden; transform: scale(.94); filter: blur(8px); transition: opacity .25s, transform .35s, filter .35s, visibility .35s; }
+  [data-state="bar"] .bar, [data-state="player"] .player, [data-state="menu"] .menu { opacity: 1; visibility: visible; transform: none; filter: none; transition: opacity .25s .12s, transform .35s .12s, filter .35s .12s, visibility 0s; }
+  .bar { display: flex; align-items: center; gap: 2px; padding: 0 10px 0 24px; }
+  .brand { margin-inline-end: auto; font-size: 23px; font-weight: 500; }
+  .bar a:not(.brand) { display: grid; height: 44px; place-items: center; padding: 0 15px; border-radius: 22px; color: var(--secondary); transition: color .2s; }
+  .bar a:hover { color: var(--text); }
+  .chip { display: flex; align-items: center; gap: 10px; height: 44px; margin-inline: 8px 4px; padding: 0 16px; border-radius: 22px; background: #2a1f2d; }
+  .waves { display: flex; align-items: center; gap: 3px; height: 18px; }
+  .waves i { width: 3px; height: 100%; border-radius: 2px; background: var(--primary); animation: wave 1.1s ease-in-out infinite alternate; animation-delay: var(--d); }
+  .paused .waves i { animation-play-state: paused; }
+  @keyframes wave { from { transform: scaleY(.25); } }
+  .circle { display: grid; width: 44px; height: 44px; place-items: center; border-radius: 50%; background: #2a1f2d; }
+  .player { padding: 24px 26px; }
+  .now { display: flex; align-items: center; gap: 16px; }
+  .now > svg { width: 62px; height: 62px; border-radius: 18px; stroke: none; }
+  .now strong { display: block; font-size: 20px; font-weight: 500; line-height: 1.3; }
+  .now small { color: var(--secondary); font-size: 16px; }
+  .now .circle { margin-inline-start: auto; }
+  .bar-time { height: 6px; margin: 20px 0 14px; border-radius: 3px; background: #35283a; }
+  .bar-time i { display: block; height: 100%; width: 38%; border-radius: 3px; background: var(--primary); }
+  .controls { display: flex; align-items: center; justify-content: space-between; color: var(--secondary); }
+  .play { width: 56px; height: 44px; border-radius: 22px; background: var(--primary); color: var(--on-primary); }
+  .play svg { fill: currentColor; stroke: none; }
+  .menu { padding: 22px 26px; }
+  .menu header { display: flex; align-items: center; justify-content: space-between; font-size: 23px; font-weight: 500; }
+  .menu ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; padding: 0; list-style: none; }
+  .menu li a { display: block; padding: 12px 16px; border-radius: 20px; background: #211826; transition: background .2s; }
+  .menu li a:hover { background: #3a2a40; }
+  .menu li strong { display: block; font-size: 19px; font-weight: 500; line-height: 1.35; }
+  .menu li small { color: var(--secondary); font-size: 15px; }
+  main { display: grid; min-height: 100svh; place-content: center; justify-items: center; padding: 110px 24px 40px; text-align: center; }
+  h1 { font-size: clamp(42px, 6.4vw, 78px); font-weight: 300; line-height: 1.05; letter-spacing: -.03em; }
+  main p { max-width: 430px; text-wrap: balance; margin-top: 16px; color: #ecd6d2; font-size: 20px; }
+  @media (max-width: 740px) {
+    .island { width: calc(100vw - 24px); top: 12px; }
+    .island[data-state="player"] { width: calc(100vw - 24px); }
+    .island[data-state="menu"] { width: calc(100vw - 24px); height: 440px; }
+    .bar a:not(.brand) { display: none; }
+    .menu ul { grid-template-columns: 1fr 1fr; }
+    .menu li a { min-height: 98px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="island" data-state="bar">
+  <nav class="face bar" aria-label="Main">
+    <a class="brand" href="#">Hush</a><a href="#">Sleep</a><a href="#">Focus</a><a href="#">Breathe</a>
+    <button class="chip" type="button" data-go="player" aria-label="Playing: Rain on a tent. Open the player"><span class="waves"><i style="--d:-.1s"></i><i style="--d:-.7s"></i><i style="--d:-.4s"></i><i style="--d:-1s"></i></span>Rain</button>
+    <button class="circle" type="button" data-go="menu" aria-label="Open the menu"><svg viewBox="0 0 24 24"><path d="M5 9h14M5 15h14"/></svg></button>
+  </nav>
+  <section class="face player" aria-label="Player">
+    <div class="now"><svg viewBox="0 0 62 62" aria-hidden="true"><path fill="#4a5f8c" d="M0 0h62v62H0Z"/><path d="M31 18 54 50H8Z" fill="#ffb690"/><path d="m31 18 8 32H23Z" fill="#2b1a1c"/><path d="M12 8l-3 8M26 5l-3 8M44 7l-3 8M55 18l-3 8M12 25l-3 8" stroke="#cfe0ff" stroke-width="2"/></svg><div><strong>Rain on a tent</strong><small>45 minutes, then silence</small></div><button class="circle" type="button" data-go="bar" aria-label="Close the player"><svg viewBox="0 0 24 24"><path d="m6 14 6-6 6 6"/></svg></button></div>
+    <div class="bar-time"><i></i></div>
+    <div class="controls"><span>17:06</span><button class="play" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" style="margin:auto"><path d="M7 5h4v14H7ZM13 5h4v14h-4Z"/></svg></button><span>27:54</span></div>
+  </section>
+  <nav class="face menu" aria-label="All pages">
+    <header>Hush <button class="circle" type="button" data-go="bar" aria-label="Close the menu"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
+    <ul><li><a href="#"><strong>Sleep</strong><small>84 sounds, 30 stories</small></a></li><li><a href="#"><strong>Focus</strong><small>Hum, cafés, brown noise</small></a></li><li><a href="#"><strong>Breathe</strong><small>Two minutes is enough</small></a></li><li><a href="#"><strong>For children</strong><small>Slow stories</small></a></li><li><a href="#"><strong>Prices</strong><small>$4 a month</small></a></li><li><a href="#"><strong>Sign in</strong><small>Keep your mixes</small></a></li></ul>
+  </nav>
+</div>
+<main><h1>Quiet, on demand</h1><p>Rain, rooms and voices that fade out after you do.</p></main>
+<script>
+  const island = document.querySelector(".island");
+  const play = document.querySelector(".play");
+  let opener;
+
+  // One black shape holds the bar, the player and the menu.
+  function go(state) {
+    const from = island.dataset.state;
+    if (from === "bar") opener = document.activeElement;
+    island.dataset.state = state;
+    if (state === "bar") opener?.focus();
+    else island.querySelector(`.${state} button`).focus();
+  }
+  island.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-go]");
+    if (button) go(button.dataset.go);
+  });
+  play.addEventListener("click", () => {
+    const paused = island.classList.toggle("paused");
+    play.ariaLabel = paused ? "Play" : "Pause";
+    play.querySelector("path").setAttribute("d", paused ? "M8 5l11 7-11 7Z" : "M7 5h4v14H7ZM13 5h4v14h-4Z");
+  });
+  const leave = () => island.dataset.state !== "bar" && go("bar");
+  document.addEventListener("click", (event) => island.contains(event.target) || leave());
+  document.addEventListener("keydown", (event) => event.key === "Escape" && leave());
+</script>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

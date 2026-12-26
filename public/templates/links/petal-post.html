@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petal Post</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap">
+<style>
+  :root { --bg: #fff0f3; --text: #4d2437; --primary: #c2336b; --on-primary: #ffffff; --secondary: #7d4d62; --accent: #ff9bbb; }
+  * { box-sizing: border-box; margin: 0; }
+  button, input, select, textarea { border: 0; background: none; color: inherit; font: inherit; }
+  button, label { cursor: pointer; }
+  a { color: inherit; }
+  body { display: grid; min-height: 100svh; place-content: center; justify-items: center; gap: 24px; padding: 20px; background: var(--bg); color: var(--text); font: 700 clamp(25px, 8vw, 31px)/1.2 "Gaegu", sans-serif; }
+  a { position: relative; padding: 6px 10px 12px; text-decoration: none; white-space: nowrap; transition: color .3s; }
+  a:hover, a:focus-visible { color: var(--primary); }
+  a:focus-visible { outline: 2px dashed var(--primary); outline-offset: 4px; }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; }
+  /* The stroke is uncovered from one side, as if drawn. */
+  path { vector-effect: non-scaling-stroke; }
+  svg { clip-path: inset(-10px 105% -10px -10px); transition: clip-path .7s cubic-bezier(.5, .1, .3, 1); }
+  body > a svg, a:hover svg, a:focus-visible svg { clip-path: inset(-10px -10px -10px -10px); }
+  body > a:hover svg, body > a:focus-visible svg { animation: redraw .8s cubic-bezier(.5, .1, .3, 1); }
+  @keyframes redraw { from { clip-path: inset(-10px 105% -10px -10px); } }
+  span { position: relative; }
+  div { display: flex; gap: clamp(12px, 6vw, 34px); }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<a href="#"><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M3 36c10-5 14 3 23-1s14 4 24 0 15 3 25-1 15 2 22 0"/></svg><span>Today, peonies</span></a>
+<div>
+  <a href="#"><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M60 3C20 0-3 12 2 24s50 18 78 9 20-30-12-30S18 6 10 12"/></svg><span>Send one</span></a>
+  <a href="#"><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M60 3C20 0-3 12 2 24s50 18 78 9 20-30-12-30S18 6 10 12"/></svg><span>Our growers</span></a>
+</div>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gupter:wght@400;500&display=swap">
+<style>
+  :root { --bg: #e9ecef; --text: #1f2326; --primary: #1f2326; --on-primary: #ffffff; --secondary: #555c62; --accent: #a13d2d; }
+  * { box-sizing: border-box; margin: 0; }
+  button, input, select, textarea { border: 0; background: none; color: inherit; font: inherit; }
+  button, label { cursor: pointer; }
+  a { color: inherit; }
+  body { display: grid; min-height: 100svh; align-content: center; padding: 22px clamp(20px, 6vw, 30px); background: var(--bg); color: var(--text); font: 400 clamp(22px, 6.4vw, 27px)/1.2 "Gupter", serif; overflow: hidden; }
+  a { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding: 15px 0; border-bottom: 1px solid #b9c0c6; text-decoration: none; transition: opacity .3s, padding .4s cubic-bezier(.2, .8, .2, 1); }
+  a span { color: var(--secondary); font-size: 17px; white-space: nowrap; }
+  nav:has(a:hover) a:not(:hover) { opacity: .55; }
+  a:hover, a:focus-visible { padding-inline-start: 14px; color: var(--accent); }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .view { position: fixed; left: 0; top: 0; width: 168px; height: 124px; pointer-events: none; opacity: 0; scale: .7; transition: opacity .25s, scale .45s cubic-bezier(.2, .8, .2, 1); overflow: hidden; box-shadow: 0 18px 30px -16px rgb(31 35 38 / .7); }
+  .view.on { opacity: 1; scale: 1; }
+  .view div { transition: translate .5s cubic-bezier(.6, 0, .2, 1); }
+  .view svg { display: block; width: 168px; height: 124px; }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<nav aria-label="Photo stories"><a href="#">Salt workers of Añana <span>12 plates</span></a><a href="#">Night ferry to Naxos <span>9 plates</span></a><a href="#">A year of one window <span>52 plates</span></a></nav>
+<div class="view" aria-hidden="true"><div>
+  <svg viewBox="0 0 168 124"><path fill="#c9b9a0" d="M0 0h168v124H0z"/><path fill="#e8e0d2" d="m0 70 60-34 108 40v48H0Z"/><path fill="#7a6a58" d="m0 100 80-30 88 24v30H0Z"/><path stroke="#fff" stroke-width="3" d="m20 92 90 22M50 80l100 26"/><circle cx="120" cy="58" r="5" fill="#2c2520"/><path d="M116 62h8l3 24h-14Z" fill="#a13d2d"/></svg>
+  <svg viewBox="0 0 168 124"><path fill="#16233c" d="M0 0h168v124H0z"/><circle cx="130" cy="26" r="11" fill="#f4e6bd"/><path fill="#0c1526" d="M0 78h168v46H0z"/><path fill="#d9dee6" d="M30 66h98l-12 18H42Z"/><path fill="#f3f5f8" d="M52 50h52v16H52z"/><path fill="#ffcf6b" d="M58 55h7v6h-7zm13 0h7v6h-7zm13 0h7v6h-7z"/><path stroke="#ffcf6b" stroke-width="2" opacity=".6" d="M56 92h26M64 100h34M74 109h14"/></svg>
+  <svg viewBox="0 0 168 124"><path fill="#8d9ba3" d="M0 0h168v124H0z"/><path fill="#f3d9b0" d="M46 16h76v88H46z"/><path fill="#e2986f" d="M46 70c20-14 50-12 76-2v36H46Z"/><path fill="none" stroke="#f6f7f8" stroke-width="6" d="M46 16h76v88H46zM84 16v88M46 58h76"/><path fill="#a13d2d" d="M62 92h18l-3 16H65Z"/><path stroke="#38573f" stroke-width="3" fill="none" d="M71 92c0-12-8-14-10-20m10 20c0-14 9-14 9-24"/></svg>
+</div></div>
+<script>
+  // The picture follows the pointer a little late, and slides to the hovered story.
+  const view = document.querySelector(".view");
+  const links = [...document.querySelectorAll("a")];
+  let x = 0, y = 0, goalX = 0, goalY = 0, moving = false;
+  function follow() {
+    x += (goalX - x) * .14;
+    y += (goalY - y) * .14;
+    view.style.transform = `translate(${x}px, ${y}px)`;
+    moving = Math.abs(goalX - x) + Math.abs(goalY - y) > .5;
+    if (moving) requestAnimationFrame(follow);
+  }
+  function aim(px, py) {
+    goalX = Math.min(Math.max(8, px + 18), innerWidth - 176);
+    goalY = Math.min(Math.max(8, py - 62), innerHeight - 132);
+    if (!moving) requestAnimationFrame(follow);
+  }
+  links.forEach((link, i) => {
+    const show = () => {
+      view.classList.add("on");
+      view.firstElementChild.style.translate = `0 ${i * -124}px`;
+    };
+    link.addEventListener("pointerenter", (event) => { if (!view.classList.contains("on")) [x, y] = [event.clientX, event.clientY - 62]; show(); });
+    link.addEventListener("focus", () => { const box = link.getBoundingClientRect(); aim(box.left + box.width / 2, box.top + 24); show(); });
+    link.addEventListener("blur", () => view.classList.remove("on"));
+  });
+  document.querySelector("nav").addEventListener("pointermove", (event) => aim(event.clientX, event.clientY));
+  document.querySelector("nav").addEventListener("pointerleave", () => view.classList.remove("on"));
+</script>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

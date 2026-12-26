@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>زاوية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mada:wght@400;500;600&family=El+Messiri:wght@500;600&display=swap">
+<style>
+  :root {
+    --bg: #ffffff;
+    --text: #1c1d18;
+    --primary: #4d5426;
+    --on-primary: #ffffff;
+    --secondary: #66685d;
+    --accent: #a8b06a;
+    --line: #dcddd5;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--bg); color: var(--text); font: 400 17px/1.5 "Mada", sans-serif; }
+  a { color: inherit; text-decoration: none; }
+  button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+  ul { padding: 0; list-style: none; }
+  svg.icon { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  header { position: relative; z-index: 3; }
+  .note { padding: 7px 20px; background: var(--primary); color: var(--on-primary); text-align: center; font-size: 16px; }
+  .row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 84px; padding: 0 40px; }
+  .search { display: flex; align-items: center; gap: 12px; width: min(280px, 100%); height: 44px; border-bottom: 1px solid var(--text); }
+  .search input { width: 100%; height: 100%; border: 0; background: none; color: inherit; font: inherit; outline: 0; }
+  .search input::placeholder { color: var(--secondary); opacity: 1; }
+  .search:focus-within { border-bottom-width: 2px; }
+  .brand { font: 600 40px/1 "El Messiri", sans-serif; }
+  .icons { display: flex; justify-content: flex-end; gap: 6px; }
+  .icons button { position: relative; display: grid; width: 46px; height: 46px; place-items: center; }
+  .icons sup { position: absolute; top: 3px; left: 3px; display: grid; min-width: 19px; height: 19px; place-items: center; border-radius: 10px; background: var(--primary); color: var(--on-primary); font-size: 13px; line-height: 1; }
+  .cats { display: flex; justify-content: center; gap: 8px; border-block: 1px solid var(--line); }
+  .cats button { position: relative; height: 50px; padding: 0 20px; font-size: 18px; }
+  .cats button::after { content: ""; position: absolute; inset: auto 20px -1px; height: 2px; background: var(--primary); transform: scaleX(0); transition: transform .35s; }
+  .cats button[aria-expanded="true"]::after { transform: none; }
+  .sale { color: #a3341d; }
+  .panel { position: absolute; inset: 100% 0 auto; display: grid; grid-template-rows: 0fr; background: var(--bg); visibility: hidden; transition: grid-template-rows .45s cubic-bezier(.2, .8, .2, 1), visibility .45s; }
+  .panel.open { grid-template-rows: 1fr; visibility: visible; box-shadow: 0 40px 50px -40px rgb(28 29 24 / .45); }
+  .inner { min-height: 0; overflow: hidden; }
+  .cols { display: grid; grid-template-columns: 200px 200px 1fr; gap: 30px; max-width: 1080px; margin: auto; padding: 24px 20px 28px; }
+  .cols li a { display: block; padding: 6px 0; font-size: 19px; }
+  .cols li a:hover { color: var(--primary); text-decoration: underline; text-underline-offset: 7px; }
+  .shown { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  .shown svg { display: block; width: 100%; height: 158px; }
+  .shown a { font-size: 16px; }
+  .shown small { color: var(--secondary); font-size: 15px; }
+  .burger { display: none; }
+  main { display: grid; grid-template-columns: 1fr 1fr; min-height: 300px; }
+  .copy { display: grid; align-content: center; justify-items: start; gap: 14px; padding: 40px; }
+  h1 { font: 500 44px/1.35 "El Messiri", sans-serif; }
+  .copy a { padding: 11px 30px; background: var(--text); color: #fff; font-weight: 500; }
+  main > svg { width: 100%; height: 100%; min-height: 260px; }
+  @media (max-width: 860px) {
+    .row { grid-template-columns: 1fr auto 1fr; height: 68px; padding: 0 12px; }
+    .burger { display: grid; width: 46px; height: 46px; place-items: center; }
+    .search, .like { display: none !important; }
+    .cats { justify-content: flex-start; gap: 0; overflow-x: auto; scrollbar-width: none; }
+    .cats button { flex: none; padding: 0 16px; }
+    .cats button::after { inset-inline: 16px; }
+    .cols { grid-template-columns: 1fr 1fr; gap: 4px 20px; }
+    .shown { grid-column: 1 / -1; margin-top: 12px; }
+    .shown svg { height: 110px; }
+    main { grid-template-columns: 1fr; }
+    .copy { padding: 30px 20px; }
+    h1 { font-size: 34px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <p class="note">التوصيل مجاني فوق ٣٥٠ ر.س، والتبديل خلال ١٤ يوماً</p>
+  <div class="row">
+    <div>
+      <label class="search"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" placeholder="معطف، كتان، مقاس ٤٠" aria-label="ابحث في المتجر"></label>
+      <button class="burger" type="button" aria-label="ابحث في المتجر"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+    </div>
+    <a class="brand" href="#">زاوية</a>
+    <div class="icons">
+      <button class="like" type="button" aria-label="المفضلة"><svg class="icon" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 3c0 5.4-7.5 10-7.5 10Z"/></svg></button>
+      <button type="button" aria-label="حسابي"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg></button>
+      <button type="button" aria-label="الحقيبة، قطعتان"><svg class="icon" viewBox="0 0 24 24"><path d="M5 8h14l1 13H4ZM9 10V6a3 3 0 0 1 6 0v4"/></svg><sup>٢</sup></button>
+    </div>
+  </div>
+  <nav class="cats" aria-label="الأقسام">
+    <button type="button" aria-expanded="false" data-key="women">نساء</button><button type="button" aria-expanded="false" data-key="men">رجال</button><button type="button" aria-expanded="false" data-key="home">البيت</button><button class="sale" type="button" aria-expanded="false" data-key="sale">تخفيضات الشتاء</button>
+  </nav>
+  <div class="panel"><div class="inner"><div class="cols"><ul></ul><ul></ul><div class="shown"></div></div></div></div>
+</header>
+<main>
+  <div class="copy"><h1>معطف واحد يكفي الشتاء كله</h1><a href="#">تسوّق المعاطف</a></div>
+  <svg viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#c9ceb0" d="M0 0h640v300H0Z"/><circle cx="470" cy="110" r="150" fill="#dfe2cc"/><path d="M250 300 275 90q45-34 90 0l25 210Z" fill="#4d5426"/><path d="m320 78 32 22-32 200-32-200Z" fill="#383d1b"/><path d="M275 92q-46 30-58 208h40l22-150ZM365 92q46 30 58 208h-40l-22-150Z" fill="#5f6733"/><circle cx="320" cy="46" r="26" fill="#a96f4a"/><path d="M292 46a28 28 0 0 1 56 0q-6-18-28-18t-28 18Z" fill="#1c1d18"/></svg>
+</main>
+<script>
+  // Small drawings of the pieces, in two tones.
+  const shapes = {
+    coat: "M60 34q20-14 40 0l26 14 8 112h-22l-4-70 6 100H46l6-100-4 70H26l8-112Z",
+    dress: "M64 30l8 18h16l8-18 10 6-10 44 34 116H30l34-116-10-44Z",
+    shirt: "M58 38q22 16 44 0l36 20-14 34-14-6v104H50V86l-14 6-14-34Z",
+    trousers: "M50 34h60l10 156H92l-12-104-12 104H40Z",
+    vase: "M68 40h24v28q34 24 28 70-4 46-40 46t-40-46q-6-46 28-70Z",
+    lamp: "M52 40h56l20 66H32ZM76 106h8v68h26v12H50v-12h26Z",
+  };
+  const data = {
+    women: [["معاطف", "فساتين", "قمصان", "تنانير"], ["أحذية", "حقائب", "أوشحة", "وصل حديثاً"], [["coat", "معطف صوف", "٥٩٠ ر.س"], ["dress", "فستان كتان", "٣٢٠ ر.س"], ["shirt", "قميص قطن", "١٨٠ ر.س"]]],
+    men: [["قمصان", "بناطيل", "معاطف", "كنزات"], ["أحذية", "أحزمة", "أساسيات", "وصل حديثاً"], [["shirt", "قميص أكسفورد", "٢١٠ ر.س"], ["trousers", "بنطال واسع", "٢٦٠ ر.س"], ["coat", "معطف قصير", "٥٤٠ ر.س"]]],
+    home: [["مزهريات", "إضاءة", "مفارش", "وسائد"], ["شموع", "أطباق", "سجاد", "هدايا"], [["vase", "مزهرية طين", "١٤٠ ر.س"], ["lamp", "مصباح مكتب", "٢٣٠ ر.س"], ["vase", "إبريق خزف", "٩٥ ر.س"]]],
+    sale: [["حتى ٣٠٪", "حتى ٥٠٪", "آخر المقاسات"], ["نساء", "رجال", "البيت"], [["dress", "فستان مخملي", "١٩٠ بدل ٣٨٠"], ["trousers", "بنطال صوف", "١٥٠ بدل ٣٠٠"], ["lamp", "مصباح أرضي", "٢٧٥ بدل ٥٥٠"]]],
+  };
+  const tones = [["#eceddf", "#7b8347"], ["#f0e6df", "#b0704e"], ["#e3e9ea", "#5b7680"]];
+  const header = document.querySelector("header");
+  const panel = document.querySelector(".panel");
+  const buttons = document.querySelectorAll(".cats button");
+  const [first, second] = panel.querySelectorAll("ul");
+  const links = (names) => names.map((name) => `<li><a href="#">${name}</a></li>`).join("");
+  let leaving;
+
+  function show(button) {
+    clearTimeout(leaving);
+    buttons.forEach((other) => other.setAttribute("aria-expanded", other === button));
+    panel.classList.toggle("open", !!button);
+    if (!button) return;
+    const [left, right, pieces] = data[button.dataset.key];
+    first.innerHTML = links(left);
+    second.innerHTML = links(right);
+    panel.querySelector(".shown").innerHTML = pieces.map(([shape, name, price], i) =>
+      `<a href="#"><svg viewBox="-60 10 280 200" aria-hidden="true"><path d="M-60 10h280v200H-60Z" fill="${tones[i][0]}"/><path d="${shapes[shape]}" fill="${tones[i][1]}"/></svg>${name}<br><small>${price}</small></a>`).join("");
+  }
+  buttons.forEach((button) => {
+    // The mouse has already opened the panel by the time it clicks.
+    button.addEventListener("click", (event) => {
+      const open = button.getAttribute("aria-expanded") === "true";
+      show(open && !(event.detail && matchMedia("(hover: hover)").matches) ? null : button);
+    });
+    button.addEventListener("pointerenter", (event) => event.pointerType === "mouse" && show(button));
+  });
+  header.addEventListener("pointerleave", () => (leaving = setTimeout(show, 220)));
+  header.addEventListener("pointerenter", () => clearTimeout(leaving));
+  document.addEventListener("click", (event) => header.contains(event.target) || show());
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    document.querySelector(".cats [aria-expanded=true]")?.focus();
+    show();
+  });
+</script>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

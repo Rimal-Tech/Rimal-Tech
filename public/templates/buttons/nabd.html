@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نبض</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+  :root { --bg: #ffffff; --text: #13233a; --primary: #0b5fff; --on-primary: #ffffff; --secondary: #55657d; --accent: #e8f0ff; --line: #d5deeb; }
+  * { box-sizing: border-box; margin: 0; }
+  button, input, select, textarea { border: 0; background: none; color: inherit; font: inherit; }
+  button, label { cursor: pointer; }
+  a { color: inherit; }
+  body { display: grid; min-height: 100svh; justify-items: center; align-content: start; padding: 48px 20px 20px; background: linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 100% 32px, var(--bg); color: var(--text); font: 400 16px/1.5 "IBM Plex Sans Arabic", sans-serif; }
+  .split { position: relative; }
+  .pair { display: flex; border-radius: 10px; background: var(--primary); color: var(--on-primary); font-weight: 600; box-shadow: 0 1px 2px rgb(19 35 58 / .2), 0 8px 20px -10px var(--primary); }
+  .pair button { height: 50px; transition: background .2s; }
+  .pair button:hover { background: rgb(255 255 255 / .14); }
+  .run { min-width: 156px; padding: 0 22px; border-radius: 0 10px 10px 0; }
+  .more { width: 50px; border-inline-start: 1px solid rgb(255 255 255 / .35); border-radius: 10px 0 0 10px; }
+  .more svg { width: 20px; margin: auto; display: block; transition: rotate .25s; }
+  .more[aria-expanded="true"] svg { rotate: 180deg; }
+  svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  :focus-visible { outline: 3px solid #7fb0ff; outline-offset: 2px; }
+  ul { position: absolute; top: calc(100% + 8px); inset-inline: 50% auto; width: 288px; padding: 6px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); box-shadow: 0 20px 40px -18px rgb(19 35 58 / .4); list-style: none; translate: 50% 0; transform-origin: top; transition: opacity .18s, transform .22s, visibility 0s; }
+  ul[hidden] { display: block; visibility: hidden; opacity: 0; transform: translateY(-6px) scale(.97); transition: opacity .15s, transform .15s, visibility 0s .15s; }
+  li button { display: grid; grid-template-columns: 22px 1fr; gap: 0 12px; width: 100%; padding: 9px 12px; border-radius: 9px; text-align: start; }
+  li button:hover, li button:focus-visible { background: var(--accent); outline: 0; }
+  li svg { width: 20px; margin-top: 3px; color: var(--primary); opacity: 0; }
+  [aria-checked="true"] svg { opacity: 1; }
+  li b { font-weight: 600; }
+  li small { grid-column: 2; color: var(--secondary); font-size: 14px; }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="split">
+  <div class="pair"><button class="run" type="button">انشر الآن</button><button class="more" type="button" aria-label="خيارات النشر" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div>
+  <ul role="menu" hidden></ul>
+</div>
+<script>
+  const choices = [["انشر الآن", "يظهر للجميع فوراً"], ["جدوِل النشر", "غداً، التاسعة صباحاً"], ["احفظ مسودة", "يراها فريقك فقط"]];
+  const run = document.querySelector(".run");
+  const more = document.querySelector(".more");
+  const menu = document.querySelector("ul");
+  menu.innerHTML = choices.map(([name, text], i) => `<li role="none"><button type="button" role="menuitemradio" aria-checked="${!i}" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><b>${name}</b><small>${text}</small></button></li>`).join("");
+  const items = [...menu.querySelectorAll("button")];
+  function open(on, back = true) {
+    menu.hidden = !on;
+    more.setAttribute("aria-expanded", on);
+    if (on) (items.find((item) => item.getAttribute("aria-checked") === "true") ?? items[0]).focus();
+    else if (back) more.focus();
+  }
+  more.addEventListener("click", () => open(menu.hidden));
+  items.forEach((item, i) => item.addEventListener("click", () => {
+    items.forEach((other) => other.setAttribute("aria-checked", other === item));
+    run.textContent = choices[i][0];
+    open(false);
+  }));
+  menu.addEventListener("keydown", (event) => {
+    const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
+    if (event.key === "Escape") open(false);
+    if (!step) return;
+    event.preventDefault();
+    items.at((items.indexOf(document.activeElement) + step) % items.length).focus();
+  });
+  document.addEventListener("pointerdown", (event) => !event.target.closest(".split") && !menu.hidden && open(false, false));
+  run.addEventListener("click", () => {
+    const text = run.textContent;
+    run.textContent = "تم";
+    setTimeout(() => (run.textContent = text), 1200);
+  });
+</script>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>

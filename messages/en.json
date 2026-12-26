@@ -16,7 +16,9 @@
     "toggleTheme": "Switch between dark and light mode",
     "switchLanguage": "التبديل إلى العربية",
     "search": "Search",
-    "skipToContent": "Skip to content"
+    "skipToContent": "Skip to content",
+    "palettes": "Colors",
+    "gallerySections": "Gallery sections"
   },
   "SideNav": {
     "label": "Page sections",
@@ -29,18 +31,42 @@
   },
   "Search": {
     "title": "Search the site",
-    "placeholder": "Search for a section or action",
-    "empty": "No results. Try a word like buttons, forms or about.",
+    "placeholder": "Search for a section, design or color",
+    "empty": "Nothing found for “{query}”. Try one of these:",
     "close": "Close search",
     "groups": {
-      "page": "Page",
       "gallery": "Gallery sections",
+      "designs": "Designs",
+      "palettes": "Color palettes",
+      "page": "Home page",
       "actions": "Actions"
     },
-    "toggleTheme": "Switch dark and light mode",
+    "toggleTheme": "Change the look of the site",
     "github": "Open GitHub",
     "move": "Move",
-    "select": "Select"
+    "select": "Select",
+    "suggestions": {
+      "a": "glass",
+      "b": "store",
+      "c": "luxury",
+      "d": "blue",
+      "e": "dark"
+    },
+    "pages": {
+      "top": "The opening of the site",
+      "about": "Our vision and numbers",
+      "offerings": "The gallery and the component library",
+      "gallery": "A live look at every section",
+      "upcoming": "Projects on the way",
+      "contribute": "Add a design or a translation"
+    },
+    "actionTexts": {
+      "theme": "Between dark and light",
+      "language": "The language of the site",
+      "github": "The code of this site and our projects"
+    },
+    "leave": "Close",
+    "found": "{count, plural, =0 {No results} one {# result} other {# results}}"
   },
   "Hero": {
     "titleFirst": "Ready-made designs.",
@@ -115,7 +141,7 @@
   },
   "Gallery": {
     "title": "A look at the gallery",
-    "description": "Eight sections that cover your site from top to bottom. Every preview here is live, so try it.",
+    "description": "Nine sections, a hundred designs and the colors to go with them. Every preview here is live, so try it.",
     "browse": "Browse section",
     "sections": {
       "hero": {
@@ -149,24 +175,305 @@
       "footer": {
         "title": "Footers",
         "description": "A tidy end to every page"
+      },
+      "palettes": {
+        "title": "Color palettes",
+        "description": "Ready color schemes, light and dark"
       }
-    }
+    },
+    "next": "Next section"
   },
-  "Previews": {
-    "hero": {
-      "layout": "Hero layout",
-      "centered": "Centered",
-      "split": "Split",
+  "Designs": {
+    "intro": "{count, plural, one {# design} other {# designs}}, each as if from a different company. Open one you like and try it, then copy its full code as a single HTML file.",
+    "introInPlace": "{count, plural, one {# design} other {# designs}}, each as if from a different company. They all work right here, so try them in place, then copy the code of the one you like as a single HTML file.",
+    "count": "{count, plural, =0 {No designs} one {# design} other {# designs}}",
+    "empty": "No design has both this style and this mode.",
+    "separator": ", ",
+    "animated": "Animated",
+    "viewer": "Preview of {name}",
+    "codeFailed": "The code didn’t load. Check your connection, then reopen the preview.",
+    "deviceLabel": "Screen size",
+    "viewLabel": "View",
+    "filters": {
+      "style": "Style",
+      "mode": "Mode",
+      "all": "All styles",
+      "anyMode": "Any mode",
+      "reset": "Show all designs"
+    },
+    "families": {
+      "clean": "Clean",
       "bold": "Bold",
-      "title": "Launch your idea today",
-      "text": "Everything you need to start, in one place.",
-      "button": "Start"
+      "soft": "Soft and glassy",
+      "tech": "Tech",
+      "classic": "Luxury and editorial",
+      "playful": "Playful and retro"
+    },
+    "modes": {
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "languages": {
+      "ar": "Arabic text",
+      "en": "English text"
+    },
+    "devices": {
+      "desktop": "Desktop",
+      "tablet": "Tablet",
+      "phone": "Phone"
+    },
+    "views": {
+      "preview": "Preview",
+      "code": "Code"
+    },
+    "actions": {
+      "copy": "Copy code",
+      "copied": "Copied",
+      "failed": "Couldn’t copy",
+      "open": "Open and try",
+      "openNamed": "Open {name} and try it",
+      "expand": "Open full size",
+      "close": "Close preview",
+      "previous": "Previous design",
+      "next": "Next design",
+      "newTab": "Open in a new tab"
+    },
+    "styles": {
+      "glass": "Glassmorphism",
+      "minimal": "Swiss minimal",
+      "neubrutalism": "Neubrutalism",
+      "luxury": "Luxury",
+      "bento": "Bento grid",
+      "pixel": "Retro pixel",
+      "editorial": "Editorial",
+      "neumorphism": "Neumorphism",
+      "colorBlock": "Color block",
+      "terminal": "Terminal",
+      "clay": "Claymorphism",
+      "kinetic": "Kinetic type",
+      "retro": "70s poster",
+      "saas": "SaaS",
+      "aurora": "Dark aurora",
+      "organic": "Organic",
+      "dynamicIsland": "Dynamic island",
+      "mobileApp": "Mobile app",
+      "corporate": "Corporate",
+      "handcrafted": "Handcrafted",
+      "athletic": "Athletic",
+      "darkTech": "Dark tech",
+      "brutalism": "Raw brutalism",
+      "boutique": "Boutique",
+      "nineties": "90s desktop",
+      "dashboard": "Dashboard",
+      "pastel": "Pastel",
+      "bigType": "Giant type",
+      "departures": "Departure board",
+      "underwater": "Underwater",
+      "bookIndex": "Book index",
+      "cartoon": "Cartoon",
+      "mapFirst": "Map first",
+      "conversation": "Conversation",
+      "street": "Street food",
+      "statusBoard": "Status board",
+      "store": "Modern store",
+      "waxSeal": "Wax and paper",
+      "arcade": "Arcade",
+      "ink": "Ink and pen",
+      "stickers": "Stickers",
+      "holographic": "Holographic",
+      "fintech": "Digital banking",
+      "stationery": "Fine stationery",
+      "literary": "Literary",
+      "theatre": "Theatrical",
+      "generative": "Generative art",
+      "dataStory": "Data story",
+      "storybook": "Storybook",
+      "microInteraction": "Micro-interaction",
+      "liquid": "Liquid",
+      "islamicGeometry": "Islamic geometry"
+    },
+    "hero": {
+      "seyula": "money app",
+      "halden": "chair maker",
+      "mulsaq": "sticker shop",
+      "ondine": "perfume house",
+      "wejha": "weekend trips",
+      "slime-courier": "video game",
+      "riwaq": "architecture magazine",
+      "nook": "smart thermostat",
+      "kaffa": "coffee roaster",
+      "backstop": "developer tool",
+      "farfoor": "learning for kids",
+      "overtone": "motion studio",
+      "mawj": "music festival",
+      "shiftwell": "staff scheduling",
+      "nadeem": "AI assistant",
+      "sprig": "plant care app"
     },
     "navbar": {
-      "home": "Home",
-      "work": "Work",
-      "pricing": "Pricing",
-      "contact": "Contact"
+      "hush": "a sleep app whose bar grows into a menu and a player",
+      "tabaq": "food delivery, with a marker that slides between tabs",
+      "suhail": "a mountain hotel with a full-screen menu",
+      "portside": "a freight company with a wide menu in columns",
+      "pip-and-moss": "toy rental, with links hanging from a rope",
+      "suqoor": "a sports club with the live score",
+      "quarry": "developer docs, with instant search from the keyboard",
+      "noor": "a photographer’s portfolio, with icons that grow under the pointer",
+      "hall-nine": "an art hall where huge words are the menu",
+      "zawya": "a fashion store whose categories show their pieces",
+      "dial-up": "a record shop with a Start menu and a taskbar",
+      "masar": "project management, with a sidebar that folds away"
+    },
+    "footer": {
+      "ghafwa": "a mattress shop with a switch that puts the whole page to bed",
+      "offcut": "a furniture workshop whose name stretches under the pointer",
+      "rahhal": "train travel, with links on a flipping departure board",
+      "tidepool": "an ocean charity with fish that dart away from the pointer",
+      "hamish": "a publisher whose links are an index you search by letter",
+      "big-scoop": "an ice cream shop where every flavour adds a scoop",
+      "rafeeq": "children’s clinics, with a map and opening hours for each branch",
+      "vauquelin": "a watchmaker with a clock that shows each boutique’s time",
+      "jawab": "customer support, with a chat that answers in place of links",
+      "zahma": "a shawarma truck with running tapes and tonight’s stop",
+      "hopline": "a file delivery network with sixty days of service status",
+      "tallybook": "accounting software with columns of links and a newsletter"
+    },
+    "buttons": {
+      "parcelly": "a gift shop whose cart button turns into a quantity counter",
+      "intaliq": "a running race with a button you hold to start the clock",
+      "dewdrop": "a meditation app with glass buttons whose light follows the pointer",
+      "nabd": "a publishing tool with a split button that opens a menu",
+      "maison-orme": "a fashion house with a frame that fills slowly on hover",
+      "gumdrop": "stickers for kids, with candy buttons that squash and throw confetti",
+      "tamam": "office software with a save button that shows progress, then a tick",
+      "thudd": "a comics magazine with heavy buttons that drop when pressed",
+      "nafas": "an air purifier with raised buttons that sink in when they’re on",
+      "liftoff": "a deployment tool whose button shows the log and answers to the D key",
+      "warraq": "a publisher whose contract is signed with a wax seal",
+      "arkade": "an arcade with a giant button that needs a coin"
+    },
+    "links": {
+      "bigmouth": "a band with huge words that a colour floods",
+      "ghaim": "a dream journal with a line of light that spreads under the words",
+      "folio": "photo stories, each with a picture that follows the pointer",
+      "daleel": "a help centre with clear rows and arrows that slide",
+      "webring": "a home page from the 90s with links that shed stars",
+      "rabit": "task tracking, with a summary card that appears above the link",
+      "ledgerline": "accounting software with links inside text whose line thickens",
+      "wathba": "a marathon with arrows that take off on every link",
+      "petal-post": "a flower shop with lines and circles that look drawn by hand",
+      "manpage": "a command-line tool where a prompt appears in front of the link",
+      "hibr": "a poetry collection with an underline like a stroke of ink",
+      "natnat": "games for kids, with links as stickers whose corners peel"
+    },
+    "cards": {
+      "rihla": "a bag shop where the bag takes the colour you pick",
+      "lull": "a glass music player whose cover moves with the song",
+      "critterdex": "a shiny collectible card that leans toward the pointer",
+      "dawri": "a football card that flips to show the player’s numbers",
+      "orbit": "a database with a live chart you can read at any moment",
+      "dar-aloud": "an Arabian perfume whose colour changes with each layer of scent",
+      "loftly": "shared offices, with a price that rolls between monthly and yearly",
+      "mazaj": "a mood tracker with a face that changes with the slider",
+      "kickflip": "a skate jam with a ticket that tears off",
+      "hassala": "a bank card that hides its numbers and freezes with a tap",
+      "verso": "a literary magazine with a card that opens to its first lines",
+      "wasfa": "a recipe whose amounts follow the number of guests"
+    },
+    "animations": {
+      "naqsh": "a geometric pattern that draws itself, different every time",
+      "bouncehouse": "cheerful balls to throw, bounce and knock together",
+      "tesser": "a server network as a ball of dots you can spin",
+      "masrah": "a theatre whose curtain opens on the show",
+      "murmur": "a flock of birds at dusk that follows the pointer",
+      "namaa": "a charity with counting numbers and growing bars",
+      "overture": "a concert season with panels that widen one after another",
+      "qitar": "a children’s story with a train whose speed you control",
+      "quake": "a music festival with letters that swell around the pointer",
+      "mersal": "file sending, with a button that becomes a progress ring, then a tick",
+      "zebda": "hand cream, with liquid drops that melt into each other",
+      "halyard": "boat charters with a headline that rises line by line"
+    },
+    "forms": {
+      "moonlit": "a waiting list under the moonlight",
+      "madfoo": "card payment, with a card that fills in as you type",
+      "slice-club": "a pizza place where you build your order and see it",
+      "leen": "booking a visit by picking a day, then a free time",
+      "hadeed": "a gym with a sign-up in three short steps",
+      "june-and-tobias": "a reply to a wedding invitation",
+      "northdesk": "a sign-in with clear errors under each field",
+      "gharsa": "tree donations, with a forest that grows with the amount",
+      "stacktrace": "a bug report as a conversation in the terminal",
+      "shillati": "a party game where you draw yourself before joining",
+      "shoutbox": "city complaints, where fewer words get bigger letters",
+      "katib": "a letter to a publisher with blanks to fill in"
+    },
+    "inSection": "{section}, {style}"
+  },
+  "Palettes": {
+    "title": "Color palettes",
+    "intro": "{count, plural, one {# palette} other {# palettes}}, each with a light and a dark version and text that’s easy to read. Press any color to copy its code, or try the palette on a design from the gallery.",
+    "count": "{count, plural, =0 {No palettes} one {# palette} other {# palettes}}",
+    "empty": "No palette has both this mood and this color.",
+    "about": "{mood}, text contrast {ratio}",
+    "try": "Try on a design",
+    "copyColor": "Copy the {role} color {code}",
+    "allModes": "Mode of all palettes",
+    "studio": "Trying the {name} palette",
+    "on": "On the {name} design",
+    "design": "Design",
+    "copyDesign": "Copy design",
+    "filters": {
+      "mood": "Mood",
+      "hue": "Main color",
+      "allMoods": "All moods",
+      "allHues": "All colors",
+      "reset": "Show all palettes"
+    },
+    "moods": {
+      "calm": "Calm",
+      "bold": "Bold",
+      "luxury": "Luxury",
+      "natural": "Natural",
+      "tech": "Tech",
+      "playful": "Playful",
+      "formal": "Formal"
+    },
+    "hues": {
+      "green": "Green",
+      "teal": "Teal",
+      "blue": "Blue",
+      "purple": "Purple",
+      "pink": "Pink",
+      "red": "Red",
+      "orange": "Orange",
+      "gold": "Gold",
+      "mono": "Black and white"
+    },
+    "roles": {
+      "primary": "Primary",
+      "secondary": "Secondary",
+      "background": "Page",
+      "text": "Text",
+      "accent": "Accent"
+    },
+    "sample": {
+      "brand": "Outpost",
+      "shop": "Trips",
+      "about": "About",
+      "join": "Log in",
+      "title": "A weekend without crowds",
+      "text": "Small camps close to your city.",
+      "order": "Book",
+      "menu": "Places",
+      "card": "Valley camp",
+      "badge": "Free now"
+    },
+    "inGroup": "{mood}, {hue}"
+  },
+  "Previews": {
+    "designs": {
+      "choose": "Choose a design"
     },
     "buttons": {
       "shine": "Shine",
@@ -192,14 +499,6 @@
       "updates": "Send me news",
       "submit": "Send",
       "greeting": "Hello {name}"
-    },
-    "footer": {
-      "product": "Product",
-      "company": "Company",
-      "features": "Features",
-      "pricing": "Pricing",
-      "about": "About",
-      "jobs": "Jobs"
     }
   },
   "Upcoming": {
@@ -227,13 +526,17 @@
     "action": "Join on GitHub"
   },
   "Footer": {
-    "about": "An open-source organization building design tools and interfaces for developers and designers.",
+    "about": "Ready-made designs for every section of your site. Open source, in Arabic and English.",
     "site": "Site",
     "gallery": "Gallery sections",
     "community": "Community",
     "github": "Organization on GitHub",
     "repository": "Site source code",
     "license": "MIT license",
-    "copyright": "© 2026 Rimal Tech"
+    "copyright": "© 2026 Rimal Tech",
+    "contribute": "Contribute",
+    "top": "Back to top",
+    "issues": "Report a problem",
+    "controls": "Look and language of the site"
   }
 }

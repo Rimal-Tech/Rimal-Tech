@@ -55,7 +55,7 @@ export function Playground() {
               aria-label={t(`colors.${name}`)}
               aria-pressed={color === name}
               onClick={() => setColor(name)}
-              className="relative grid size-9 place-items-center rounded-full"
+              className="relative grid size-11 place-items-center rounded-full"
             >
               {color === name && (
                 <motion.span
@@ -95,7 +95,7 @@ export function Playground() {
               type="button"
               aria-pressed={dir === option}
               onClick={() => setDir(option)}
-              className={`relative rounded-full px-3.5 py-1 transition-colors duration-300 ${dir === option ? "text-ink" : "text-muted"}`}
+              className={`relative min-h-10 rounded-full px-3.5 transition-colors duration-300 ${dir === option ? "text-ink" : "text-muted"}`}
             >
               {dir === option && (
                 <motion.span

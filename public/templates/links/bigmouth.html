@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bigmouth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&display=swap">
+<style>
+  :root { --bg: #ff4d8d; --text: #2b0014; --primary: #2b0014; --on-primary: #ffd6e5; --secondary: #2b0014; --accent: #ffe14a; }
+  * { box-sizing: border-box; margin: 0; }
+  button, input, select, textarea { border: 0; background: none; color: inherit; font: inherit; }
+  button, label { cursor: pointer; }
+  a { color: inherit; }
+  body { display: grid; min-height: 100svh; align-content: center; background: var(--bg); color: var(--text); font: 400 clamp(38px, 11vw, 62px)/1 "Bowlby One", sans-serif; overflow: hidden; }
+  a { position: relative; display: block; padding: 11px 24px; text-decoration: none; overflow: hidden; }
+  a::before { content: ""; position: absolute; inset: 0; background: var(--primary); transform: scaleY(0); transition: transform .28s cubic-bezier(.3, .9, .3, 1); }
+  span { position: relative; display: inline-block; transition: transform .4s cubic-bezier(.3, 1.5, .4, 1), color .15s; }
+  a:hover::before, a:focus-visible::before { transform: none; }
+  a:hover span, a:focus-visible span { color: var(--accent); transform: translateX(22px) skewX(-8deg); }
+  a:focus-visible { outline: 0; }
+  nav:has(a:hover) a:not(:hover) span { transform: scale(.94); transform-origin: left; }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<nav aria-label="Main"><a href="#"><span>Shows</span></a><a href="#"><span>Merch</span></a><a href="#"><span>Loud news</span></a></nav>
+<script>
+  // Placeholder links go nowhere. Remove this once yours do.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
+</script>
+</body>
+</html>
